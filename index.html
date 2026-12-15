@@ -1,118 +1,63 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0e12" />
-  <meta name="description" content="DUCKIA by Banano Studio — tu espacio para pensar, crear y descubrir." />
-  <title>DUCKIA — Banano Studio</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b0e12;--panel:#11161d;--panel2:#171e27;--line:#252e39;--text:#f3f6f8;--muted:#8d9aa8;--lime:#c6f36a;--lime2:#a9d94f;--bubble:#1a222c}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;height:100dvh;overflow:hidden}
-    button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
-    .app{height:100dvh;display:flex;background:radial-gradient(ellipse at 55% 0%,#18221a 0%,transparent 42%),var(--bg)}
-    .sidebar{width:272px;flex:0 0 272px;background:rgba(14,18,23,.96);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;transition:width .22s,flex-basis .22s,transform .22s;z-index:5}
-    .brand{display:flex;align-items:center;gap:11px;padding:4px 7px 23px}.duck-mark{width:39px;height:39px;border-radius:14px;background:var(--lime);display:grid;place-items:center;color:#15200c;font-size:23px;box-shadow:0 0 30px #c6f36a22}.brand-name{font-size:18px;font-weight:800;letter-spacing:.4px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
-    .new-chat{width:100%;display:flex;align-items:center;gap:10px;border:1px solid #3b4a35;background:#182117;color:#e8f6d8;border-radius:13px;padding:12px 13px;font-weight:650;transition:.2s}.new-chat:hover{background:#202d1d;border-color:var(--lime)}.plus{font-size:20px;color:var(--lime);line-height:1}
-    .side-label{font-size:10px;letter-spacing:1.5px;color:#74808d;text-transform:uppercase;margin:25px 9px 10px}.history{overflow:auto;flex:1}.history-item{width:100%;border:0;background:transparent;color:#aeb8c3;text-align:left;border-radius:9px;padding:9px 10px;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.history-item:hover,.history-item.active{background:#1b242d;color:#fff}.side-bottom{border-top:1px solid var(--line);padding-top:14px}.profile{display:flex;align-items:center;gap:10px;padding:8px}.avatar{width:34px;height:34px;border-radius:50%;background:#273322;color:var(--lime);display:grid;place-items:center;font-weight:800}.profile-name{font-size:13px;font-weight:650}.profile-sub{font-size:11px;color:var(--muted)}
-    .main{min-width:0;flex:1;display:flex;flex-direction:column;position:relative}.topbar{height:66px;flex:0 0 66px;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid #202832;background:#0c1015aa;backdrop-filter:blur(14px)}.top-left{display:flex;align-items:center;gap:13px}.icon-btn{width:37px;height:37px;border:1px solid var(--line);background:#121820;border-radius:11px;color:#aeb8c3;display:grid;place-items:center}.icon-btn:hover{color:var(--lime);border-color:#52653a}.model-pill{display:flex;align-items:center;gap:8px;color:#dce4eb;font-size:13px;font-weight:650}.status-dot{width:7px;height:7px;border-radius:50%;background:#d4ef81;box-shadow:0 0 9px #c6f36a88}.top-right{display:flex;align-items:center;gap:10px}.byline{font-size:11px;color:#73808d}.byline strong{color:#a9b5bf;font-weight:600}
-    .conversation{flex:1;min-height:0;overflow:auto;scroll-behavior:smooth}.welcome{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:38px 22px 55px;text-align:center}.welcome-mark{width:76px;height:76px;border-radius:26px;background:linear-gradient(145deg,#d9ff8b,#a8d84b);display:grid;place-items:center;font-size:42px;color:#18220d;box-shadow:0 10px 50px #c6f36a20;margin-bottom:24px}.welcome h1{font-size:clamp(30px,4vw,44px);line-height:1.1;letter-spacing:-1.5px;margin:0 0 13px}.welcome h1 span{color:var(--lime)}.welcome p{max-width:490px;color:#9aa6b2;margin:0 0 34px;font-size:15px}.suggestions{width:min(680px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.suggestion{border:1px solid #29333e;background:#111820;border-radius:14px;text-align:left;padding:15px 16px;min-height:78px;transition:.18s}.suggestion:hover{border-color:#819c50;background:#172019;transform:translateY(-1px)}.suggestion strong{display:block;font-size:13px;margin-bottom:4px;color:#e4ebef}.suggestion span{font-size:12px;color:#8794a1}
-    .messages{width:min(790px,100%);margin:0 auto;padding:34px 24px 20px;display:flex;flex-direction:column;gap:24px}.message{display:flex;gap:13px;align-items:flex-start}.message.user{flex-direction:row-reverse}.message-icon{width:31px;height:31px;flex:0 0 31px;border-radius:11px;background:#263222;color:var(--lime);display:grid;place-items:center;font-size:16px}.message.user .message-icon{background:#283441;color:#dce8f2}.message-body{max-width:calc(100% - 45px);padding:11px 15px;border-radius:4px 15px 15px 15px;background:#141b23;color:#e5ebf0;white-space:pre-wrap;overflow-wrap:anywhere}.message.user .message-body{background:#1c2a20;border:1px solid #34472b;border-radius:15px 4px 15px 15px}.message-note{color:#8c9aa6;font-size:12px;margin-top:8px}
-    .composer-wrap{padding:14px 22px 20px;background:linear-gradient(transparent,#0b0e12 24%)}.composer{width:min(790px,100%);margin:0 auto;border:1px solid #35414c;background:#141b22;border-radius:19px;padding:12px 13px 10px;box-shadow:0 15px 55px #0005;transition:border .2s}.composer:focus-within{border-color:#718d48}.composer textarea{display:block;width:100%;resize:none;max-height:180px;min-height:28px;border:0;outline:0;background:transparent;color:#f1f5f7;padding:4px 5px 10px;font-size:14px}.composer textarea::placeholder{color:#778492}.composer-bottom{display:flex;align-items:center;justify-content:space-between}.composer-hint{font-size:11px;color:#73808d;padding-left:5px}.send{width:36px;height:36px;border:0;border-radius:12px;background:var(--lime);color:#17200d;font-size:18px;font-weight:800;display:grid;place-items:center;transition:.18s}.send:hover{background:#d7ff8d;transform:translateY(-1px)}.send:disabled{opacity:.35;cursor:not-allowed;transform:none}.disclaimer{text-align:center;color:#66727e;font-size:10px;margin-top:9px}
-    .mobile-shade{display:none}
-    @media(max-width:760px){.sidebar{position:fixed;inset:0 auto 0 0;height:100dvh;transform:translateX(-102%);box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.mobile-shade.show{display:block;position:fixed;inset:0;background:#0009;z-index:4}.topbar{padding:0 14px}.byline{display:none}.welcome{padding:28px 18px 35px}.welcome-mark{width:66px;height:66px;font-size:36px}.suggestions{grid-template-columns:1fr}.suggestion{min-height:65px}.composer-wrap{padding:10px 12px 13px}.messages{padding:24px 14px 15px}.model-pill{font-size:12px}}
-    @media(min-width:761px){.sidebar.collapsed{width:0;flex-basis:0;padding-left:0;padding-right:0;overflow:hidden;border:0}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e12"><meta name="description" content="DUCKIA by Banano Studio">
+<title>DUCKIA — Banano Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e12;--panel:#111820;--panel2:#18212b;--line:#28333e;--text:#f4f7f8;--muted:#91a0ad;--lime:#c6f36a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100dvh}button,textarea{font:inherit}button{cursor:pointer;color:inherit}.hidden{display:none!important}
+.auth-screen{min-height:100dvh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 0%,#26351b 0,transparent 48%),var(--bg)}.auth-card{width:min(430px,100%);padding:34px;border:1px solid var(--line);border-radius:24px;background:#111820ed;box-shadow:0 25px 90px #0008;text-align:center}.duck{width:68px;height:68px;margin:0 auto 18px;border-radius:22px;background:var(--lime);display:grid;place-items:center;font-size:38px}.auth-card h1{margin:0;font-size:32px;letter-spacing:-1px}.auth-card p{color:var(--muted);margin:8px 0 26px}.btn{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 16px;background:var(--panel2);font-weight:650}.btn.primary{background:var(--lime);color:#17200e;border-color:var(--lime)}.btn+.btn{margin-top:11px}.fine{font-size:11px!important;margin:20px 0 0!important}
+.app{height:100dvh;display:flex;background:radial-gradient(ellipse at 55% 0%,#18221a 0,transparent 42%),var(--bg)}.sidebar{width:270px;flex:0 0 270px;background:#0e1217f5;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;z-index:4}.brand{display:flex;align-items:center;gap:11px;padding:4px 7px 22px}.brand-mark{width:39px;height:39px;border-radius:14px;background:var(--lime);display:grid;place-items:center;font-size:23px}.brand-name{font-weight:800;font-size:18px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}.new-chat{width:100%;text-align:left;background:#182117;border:1px solid #3b4a35;border-radius:12px;padding:12px;font-weight:650}.side-label{font-size:10px;color:#74808d;letter-spacing:1.5px;margin:24px 8px 9px;text-transform:uppercase}.history{overflow:auto;flex:1}.history-item{width:100%;padding:9px 10px;margin:2px 0;border:0;border-radius:9px;background:transparent;color:#aeb8c3;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.history-item.active,.history-item:hover{background:#1b242d;color:white}.profile{border-top:1px solid var(--line);padding:14px 6px 2px;display:flex;align-items:center;gap:10px}.avatar{width:35px;height:35px;border-radius:50%;background:#293522;color:var(--lime);display:grid;place-items:center}.profile-name{font-size:13px;font-weight:650}.profile-sub{font-size:11px;color:var(--muted)}.main{min-width:0;flex:1;display:flex;flex-direction:column}.topbar{height:64px;flex:0 0 64px;border-bottom:1px solid #202832;display:flex;align-items:center;justify-content:space-between;padding:0 24px}.top-left,.top-right{display:flex;align-items:center;gap:12px}.icon-btn{width:37px;height:37px;border:1px solid var(--line);background:#121820;border-radius:11px}.model{font-size:13px;font-weight:700}.status{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin-right:7px}.byline{font-size:11px;color:#84919d}.conversation{flex:1;min-height:0;overflow:auto}.welcome{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 20px}.welcome-mark{width:76px;height:76px;border-radius:25px;background:linear-gradient(145deg,#dcff96,#a8d84b);display:grid;place-items:center;font-size:42px;margin-bottom:22px}.welcome h2{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 12px}.welcome h2 span{color:var(--lime)}.welcome p{max-width:490px;color:var(--muted);margin:0 0 28px}.suggestions{width:min(680px,100%);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.suggestion{border:1px solid var(--line);background:#111820;border-radius:13px;padding:14px;text-align:left}.suggestion strong{display:block;font-size:13px}.suggestion span{font-size:12px;color:var(--muted)}.messages{width:min(790px,100%);margin:0 auto;padding:30px 22px;display:flex;flex-direction:column;gap:20px}.message{display:flex;gap:12px;align-items:flex-start}.message.user{flex-direction:row-reverse}.message-icon{width:31px;height:31px;flex:0 0 31px;border-radius:10px;background:#293522;color:var(--lime);display:grid;place-items:center}.message.user .message-icon{background:#283441;color:#e2edf7}.message-body{max-width:calc(100% - 44px);padding:11px 14px;border-radius:4px 14px 14px 14px;background:#141b23;white-space:pre-wrap;overflow-wrap:anywhere}.message.user .message-body{background:#1c2a20;border:1px solid #34472b;border-radius:14px 4px 14px 14px}.composer-wrap{padding:12px 20px 17px;background:linear-gradient(transparent,#0b0e12 25%)}.composer{width:min(790px,100%);margin:auto;border:1px solid #35414c;background:#141b22;border-radius:18px;padding:12px}.composer textarea{display:block;width:100%;min-height:30px;max-height:170px;resize:none;border:0;outline:0;background:transparent;color:white;padding:4px 5px 10px}.composer-bottom{display:flex;align-items:center;justify-content:space-between}.hint,.disclaimer{font-size:10px;color:#74808d}.send{width:36px;height:36px;border:0;border-radius:11px;background:var(--lime);color:#17200d;font-size:19px;font-weight:800}.send:disabled{opacity:.35}.disclaimer{text-align:center;margin-top:8px}.mobile-shade{display:none}
+@media(max-width:760px){.sidebar{position:fixed;inset:0 auto 0 0;height:100dvh;transform:translateX(-102%);transition:transform .2s;box-shadow:20px 0 50px #0008}.sidebar.open{transform:translateX(0)}.mobile-shade.show{display:block;position:fixed;inset:0;background:#0009;z-index:3}.topbar{padding:0 13px}.byline{display:none}.suggestions{grid-template-columns:1fr}.welcome{padding:22px 16px}.composer-wrap{padding:9px 11px 12px}.messages{padding:22px 13px}.auth-card{padding:26px 20px}}
+</style>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand"><div class="duck-mark">🦆</div><div><div class="brand-name">DUCKIA</div><div class="brand-sub">by Banano Studio</div></div></div>
-    <button class="new-chat" id="newChat"><span class="plus">＋</span> Nueva conversación</button>
-    <div class="side-label">Recientes</div>
-    <div class="history" id="history"></div>
-    <div class="side-bottom"><div class="profile"><div class="avatar">D</div><div><div class="profile-name">Invitado</div><div class="profile-sub">Espacio personal</div></div></div></div>
-  </aside>
-  <div class="mobile-shade" id="shade"></div>
-  <main class="main">
-    <header class="topbar">
-      <div class="top-left"><button class="icon-btn" id="menuBtn" aria-label="Abrir menú">☰</button><div class="model-pill"><span class="status-dot"></span> DUCKIA <span style="color:#758391;font-weight:400">· Vista previa</span></div></div>
-      <div class="top-right"><div class="byline">Una creación de <strong>Banano Studio</strong></div><button class="icon-btn" id="clearBtn" title="Nueva conversación" aria-label="Nueva conversación">＋</button></div>
-    </header>
-    <section class="conversation" id="conversation">
-      <div class="welcome" id="welcome">
-        <div class="welcome-mark">🦆</div>
-        <h1>Hola, soy <span>DUCKIA.</span></h1>
-        <p>Tu espacio para pensar, aprender, crear y resolver ideas. ¿Qué te gustaría hacer hoy?</p>
-        <div class="suggestions">
-          <button class="suggestion" data-prompt="Ayúdame a aprender algo nuevo"><strong>📚 Aprender algo nuevo</strong><span>Explica cualquier tema paso a paso.</span></button>
-          <button class="suggestion" data-prompt="Ayúdame a desarrollar una idea"><strong>💡 Desarrollar una idea</strong><span>Convierte una idea en un plan.</span></button>
-          <button class="suggestion" data-prompt="Ayúdame a escribir algo creativo"><strong>✍️ Crear y escribir</strong><span>Historias, textos y proyectos.</span></button>
-          <button class="suggestion" data-prompt="Ayúdame a resolver un problema"><strong>🧩 Resolver un problema</strong><span>Ordena los pasos y encuentra soluciones.</span></button>
-        </div>
-      </div>
-      <div class="messages" id="messages" hidden></div>
-    </section>
-    <div class="composer-wrap">
-      <form class="composer" id="composer">
-        <textarea id="prompt" rows="1" placeholder="Escribe un mensaje a DUCKIA..." aria-label="Escribe un mensaje"></textarea>
-        <div class="composer-bottom"><span class="composer-hint">Enter para enviar · Shift + Enter para nueva línea</span><button class="send" id="sendBtn" type="submit" aria-label="Enviar" disabled>↑</button></div>
-      </form>
-      <div class="disclaimer">DUCKIA está en desarrollo. Las respuestas inteligentes se activarán al conectar su motor de IA.</div>
-    </div>
-  </main>
-</div>
-<script>
-(() => {
-  const $ = (id) => document.getElementById(id);
-  const prompt = $('prompt'), messages = $('messages'), welcome = $('welcome'), history = $('history');
-  let chats = JSON.parse(localStorage.getItem('duckia_chats') || '[]');
-  let activeId = null;
-  const save = () => localStorage.setItem('duckia_chats', JSON.stringify(chats));
-  const titleOf = (chat) => chat.title || 'Nueva conversación';
-  function renderHistory(){
-    history.innerHTML = '';
-    [...chats].reverse().forEach(chat => {
-      const b = document.createElement('button'); b.className = 'history-item' + (chat.id===activeId?' active':''); b.textContent = titleOf(chat); b.title = titleOf(chat);
-      b.onclick = () => { activeId=chat.id; renderChat(); closeMobile(); };
-      history.appendChild(b);
-    });
-  }
-  function renderChat(){
-    const chat = chats.find(c=>c.id===activeId);
-    if(!chat || !chat.messages.length){ welcome.hidden=false; messages.hidden=true; messages.innerHTML=''; }
-    else {
-      welcome.hidden=true; messages.hidden=false; messages.innerHTML='';
-      chat.messages.forEach(m=>{
-        const row=document.createElement('div'); row.className='message '+m.role;
-        const icon=document.createElement('div'); icon.className='message-icon'; icon.textContent=m.role==='user'?'●':'🦆';
-        const body=document.createElement('div'); body.className='message-body'; body.textContent=m.content;
-        row.append(icon,body); messages.appendChild(row);
-      });
-      $('conversation').scrollTop=$('conversation').scrollHeight;
-    }
-    renderHistory();
-  }
-  function newChat(){ activeId=null; prompt.value=''; resize(); renderChat(); closeMobile(); prompt.focus(); }
-  function resize(){ prompt.style.height='auto'; prompt.style.height=Math.min(prompt.scrollHeight,180)+'px'; $('sendBtn').disabled=!prompt.value.trim(); }
-  function send(text){
-    const value=(text ?? prompt.value).trim(); if(!value) return;
-    let chat=chats.find(c=>c.id===activeId);
-    if(!chat){ chat={id:Date.now().toString(),title:value.slice(0,38),messages:[]}; chats.push(chat); activeId=chat.id; }
-    chat.messages.push({role:'user',content:value});
-    chat.messages.push({role:'assistant',content:'¡Gracias por probar DUCKIA! 🦆\n\nLa interfaz ya está preparada. El motor de inteligencia artificial todavía no está conectado, así que aún no puedo generar respuestas reales. Ese será el siguiente paso del proyecto.'});
-    save(); prompt.value=''; resize(); renderChat();
-  }
-  function closeMobile(){ $('sidebar').classList.remove('open'); $('shade').classList.remove('show'); }
-  $('newChat').onclick=newChat; $('clearBtn').onclick=newChat;
-  $('menuBtn').onclick=()=>{ if(innerWidth<=760){$('sidebar').classList.toggle('open');$('shade').classList.toggle('show');}else{$('sidebar').classList.toggle('collapsed');} };
-  $('shade').onclick=closeMobile;
-  prompt.addEventListener('input',resize);
-  prompt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});
-  $('composer').addEventListener('submit',e=>{e.preventDefault();send();});
-  document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.prompt)));
-  renderHistory(); renderChat(); resize();
-})();
+<section class="auth-screen" id="authScreen">
+ <div class="auth-card"><div class="duck">🦆</div><h1>DUCKIA</h1><p>Tu espacio para pensar, crear y descubrir.<br><b>by Banano Studio</b></p>
+ <button class="btn primary" id="googleBtn">Continuar con Google</button>
+ <button class="btn" id="guestBtn">Continuar como invitado</button>
+ <p class="fine">Al continuar, aceptas usar DUCKIA de forma responsable.<br>El modo invitado no guarda tus conversaciones.</p>
+ <p id="authError" role="status" style="color:#ff9b9b;font-size:12px"></p></div>
+</section>
+<div class="app hidden" id="app">
+ <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark">🦆</div><div><div class="brand-name">DUCKIA</div><div class="brand-sub">by Banano Studio</div></div></div>
+ <button class="new-chat" id="newChat">＋ &nbsp; Nueva conversación</button><div class="side-label">Recientes</div><div class="history" id="history"></div>
+ <div class="profile"><div class="avatar" id="avatar">I</div><div><div class="profile-name" id="profileName">Invitado</div><div class="profile-sub" id="profileSub">Solo esta sesión</div></div></div></aside>
+ <div class="mobile-shade" id="shade"></div><main class="main">
+ <header class="topbar"><div class="top-left"><button class="icon-btn" id="menuBtn" aria-label="Menú">☰</button><div class="model"><span class="status"></span>DUCKIA</div></div><div class="top-right"><div class="byline">Una creación de <b>Banano Studio</b></div><button class="icon-btn" id="signOutBtn" title="Salir">↪</button></div></header>
+ <section class="conversation" id="conversation"><div class="welcome" id="welcome"><div class="welcome-mark">🦆</div><h2>Hola, soy <span>DUCKIA.</span></h2><p>Tu espacio para pensar, aprender, crear y resolver ideas. ¿Qué te gustaría hacer hoy?</p><div class="suggestions">
+ <button class="suggestion" data-prompt="Ayúdame a aprender algo nuevo"><strong>📚 Aprender algo nuevo</strong><span>Explica cualquier tema paso a paso.</span></button>
+ <button class="suggestion" data-prompt="Ayúdame a desarrollar una idea"><strong>💡 Desarrollar una idea</strong><span>Convierte una idea en un plan.</span></button>
+ <button class="suggestion" data-prompt="Ayúdame a escribir algo creativo"><strong>✍️ Crear y escribir</strong><span>Historias, textos y proyectos.</span></button>
+ <button class="suggestion" data-prompt="Ayúdame a resolver un problema"><strong>🧩 Resolver un problema</strong><span>Ordena los pasos y encuentra soluciones.</span></button></div></div><div class="messages hidden" id="messages"></div></section>
+ <div class="composer-wrap"><form class="composer" id="composer"><textarea id="prompt" rows="1" placeholder="Escribe un mensaje a DUCKIA..." aria-label="Escribe un mensaje"></textarea><div class="composer-bottom"><span class="hint">Enter para enviar · Shift + Enter para nueva línea</span><button class="send" id="sendBtn" type="submit" disabled>↑</button></div></form><div class="disclaimer" id="disclaimer">El motor de respuestas de DUCKIA aún no está conectado.</div></div>
+ </main></div>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://xqsgfegbomgddmrrhisj.supabase.co';
+const SUPABASE_KEY='sb_publishable_gvuf0TGb4O9hyu6V1U3_rA_t8SXs4T5';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let user=null,guest=false,chats=[],activeId=null;
+const setError=t=>$('authError').textContent=t||'';
+$('googleBtn').onclick=async()=>{setError('');const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(error)setError('No se pudo iniciar sesión: '+error.message)};
+$('guestBtn').onclick=()=>{guest=true;user=null;chats=[];activeId=null;enterApp()};
+$('signOutBtn').onclick=async()=>{if(user)await supabase.auth.signOut();user=null;guest=false;chats=[];activeId=null;$('app').classList.add('hidden');$('authScreen').classList.remove('hidden')};
+supabase.auth.onAuthStateChange(async(_event,session)=>{if(session?.user){user=session.user;guest=false;await loadChats();enterApp()}});
+async function loadChats(){const {data,error}=await supabase.from('duckia_conversations').select('id,title,messages,created_at,updated_at').order('updated_at',{ascending:false});if(error){console.error(error);chats=[]}else chats=data||[];renderHistory()}
+function enterApp(){ $('authScreen').classList.add('hidden');$('app').classList.remove('hidden');$('profileName').textContent=user?.user_metadata?.full_name||user?.email||'Invitado';$('profileSub').textContent=user?'Cuenta de Google · Historial sincronizado':'Solo esta sesión · No se guarda';$('avatar').textContent=(user?.email||'I').slice(0,1).toUpperCase();$('disclaimer').textContent='El motor de respuestas de DUCKIA aún no está conectado.';renderChat();renderHistory()}
+function renderHistory(){const root=$('history');root.innerHTML='';for(const c of chats){const b=document.createElement('button');b.className='history-item'+(c.id===activeId?' active':'');b.textContent=c.title||'Nueva conversación';b.onclick=()=>{activeId=c.id;renderChat();closeMobile()};root.append(b)}}
+function renderChat(){const chat=chats.find(c=>c.id===activeId);const list=chat?.messages||[];$('welcome').classList.toggle('hidden',list.length>0);$('messages').classList.toggle('hidden',!list.length);$('messages').innerHTML='';for(const m of list){const row=document.createElement('div');row.className='message '+m.role;const icon=document.createElement('div');icon.className='message-icon';icon.textContent=m.role==='user'?'●':'🦆';const body=document.createElement('div');body.className='message-body';body.textContent=m.content;row.append(icon,body);$('messages').append(row)}$('conversation').scrollTop=$('conversation').scrollHeight;renderHistory()}
+function newChat(){activeId=null;$('prompt').value='';resize();renderChat();closeMobile()}
+function resize(){$('prompt').style.height='auto';$('prompt').style.height=Math.min($('prompt').scrollHeight,170)+'px';$('sendBtn').disabled=!$('prompt').value.trim()}
+async function persist(chat){if(!user)return;const payload={user_id:user.id,title:chat.title,messages:chat.messages,updated_at:new Date().toISOString()};const {data,error}=await supabase.from('duckia_conversations').upsert(chat.id?{...payload,id:chat.id}:payload).select('id').single();if(error){console.error(error);$('disclaimer').textContent='No se pudo sincronizar el historial. Revisa tu conexión.';return}chat.id=data.id}
+async function send(value){value=(value??$('prompt').value).trim();if(!value)return;let chat=chats.find(c=>c.id===activeId);if(!chat){chat={id:null,title:value.slice(0,60),messages:[]};chats.unshift(chat);activeId=null}chat.messages.push({role:'user',content:value});$('prompt').value='';resize();renderChat();await persist(chat);if(chat.id)activeId=chat.id;renderHistory();$('disclaimer').textContent='Tu mensaje está en la conversación. El motor de IA todavía debe conectarse para generar respuestas.'}
+function closeMobile(){$('sidebar').classList.remove('open');$('shade').classList.remove('show')}
+$('newChat').onclick=newChat;$('menuBtn').onclick=()=>{$('sidebar').classList.toggle('open');$('shade').classList.toggle('show')};$('shade').onclick=closeMobile;
+$('prompt').addEventListener('input',resize);$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+$('composer').addEventListener('submit',e=>{e.preventDefault();send()});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>send(b.dataset.prompt));
+const {data:{session}}=await supabase.auth.getSession();if(session?.user){user=session.user;await loadChats();enterApp()}
 </script>
-</body>
-</html>
+</body></html>
