@@ -31,7 +31,7 @@
  <button class="suggestion" data-prompt="Ayúdame a desarrollar una idea"><strong>💡 Desarrollar una idea</strong><span>Convierte una idea en un plan.</span></button>
  <button class="suggestion" data-prompt="Ayúdame a escribir algo creativo"><strong>✍️ Crear y escribir</strong><span>Historias, textos y proyectos.</span></button>
  <button class="suggestion" data-prompt="Ayúdame a resolver un problema"><strong>🧩 Resolver un problema</strong><span>Ordena los pasos y encuentra soluciones.</span></button></div></div><div class="messages hidden" id="messages"></div></section>
- <div class="composer-wrap"><form class="composer" id="composer"><textarea id="prompt" rows="1" placeholder="Escribe un mensaje a DUCKIA..." aria-label="Escribe un mensaje"></textarea><div class="composer-bottom"><span class="hint">Enter para enviar · Shift + Enter para nueva línea</span><button class="send" id="sendBtn" type="submit" disabled>↑</button></div></form><div class="disclaimer" id="disclaimer">El motor de respuestas de DUCKIA aún no está conectado.</div></div>
+ <div class="composer-wrap"><form class="composer" id="composer"><textarea id="prompt" rows="1" placeholder="Escribe un mensaje a DUCKIA..." aria-label="Escribe un mensaje"></textarea><div class="composer-bottom"><span class="hint">Enter para enviar · Shift + Enter para nueva línea</span><button class="send" id="sendBtn" type="submit" disabled>↑</button></div></form><div class="disclaimer" id="disclaimer">DUCKIA CORE · Preparando el motor de inteligencia.</div></div>
  </main></div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -52,7 +52,24 @@ function renderChat(){const chat=chats.find(c=>c.id===activeId);const list=chat?
 function newChat(){activeId=null;$('prompt').value='';resize();renderChat();closeMobile()}
 function resize(){$('prompt').style.height='auto';$('prompt').style.height=Math.min($('prompt').scrollHeight,170)+'px';$('sendBtn').disabled=!$('prompt').value.trim()}
 async function persist(chat){if(!user)return;const payload={user_id:user.id,title:chat.title,messages:chat.messages,updated_at:new Date().toISOString()};const {data,error}=await supabase.from('duckia_conversations').upsert(chat.id?{...payload,id:chat.id}:payload).select('id').single();if(error){console.error(error);$('disclaimer').textContent='No se pudo sincronizar el historial. Revisa tu conexión.';return}chat.id=data.id}
-async function send(value){value=(value??$('prompt').value).trim();if(!value)return;let chat=chats.find(c=>c.id===activeId);if(!chat){chat={id:null,title:value.slice(0,60),messages:[]};chats.unshift(chat);activeId=null}chat.messages.push({role:'user',content:value});$('prompt').value='';resize();renderChat();await persist(chat);if(chat.id)activeId=chat.id;renderHistory();$('disclaimer').textContent='Tu mensaje está en la conversación. El motor de IA todavía debe conectarse para generar respuestas.'}
+async function send(value){
+ value=(value??$('prompt').value).trim();if(!value)return;
+ let chat=chats.find(c=>c.id===activeId);
+ if(!chat){chat={id:null,title:value.slice(0,60),messages:[]};chats.unshift(chat);activeId=null}
+ chat.messages.push({role:'user',content:value});
+ $('prompt').value='';resize();renderChat();$('disclaimer').textContent='DUCKIA CORE está pensando…';
+ await persist(chat);if(chat.id)activeId=chat.id;renderHistory();
+ try{
+  const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:chat.messages.slice(-20)})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result?.error||'No se pudo obtener una respuesta.');
+  chat.messages.push({role:'assistant',content:result.answer});
+  $('disclaimer').textContent='DUCKIA CORE · Respuesta generada por el modelo conectado.';
+  renderChat();await persist(chat);
+ }catch(error){
+  $('disclaimer').textContent=error.message||'No se pudo conectar con DUCKIA CORE.';
+ }
+}
 function closeMobile(){$('sidebar').classList.remove('open');$('shade').classList.remove('show')}
 $('newChat').onclick=newChat;$('menuBtn').onclick=()=>{$('sidebar').classList.toggle('open');$('shade').classList.toggle('show')};$('shade').onclick=closeMobile;
 $('prompt').addEventListener('input',resize);$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
