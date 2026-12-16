@@ -125,9 +125,9 @@ module.exports = async function handler(req, res) {
             academic.year ? 'Año: ' + academic.year : '',
             academic.abstract ? 'Resumen disponible: ' + academic.abstract : 'No se encontró un resumen público para esta publicación.'
           ].filter(Boolean).join('\n\n');
-          const answer = 'Encontré una publicación en el catálogo académico OpenAlex:\\n\\n' +
-            academic.title + '\n\n' + details + '\\n\\nFuente: OpenAlex\\n' + academic.url +
-            '\\n\\nEste registro ayuda a localizar investigación; revisa el artículo original y su metodología antes de sacar conclusiones.';
+          const answer = 'Encontré una publicación en el catálogo académico OpenAlex:\n\n' +
+            academic.title + '\n\n' + details + '\n\nFuente: OpenAlex\n' + academic.url +
+            '\n\nEste registro ayuda a localizar investigación; revisa el artículo original y su metodología antes de sacar conclusiones.';
           return json(res, 200, {
             answer,
             engine: 'DUCK-IA Contextual Knowledge v4 + búsqueda académica',
