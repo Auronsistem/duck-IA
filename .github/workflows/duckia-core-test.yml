@@ -23,6 +23,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check DUCK-IA page JavaScript syntax
+        run: node duckia_core_js/check-inline-syntax.js
       - name: Run DUCKIA core self-tests
         run: node duckia_core_js/selftest.js
       - name: Test the local chat API
