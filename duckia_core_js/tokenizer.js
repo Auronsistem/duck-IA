@@ -26,8 +26,9 @@ function tokenizerFromJSON(data) {
     throw new Error('Tokenizador DUCKIA inválido.');
   }
   // Compatibilidad con tokenizadores v1 y el nuevo formato v2.
-  if (data.tokens[1] !== '<UNK>') data.tokens.splice(1, 0, '<UNK>');
-  return createTokenizer(data.tokens);
+  const tokens = data.tokens.slice();
+  if (tokens[1] !== '<UNK>') tokens.splice(1, 0, '<UNK>');
+  return createTokenizer(tokens);
 }
 
 module.exports = { buildTokenizer, tokenizerFromJSON };
