@@ -1,7 +1,7 @@
 'use strict';
 
-// Resolve preguntas de seguimiento usando los mensajes recientes del mismo chat.
-// No inventa contenido: añade el tema previo para mejorar la recuperación del corpus.
+// Resuelve preguntas de seguimiento con el último tema planteado en el chat.
+// El motor sigue respondiendo solo con información recuperada de sus fuentes.
 
 const FOLLOW_UP_PATTERNS = [
   /^(?:y|tambien|ademas|entonces|ok y|vale y)\b/i,
@@ -11,11 +11,18 @@ const FOLLOW_UP_PATTERNS = [
   /\b(?:que caracteristicas|cuales son|como funciona|por que sucede|que sucede despues)\b/i
 ];
 
-function isFollowUp(question) {
-  const text = String(question || '').trim()
-    .toLocaleLowerCase('es')
+function normalize(text) {
+  return String(text || '').trim().toLocaleLowerCase('es')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function isFollowUp(question) {
+  const text = normalize(question);
   if (!text) return false;
+  // Estas intenciones tienen sentido por sí mismas y no deben heredar otro tema.
+  if (/^(?:y )?(?:hola|buenas|buenos dias|buenas tardes|buenas noches|quien eres|que eres|que puedes hacer)\b/.test(text)) {
+    return false;
+  }
   return FOLLOW_UP_PATTERNS.some(pattern => pattern.test(text));
 }
 
@@ -38,9 +45,12 @@ function contextualizeQuestion(messages) {
 
   const previousTopic = previousUser.content.trim().slice(0, 700);
   return {
-    question: 'Tema de la pregunta anterior: ' + previousTopic + '\nPregunta de seguimiento: ' + question,
+    // Usamos la pregunta anterior como consulta temática principal: evita que
+    // palabras genéricas del seguimiento bajen la puntuación de recuperación.
+    question: previousTopic,
     contextUsed: true,
-    previousQuestion: previousTopic
+    previousQuestion: previousTopic,
+    followUpQuestion: question
   };
 }
 
