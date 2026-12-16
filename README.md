@@ -45,3 +45,12 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Las bibliotecas de lectura PDF, DOCX y OCR se cargan desde jsDelivr cuando se necesitan; la primera lectura puede requerir conexión a internet.
 - Las cargas siguen en Supabase Storage privado, con políticas RLS para que cada cuenta solo pueda acceder a sus propios archivos.
 
+## Etapa 17 — respuestas coherentes y control de relevancia
+
+- Se añadió una calculadora aritmética determinista para expresiones básicas con suma, resta, multiplicación, división y paréntesis. No utiliza la función eval.
+- Se endureció el buscador del corpus: las preguntas cortas necesitan coincidencias más completas, para evitar que una palabra aislada provoque respuestas de otro tema.
+- Se preservó la expansión de sinónimos, contabilizando la coincidencia como parte del término original.
+- Se retiró el generador neuronal experimental del flujo de respuestas públicas. El prototipo de predicción de caracteres aún no tiene calidad conversacional y no debe mostrarse como si fuera una respuesta fiable.
+- Se añadieron pruebas de regresión para 4+4, operaciones con paréntesis, división entre cero y preguntas sin coincidencias relevantes.
+- Las pruebas de CI del commit 17c28e8 finalizaron correctamente y Vercel publicó ese commit en producción.
+- Limitación vigente: la recuperación de textos y Wikipedia no sustituye un modelo generativo general. Para responder de forma natural a preguntas abiertas, crear sitios web, explicar recetas o resolver preguntas históricas complejas, falta integrar y evaluar un modelo conversacional con capacidad real de razonamiento.
