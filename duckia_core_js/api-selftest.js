@@ -18,6 +18,22 @@ function mockResponse() {
 async function main() {
   const neuralRuntime = require('./neural-runtime');
   assert.equal(neuralRuntime.loadRuntime(), null, 'El modelo neuronal debe permanecer apagado por defecto.');
+  const { respondToIntent } = require('./dialogue');
+  assert.match(respondToIntent('hola').answer, /¡Hola!/);
+  assert.match(respondToIntent('ok?').answer, /De acuerdo/);
+  assert.match(respondToIntent('crea un sitio web').answer, /¿De qué será la página/);
+  assert.match(respondToIntent('¿Cómo preparo pan?').answer, /500 g de harina/);
+  assert.match(respondToIntent('¿Quién conquistó América?').answer, /No hubo una sola persona/);
+  assert.equal(respondToIntent('pregunta desconocida'), null);
+
+  const bread = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Cómo preparo pan?' }] }
+  }, bread);
+  assert.equal(bread.body.source, 'dialogue-recipe-bread');
+  assert.match(bread.body.answer, /levadura/);
+
   const good = mockResponse();
   await handler({
     method: 'POST',
