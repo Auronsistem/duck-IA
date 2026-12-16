@@ -67,5 +67,11 @@ assert.match(mathAnswer.answer, /numerador|denominador/i);
 const unknownAnswer = knowledge.answer('¿Qué es la tokenización cuántica de cristales?');
 assert.equal(unknownAnswer.found, false, 'La base debe reconocer cuando no tiene información suficiente.');
 assert.ok(knowledge.size >= 10, 'La base local debe cargar los párrafos del corpus.');
+const aiAnswer = knowledge.answer('¿Qué es la IA?');
+assert.equal(aiAnswer.found, true, 'El buscador debe reconocer IA como inteligencia artificial.');
+assert.match(aiAnswer.answer, /inteligencia artificial/i);
+const pcResults = knowledge.search('¿Cómo funciona un ordenador?');
+assert.ok(pcResults.length > 0, 'El buscador debe reconocer ordenador como computadora.');
+
 
 console.log('DUCKIA CORE: todas las pruebas básicas pasaron.');
