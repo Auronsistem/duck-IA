@@ -62,3 +62,12 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - El módulo no es un LLM ni una red neuronal generativa: es una primera capa de diálogo controlada, con respuestas limitadas a intenciones probadas.
 - Se agregaron pruebas de regresión en api-selftest.js para las intenciones principales. El despliegue de producción de la revisión de diálogo quedó en estado READY.
 - Las preguntas no reconocidas siguen usando el corpus y la consulta enciclopédica; si no hay coincidencia fiable, DUCK-IA debe admitir que no encontró información en lugar de inventar.
+
+
+## Etapa 19 — DUCK-IA Dialogue Core v2
+
+- Se amplió el reconocimiento de intenciones para identidad, capacidades, ayuda inicial, agradecimientos, despedidas y solicitudes de aclaración.
+- Se añadió continuidad básica para “repite” y “hazlo más corto”, usando únicamente la última respuesta del asistente disponible en el historial enviado.
+- La API entrega el historial previo al módulo de diálogo para resolver esas referencias sencillas.
+- Se agregaron pruebas de regresión para las nuevas intenciones y la continuidad conversacional.
+- Esta versión sigue siendo un sistema determinista de reglas y recuperación; no es todavía un modelo generativo general ni aprende automáticamente de las conversaciones.
