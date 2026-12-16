@@ -75,3 +75,12 @@ GitHub Actions ejecuta las pruebas del núcleo, la API y un entrenamiento peque�
 - Las consultas externas tienen tiempo límite y fallan de forma controlada: si una fuente no responde, DUCK-IA continúa con las alternativas disponibles.
 - Un resultado de búsqueda es material de referencia, no una verificación automática de su exactitud. El usuario debe revisar el artículo original y contrastar fuentes, especialmente en temas importantes.
 - Pruebas automatizadas cubren el adaptador de Wikipedia y la reconstrucción de metadatos académicos de OpenAlex.
+
+## Etapa 14 — seguridad, privacidad y límites operativos
+
+- La API de chat solo acepta POST, valida roles y tamaños de mensajes, limita el cuerpo a 64 KiB y devuelve errores JSON sin almacenar el texto de la solicitud en logs propios.
+- Se añaden comprobación de origen cuando el navegador envía el encabezado Origin y cabeceras HTTP defensivas.
+- Hay un límite de 30 solicitudes por minuto por IP como protección básica en memoria. En funciones serverless puede reiniciarse y no sustituye un limitador persistente distribuido; para producción con alto tráfico debe migrarse a un servicio de límites compartido.
+- Las claves privilegiadas de Supabase, GitHub y Vercel no deben exponerse en el navegador. Las integraciones externas requieren autorización del servidor y permisos mínimos.
+- Las valoraciones de respuestas se vinculan al usuario mediante RLS. No se debe introducir información personal o secreta en el corpus de entrenamiento.
+- Los resultados externos son referencias, no garantías de veracidad. Las decisiones importantes requieren contraste con fuentes primarias.
