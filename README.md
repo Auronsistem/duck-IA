@@ -100,10 +100,10 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 
 ## Etapa 22 — revisión y biblioteca aprobada
 
-- Se creó `public.duckia_knowledge_base`, que contiene únicamente propuestas aprobadas y es de solo lectura para `anon` y `authenticated`.
+- Se creó `public.duckia_knowledge_base`, que contiene únicamente propuestas aprobadas y permite lectura pública; solo un administrador autenticado puede insertar mediante RLS.
 - Se asignó el rol administrativo mediante `auth.users.raw_app_meta_data` a la cuenta principal de Google vinculada al correo de la cuenta GitHub del proyecto. La autorización usa `app_metadata`, nunca `user_metadata` editable por el usuario.
 - El panel **Revisión de conocimientos** solo se muestra cuando el JWT de la sesión contiene `app_metadata.role = admin`. Permite leer propuestas pendientes y aprobar o rechazar cada una.
-- La función `duckia_review_knowledge_proposal` valida el rol en el servidor, solo acepta decisiones válidas y registra quién revisó y cuándo. Su ejecución está revocada para `anon` y `PUBLIC`; la tabla aprobada no admite inserciones desde clientes.
+- La función `duckia_review_knowledge_proposal` usa `SECURITY INVOKER`, valida el rol en el servidor, solo acepta decisiones válidas y registra quién revisó y cuándo. Su ejecución está revocada para `anon` y `PUBLIC`; las políticas RLS permiten actualizar estados e insertar conocimiento aprobado únicamente a administradores.
 - Al aprobar, el contenido se copia a `duckia_knowledge_base`. La API consulta esa biblioteca pública de solo lectura, la incorpora al motor de recuperación y mantiene una caché de 60 segundos. Si Supabase no responde, continúa con el corpus local.
 - Se añadió una prueba del motor para recuperar contenido nuevo y se desactiva la consulta remota durante el self-test.
 - Las fuentes se muestran como parte del contenido recuperado. La aprobación es una revisión editorial del proyecto, no una garantía absoluta de veracidad; conviene contrastar las fuentes.
