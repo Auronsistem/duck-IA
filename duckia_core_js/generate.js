@@ -47,8 +47,8 @@ try {
   const promptIds = tokenizer.encode(prompt);
   const generatedIds = model.generate(promptIds, { maxNewTokens, temperature });
   const generatedText = tokenizer.decode(generatedIds);
-  process.stdout.write(prompt + generatedText + '\\n');
-  console.log('\\nModelo: DUCK-IA NEURAL | pasos de entrenamiento:', model.steps);
+  process.stdout.write(prompt + generatedText + '\n');
+  console.log('\nModelo: DUCK-IA NEURAL | pasos de entrenamiento:', model.steps);
   console.log('Nota: este prototipo predice caracteres; puede producir texto incoherente y no verifica hechos.');
 } catch (error) {
   console.error('No se pudo generar texto:', error.message);
