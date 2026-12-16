@@ -20,7 +20,7 @@ function getKnowledgeBase() {
   const extraPath = path.join(__dirname, '..', 'data', 'knowledge_extra.txt');
   const corpus = fs.readFileSync(corpusPath, 'utf8');
   const extra = fs.existsSync(extraPath) ? fs.readFileSync(extraPath, 'utf8') : '';
-  knowledgeBase = createKnowledgeBase(corpus + '\\n\\n' + extra);
+  knowledgeBase = createKnowledgeBase(corpus + '\n\n' + extra);
   return knowledgeBase;
 }
 
