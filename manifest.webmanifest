@@ -1,0 +1,20 @@
+{
+  "name": "DUCKIA — Banano Studio",
+  "short_name": "DUCKIA",
+  "description": "Tu espacio para pensar, aprender y crear.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0e12",
+  "theme_color": "#0b0e12",
+  "icons": [
+    {
+      "src": "/icons/duckia-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
