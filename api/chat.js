@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createKnowledgeBase } = require('../duckia_core_js/knowledge');
 const { contextualizeQuestion } = require('../duckia_core_js/context');
-const { searchWikipedia } = require('../duckia_core_js/wikipedia');
+const { searchWikipedia, searchOpenAlex } = require('../duckia_core_js/wikipedia');
 const { generateExperimentalReply } = require('../duckia_core_js/neural-runtime');
 
 const MAX_MESSAGES = 20;
@@ -65,6 +65,36 @@ module.exports = async function handler(req, res) {
         found: true,
         contextUsed: resolved.contextUsed
       });
+    }
+
+
+    // Si el usuario pide evidencia académica, priorizamos publicaciones científicas.
+    if (process.env.DUCKIA_DISABLE_OPENALEX !== '1' && /\\b(estudios?|investigaci[oó]n|art[ií]culos? cient[ií]ficos?|papers?|publicaciones acad[eé]micas?|evidencia cient[ií]fica)\\b/i.test(question)) {
+      try {
+        const academic = await searchOpenAlex(question);
+        if (academic) {
+          const details = [
+            academic.authors.length ? 'Autores: ' + academic.authors.join(', ') : '',
+            academic.year ? 'Año: ' + academic.year : '',
+            academic.abstract ? 'Resumen disponible: ' + academic.abstract : 'No se encontró un resumen público para esta publicación.'
+          ].filter(Boolean).join('\\n\\n');
+          const answer = 'Encontré una publicación en el catálogo académico OpenAlex:\\n\\n' +
+            academic.title + '\\n\\n' + details + '\\n\\nFuente: OpenAlex\\n' + academic.url +
+            '\\n\\nEste registro ayuda a localizar investigación; revisa el artículo original y su metodología antes de sacar conclusiones.';
+          return json(res, 200, {
+            answer,
+            engine: 'DUCK-IA Contextual Knowledge v4 + búsqueda académica',
+            source: 'openalex',
+            sourceUrl: academic.url,
+            sourceTitle: academic.title,
+            sourceYear: academic.year,
+            found: true,
+            contextUsed: resolved.contextUsed
+          });
+        }
+      } catch (error) {
+        console.warn('DUCK-IA: búsqueda académica no disponible:', error.message);
+      }
     }
 
     if (process.env.DUCKIA_DISABLE_WIKIPEDIA !== '1') {
