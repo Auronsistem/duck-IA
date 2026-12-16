@@ -10,6 +10,7 @@ on:
   pull_request:
     paths:
       - 'duckia_core_js/**'
+      - 'data/corpus.txt'
       - '.github/workflows/duckia-core-test.yml'
 
 jobs:
@@ -24,3 +25,5 @@ jobs:
           node-version: 22
       - name: Run DUCKIA core self-tests
         run: node duckia_core_js/selftest.js
+      - name: Train and validate the starter model
+        run: node duckia_core_js/train.js --data data/corpus.txt --steps 1200 --out /tmp/duckia-checkpoint.json --tokenizer-out /tmp/duckia-tokenizer.json
