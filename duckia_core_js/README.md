@@ -1,30 +1,28 @@
 # DUCK-IA CORE — cerebro experimental en JavaScript
 
-DUCK-IA está construyendo un motor propio por etapas, con JavaScript y sin depender de servicios de IA externos para la consulta local.
-
-## Requisitos
-- Node.js 18 o superior.
-- Una computadora; el primer modelo neuronal es pequeño y usa CPU.
+DUCK-IA desarrolla su motor con JavaScript y Node.js. No utiliza otro chatbot ni un proveedor de modelos generativos para responder.
 
 ## Componentes
-- `neural.js`: red neuronal experimental para predecir el siguiente carácter.
+- `neural.js`: red neuronal pequeña que aprende a predecir el siguiente carácter.
 - `tokenizer.js`: tokenizador de caracteres.
-- `train.js`: entrenamiento local y evaluación con texto reservado.
-- `knowledge.js`: buscador local que recupera fragmentos relevantes del corpus propio.
-- `memory.js`: memoria temporal limitada a una sesión.
-- `runtime.js`: carga el checkpoint neuronal entrenado.
-- `chat.js`: consola para probar el prototipo neuronal.
-- `selftest.js`: pruebas automáticas del motor, memoria y recuperación.
+- `train.js`: entrenamiento local y evaluación sobre texto reservado.
+- `knowledge.js`: buscador local de párrafos con ranking y equivalencias en español.
+- `wikipedia.js`: recuperación de entradas enciclopédicas en español como fuente adicional.
+- `memory.js`: memoria temporal de la sesión de entrenamiento/prueba.
+- `runtime.js`: carga el checkpoint neuronal.
+- `api/chat.js`: primero consulta la base propia y, cuando no encuentra información, intenta localizar una entrada de Wikipedia y muestra su enlace de origen.
 
-## Conocimiento local del chat web
+## Conocimiento del chat web
 
-El endpoint `api/chat.js` utiliza `knowledge.js` y el corpus `data/corpus.txt`. No envía los mensajes a un proveedor externo. Busca coincidencias en los párrafos propios y devuelve los fragmentos relevantes. Si no encuentra información suficiente, lo indica en vez de inventar una respuesta.
+El corpus de DUCK-IA está escrito para el proyecto e incluye aprendizaje, matemáticas, ciencia, historia, astronomía, biología, química, física, geografía, economía básica, filosofía, arte, literatura, música, Internet y programación.
 
-Esta primera conexión es un motor de recuperación, no razonamiento neuronal. Es una etapa útil para que DUCK-IA responda con contenido verificable mientras se mejora el modelo neuronal.
+Cuando la base propia no contiene un tema, DUCK-IA puede recuperar el resumen introductorio de una entrada de Wikipedia en español. La aplicación muestra el título y el enlace de la fuente. Wikipedia es una enciclopedia colaborativa; la información importante debe contrastarse con fuentes especializadas.
+
+Esta recuperación amplía los temas disponibles, pero no convierte el sistema en un modelo generativo completo. DUCK-IA todavía no redacta razonamientos complejos con una red neuronal propia. El chat combina recuperación local y consulta de fuentes abiertas, no un LLM entrenado a gran escala.
 
 ## Entrenar el prototipo neuronal
 
-El repositorio incluye una semilla educativa original en español. Es pequeña y limitada: no es una enciclopedia ni garantiza respuestas útiles. Para ampliar el entrenamiento, añade únicamente texto propio o material autorizado. No incluyas contraseñas, datos personales ni conversaciones privadas.
+Requisitos: Node.js 18 o superior y una computadora con CPU.
 
 Desde la raíz del repositorio:
 
@@ -32,7 +30,7 @@ Desde la raíz del repositorio:
 node duckia_core_js/train.js --data data/corpus.txt --steps 5000 --validation-ratio 0.1
 ```
 
-Se generan `duckia_core_js/checkpoint.json` y `duckia_core_js/tokenizer.json`. No subas corpus privados ni checkpoints grandes al repositorio.
+El entrenamiento crea `duckia_core_js/checkpoint.json` y `duckia_core_js/tokenizer.json`. El corpus de entrenamiento debe ser texto propio o material cuyo uso esté autorizado. No añadas contraseñas, datos personales ni conversaciones privadas.
 
 ## Probar el modelo neuronal
 
@@ -40,22 +38,24 @@ Se generan `duckia_core_js/checkpoint.json` y `duckia_core_js/tokenizer.json`. N
 node duckia_core_js/chat.js
 ```
 
-Escribe `/limpiar` para borrar la memoria temporal o `/salir` para terminar. La memoria vive solo en el proceso actual.
+Escribe `/limpiar` para borrar la memoria temporal o `/salir` para terminar.
 
-## Limitaciones actuales
+## Herramientas de la interfaz
 
-El modelo neuronal aprende a predecir el siguiente carácter; todavía no comprende el significado ni razona como un asistente moderno. El chat web usa por ahora recuperación de texto local, no el generador neuronal. El corpus es pequeño y cubre solo aprendizaje, matemáticas, ciencia, tecnología, escritura, medio ambiente, proyectos y pensamiento crítico.
+El panel Complementos incluye accesos al repositorio GitHub, al proyecto Supabase y al panel de Vercel, además de una calculadora integrada, una consulta enciclopédica y selección de archivos. Los accesos externos abren sus plataformas: no representan una autorización automática.
 
 ## Pruebas
 
 ```cmd
 node duckia_core_js/selftest.js
+node duckia_core_js/api-selftest.js
 ```
 
-GitHub Actions ejecuta las pruebas y un entrenamiento corto del modelo cuando cambian los archivos del núcleo o el corpus.
+GitHub Actions ejecuta las pruebas del núcleo, la API y un entrenamiento pequeño.
 
 ## Próximas etapas
-1. Ampliar el corpus con contenido original y autorizado.
-2. Medir calidad y cobertura con preguntas de prueba.
-3. Mejorar la arquitectura neuronal y la tokenización.
-4. Integrar el modelo neuronal en el servicio de inferencia solo después de validar su calidad y rendimiento.
+1. Ampliar y revisar el corpus propio con referencias fiables.
+2. Mejorar el tokenizador y la arquitectura neuronal.
+3. Preparar conjuntos de evaluación para medir calidad y errores.
+4. Conectar análisis de documentos e imágenes con permisos y límites claros.
+5. Integrar la red neuronal propia en el chat solo cuando supere pruebas de calidad.
