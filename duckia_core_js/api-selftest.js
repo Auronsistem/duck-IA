@@ -18,6 +18,7 @@ function mockResponse() {
 async function main() {
   const neuralRuntime = require('./neural-runtime');
   assert.equal(neuralRuntime.loadRuntime(), null, 'El modelo neuronal debe permanecer apagado por defecto.');
+  // Regression checks for the public-facing deterministic dialogue routes.
   const { respondToIntent } = require('./dialogue');
   assert.match(respondToIntent('hola').answer, /¡Hola!/);
   assert.match(respondToIntent('ok?').answer, /De acuerdo/);
