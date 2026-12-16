@@ -37,12 +37,12 @@ if (Array.from(corpus).length < 1000) {
   console.error('El corpus necesita al menos 1000 caracteres.'); process.exit(1);
 }
 // Separamos por párrafos para evitar cortar palabras y mantener una validación independiente.
-const paragraphs = corpus.split(/\\n\\s*\\n+/).filter(Boolean);
+const paragraphs = corpus.split(/\n\s*\n+/).filter(Boolean);
 let trainText, validationText;
 if (paragraphs.length >= 2) {
   const splitAt = Math.max(1, Math.min(paragraphs.length - 1, Math.floor(paragraphs.length * (1 - validationRatio))));
-  trainText = paragraphs.slice(0, splitAt).join('\\n\\n');
-  validationText = paragraphs.slice(splitAt).join('\\n\\n');
+  trainText = paragraphs.slice(0, splitAt).join('\n\n');
+  validationText = paragraphs.slice(splitAt).join('\n\n');
 } else {
   const chars = Array.from(corpus);
   const splitAt = Math.floor(chars.length * (1 - validationRatio));
@@ -72,7 +72,7 @@ const started = Date.now();
 const losses = model.train(trainIds, {
   steps, learningRate, reportEvery: Math.max(100, Math.floor(steps / 10)),
   onProgress: ({ step, steps: total, loss }) => {
-    process.stdout.write('\\rPaso ' + step + '/' + total + ' · pérdida ' + loss.toFixed(4) + '   ');
+    process.stdout.write('\rPaso ' + step + '/' + total + ' · pérdida ' + loss.toFixed(4) + '   ');
   }
 });
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
@@ -88,7 +88,7 @@ for (let i = 1; i < validationIds.length; i++) {
 validationLoss /= Math.max(1, validationCount);
 model.save(outputPath);
 fs.writeFileSync(tokenizerPath, JSON.stringify(tokenizer.toJSON(), null, 2));
-console.log('\\nEntrenamiento terminado en', ((Date.now() - started) / 1000).toFixed(1), 'segundos.');
+console.log('\nEntrenamiento terminado en', ((Date.now() - started) / 1000).toFixed(1), 'segundos.');
 console.log('Checkpoint:', outputPath);
 console.log('Tokenizador:', tokenizerPath);
 console.log('Resumen de pérdida de entrenamiento:', losses);
