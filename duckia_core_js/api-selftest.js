@@ -26,6 +26,18 @@ async function main() {
   assert.match(respondToIntent('¿Cómo preparo pan?').answer, /500 g de harina/);
   assert.match(respondToIntent('¿Quién conquistó América?').answer, /No hubo una sola persona/);
   assert.equal(respondToIntent('pregunta desconocida'), null);
+  assert.match(respondToIntent('¿Quién eres?').answer, /Soy DUCK-IA/);
+  assert.match(respondToIntent('¿Qué puedes hacer?').answer, /operaciones aritméticas/);
+  assert.match(respondToIntent('gracias').answer, /De nada/);
+  assert.match(respondToIntent('adiós').answer, /Hasta luego/);
+  assert.match(respondToIntent('ayuda').answer, /Escribe tu pregunta/);
+  assert.match(respondToIntent('hazlo más corto', [
+    { role: 'assistant', content: 'Primera frase. Segunda frase. Tercera frase.' }
+  ]).answer, /Primera frase\. Segunda frase\./);
+  assert.match(respondToIntent('repite', [
+    { role: 'assistant', content: 'Respuesta anterior.' }
+  ]).answer, /Respuesta anterior/);
+  assert.match(respondToIntent('no entiendo').answer, /palabras más sencillas/);
 
   const bread = mockResponse();
   await handler({
