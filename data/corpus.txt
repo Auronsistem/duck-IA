@@ -51,3 +51,100 @@ DUCK-IA
 DUCK-IA es un proyecto experimental de Banano Studio. Su objetivo es desarrollar un motor propio mediante etapas pequeñas y comprobables. El primer prototipo utiliza JavaScript y una red neuronal sencilla para predecir caracteres.
 El entrenamiento ajusta parámetros para reducir la diferencia entre la predicción del modelo y el siguiente carácter real. Una parte de los datos se reserva para validación. La validación permite observar cómo funciona el modelo con ejemplos que no se usaron para actualizar sus parámetros.
 Este corpus es una semilla educativa original y limitada. No debe confundirse con una base de conocimientos completa. Un resultado de entrenamiento bajo tampoco garantiza que el texto generado sea correcto o útil. Cada mejora debe acompañarse de pruebas y evaluación.
+
+HISTORIA Y CIVILIZACIONES
+La historia estudia las sociedades humanas a partir de evidencias como documentos, objetos, restos arqueológicos, imágenes y testimonios. Los historiadores comparan fuentes, analizan su contexto y distinguen entre hechos comprobados e interpretaciones.
+Las primeras ciudades surgieron cuando algunas comunidades desarrollaron agricultura, intercambios y formas de organización más complejas. La escritura permitió registrar acuerdos, relatos, cuentas y conocimientos, aunque muchas sociedades conservaron tradiciones orales.
+Las civilizaciones antiguas de Mesopotamia, Egipto, el valle del Indo y China desarrollaron sistemas políticos, técnicas agrícolas, obras arquitectónicas y formas de escritura. Sus trayectorias fueron distintas y estuvieron conectadas mediante comercio, migraciones y conflictos.
+La antigua Grecia reunió ciudades con formas de gobierno y pensamiento diversas. En algunas de ellas se desarrollaron debates sobre política, filosofía, matemáticas y naturaleza. Roma expandió instituciones jurídicas, redes de caminos y una administración que influyó en sociedades posteriores.
+Durante la Edad Media existieron reinos, ciudades, imperios y redes comerciales en Europa, África, Asia y América. El periodo no fue igual en todas las regiones: mientras algunas sociedades experimentaron cambios políticos, otras impulsaron avances científicos, artísticos y comerciales.
+La historia de América incluye pueblos originarios con lenguas, tecnologías y sistemas políticos propios. En los Andes se desarrollaron sociedades agrícolas y centros urbanos; el Imperio inca organizó una amplia red de caminos, depósitos y centros administrativos.
+La Revolución Industrial transformó la producción mediante nuevas fuentes de energía, máquinas, fábricas y transportes. También cambió la vida urbana y el trabajo, y generó debates sobre derechos laborales, educación y desigualdad.
+Para estudiar un acontecimiento histórico es útil preguntar qué ocurrió, dónde, quiénes participaron, qué causas se proponen, qué consecuencias tuvo y qué fuentes permiten verificarlo. Una causa única rara vez explica por completo un proceso complejo.
+
+ASTRONOMÍA Y ESPACIO
+La astronomía estudia los cuerpos celestes y los fenómenos del universo mediante observaciones, mediciones y modelos físicos. La luz que llega desde objetos lejanos permite conocer su composición, temperatura, movimiento y distancia.
+Una estrella es una esfera de plasma que produce energía mediante procesos de fusión nuclear en su interior. El Sol es la estrella más cercana a la Tierra y su energía influye en el clima, los océanos y la vida del planeta.
+Un planeta orbita una estrella y tiene suficiente gravedad para adoptar una forma aproximadamente redonda. En el sistema solar hay planetas rocosos en la región interior y gigantes gaseosos o helados en regiones más alejadas.
+La Tierra gira sobre su eje y orbita alrededor del Sol. La rotación produce la sucesión del día y la noche; la inclinación del eje, combinada con la traslación, produce las estaciones del año.
+La Luna es el satélite natural de la Tierra. Sus fases se observan porque desde nuestro planeta vemos distintas porciones de su hemisferio iluminado por el Sol. La gravedad lunar también contribuye a las mareas.
+Una galaxia contiene estrellas, gas, polvo y materia oscura unidos por la gravedad. La Vía Láctea es la galaxia donde se encuentra el sistema solar. Las galaxias pueden presentar formas espirales, elípticas o irregulares.
+Un agujero negro es una región del espacio cuya gravedad es tan intensa que, dentro de un límite llamado horizonte de sucesos, nada puede escapar. Se estudia mediante los efectos sobre la materia y la luz de su entorno.
+La exploración espacial utiliza telescopios, sondas, satélites y vehículos tripulados. Los satélites artificiales ayudan a observar el clima, estudiar el planeta, comunicar datos y orientar dispositivos.
+
+BIOLOGÍA Y SERES VIVOS
+La biología estudia la vida y los organismos. La célula es la unidad básica de los seres vivos. Algunos organismos tienen una sola célula y otros están formados por muchas células especializadas que trabajan en conjunto.
+Las células contienen material genético que almacena instrucciones heredables. El ADN participa en la transmisión de características y en el funcionamiento celular. Los genes son regiones de ADN que contribuyen a determinadas funciones.
+La evolución biológica describe cambios heredables en poblaciones a lo largo de generaciones. La selección natural es uno de los mecanismos evolutivos: ciertas características pueden volverse más comunes cuando favorecen la supervivencia y reproducción en un ambiente determinado.
+Los ecosistemas están formados por comunidades de organismos y el entorno físico con el que interactúan. La energía fluye a través de redes alimentarias y los nutrientes circulan entre los seres vivos, el suelo, el agua y la atmósfera.
+La fotosíntesis permite a plantas, algas y algunas bacterias utilizar energía de la luz para formar compuestos orgánicos a partir de sustancias simples. En el proceso se libera oxígeno en los organismos que realizan fotosíntesis oxigénica.
+La biodiversidad incluye variedad genética, de especies y de ecosistemas. Su conservación depende de los hábitats, la conectividad ecológica, el uso responsable de recursos y la reducción de amenazas ambientales.
+Los microorganismos incluyen bacterias, arqueas, hongos microscópicos y otros organismos pequeños. Algunos participan en la digestión, la descomposición y la producción de alimentos; otros pueden causar enfermedades. No todos los microorganismos son dañinos.
+El cuerpo humano está organizado en células, tejidos, órganos y sistemas. Los sistemas nervioso, circulatorio, respiratorio, digestivo y otros mantienen funciones coordinadas. La biología describe estos procesos, pero las decisiones sobre salud personal requieren orientación profesional.
+
+QUÍMICA
+La química estudia la composición, estructura, propiedades y transformaciones de la materia. Los elementos químicos están formados por átomos que tienen protones, neutrones y electrones.
+La tabla periódica organiza los elementos por número atómico y muestra patrones de propiedades. Los elementos de una misma columna suelen compartir características químicas, aunque cada elemento tiene propiedades propias.
+Un enlace químico es una interacción que mantiene unidos átomos o iones. Los enlaces covalentes comparten electrones y los iónicos se forman por atracción entre cargas opuestas. Los materiales presentan propiedades relacionadas con su estructura.
+Una reacción química transforma unas sustancias en otras. Los átomos se reorganizan y se conserva la cantidad de cada elemento. Las ecuaciones químicas representan reactivos y productos mediante símbolos y coeficientes.
+Los ácidos y las bases se pueden describir con distintos modelos. En disolución acuosa, el pH es una medida relacionada con la actividad de los iones hidrógeno. Un valor menor indica una disolución más ácida y uno mayor una más básica.
+Una mezcla contiene dos o más sustancias que conservan su identidad química. Las mezclas pueden separarse mediante métodos físicos como filtración, destilación, decantación o cromatografía, según sus propiedades.
+La materia puede cambiar de estado cuando intercambia energía. La fusión, evaporación, condensación, solidificación y sublimación describen transformaciones físicas en las que la composición química puede permanecer igual.
+
+FÍSICA
+La física estudia la materia, la energía, el movimiento y las interacciones fundamentales. Sus modelos permiten describir desde el movimiento de objetos cotidianos hasta fenómenos astronómicos.
+La masa mide la inercia de un objeto, mientras que el peso es la fuerza gravitatoria que actúa sobre él. La masa se mide en kilogramos y el peso, como fuerza, en newtons.
+La velocidad describe el cambio de posición por unidad de tiempo. La aceleración describe el cambio de velocidad. Para interpretar un movimiento hay que especificar un sistema de referencia y considerar cómo varían la posición y el tiempo.
+Las leyes de Newton relacionan el movimiento con las fuerzas. Una fuerza neta puede cambiar la velocidad de un cuerpo; cuando varias fuerzas se equilibran, el movimiento no necesita cambiar.
+La energía cinética está asociada al movimiento y la energía potencial depende de la posición o configuración. En un sistema aislado, la energía total se conserva aunque cambie de forma.
+El sonido es una onda mecánica que se propaga mediante vibraciones en un medio. Su frecuencia se relaciona con el tono y su amplitud con la intensidad percibida. El sonido no se propaga en el vacío.
+La luz es radiación electromagnética. Puede reflejarse, refractarse, dispersarse y absorberse. La óptica estudia estos fenómenos y explica el funcionamiento de espejos, lentes, cámaras y telescopios.
+La electricidad estudia las cargas y sus interacciones. La corriente eléctrica describe el movimiento ordenado de cargas en un material. La tensión, la resistencia y la corriente se relacionan en circuitos mediante leyes físicas.
+
+GEOGRAFÍA DEL MUNDO
+La geografía estudia los lugares, paisajes, poblaciones y relaciones entre las sociedades y el espacio. Utiliza mapas, imágenes satelitales, datos estadísticos y observaciones de campo.
+La latitud mide la distancia angular al norte o al sur del ecuador. La longitud mide la distancia angular al este o al oeste de un meridiano de referencia. Ambas coordenadas ayudan a ubicar lugares en la superficie terrestre.
+Los continentes y océanos forman grandes divisiones geográficas del planeta. Las fronteras políticas pueden cambiar con el tiempo, por lo que los mapas deben leerse considerando su fecha y propósito.
+El relieve incluye montañas, mesetas, llanuras, valles y depresiones. Se forma por procesos internos de la Tierra, como la tectónica de placas, y procesos externos, como la erosión y la sedimentación.
+El clima se estudia mediante promedios y patrones de temperatura, precipitación y viento durante periodos largos. La altitud, la latitud, la cercanía al mar y las corrientes oceánicas influyen en los climas regionales.
+La población se distribuye de forma desigual. El acceso al agua, el trabajo, el transporte, los servicios y las condiciones ambientales influyen en dónde se establecen las comunidades.
+El Perú tiene una geografía diversa que suele describirse mediante costa, sierra y selva. La cordillera de los Andes influye en el relieve, los climas, los ríos y las actividades humanas de distintas regiones.
+Los mapas temáticos representan información específica, como densidad de población, uso del suelo o temperaturas. Antes de interpretar un mapa conviene revisar su escala, leyenda, fecha y fuente de datos.
+
+ECONOMÍA Y FINANZAS BÁSICAS
+La economía estudia cómo las personas y las sociedades organizan la producción, distribución y consumo de bienes y servicios. Los recursos son limitados y las decisiones implican elegir entre alternativas.
+La oferta describe cuánto están dispuestos a vender los productores a distintos precios, mientras que la demanda describe cuánto desean comprar los consumidores. Los precios pueden cambiar cuando varían la oferta, la demanda y otros factores.
+La inflación es un aumento generalizado y sostenido del nivel de precios. Cuando los precios suben, una misma cantidad de dinero puede comprar menos bienes y servicios. Los índices de precios ayudan a medir estos cambios.
+Un presupuesto organiza ingresos y gastos durante un periodo. Registrar los movimientos permite comparar lo planeado con lo ocurrido y ajustar prioridades. Un presupuesto no garantiza resultados, pero ayuda a tomar decisiones con información.
+El interés es el costo de utilizar dinero prestado o la recompensa por ahorrar o invertir, según el acuerdo. El interés simple se calcula sobre el capital inicial; el compuesto también considera intereses acumulados.
+El ahorro consiste en reservar una parte de los recursos para objetivos futuros o imprevistos. Antes de asumir un compromiso financiero es importante comprender comisiones, plazos, riesgos y condiciones.
+La diversificación distribuye recursos entre distintas opciones para evitar depender de un solo resultado. No elimina todos los riesgos y no garantiza ganancias. Las decisiones financieras deben considerar objetivos, plazo y tolerancia al riesgo.
+
+FILOSOFÍA, LÓGICA Y PENSAMIENTO
+La filosofía examina preguntas sobre el conocimiento, la realidad, la razón, la moral, la política y el sentido de las ideas. Utiliza argumentos y análisis conceptual para estudiar problemas que no siempre tienen una respuesta única.
+La lógica estudia la estructura de los argumentos. Un argumento contiene premisas y una conclusión. Un razonamiento válido es aquel en que la conclusión se sigue de las premisas; eso no significa que sus premisas sean verdaderas.
+Una falacia es un error de razonamiento que puede hacer que un argumento parezca convincente sin estar bien sustentado. Reconocer falacias ayuda a evaluar debates y distinguir razones de recursos persuasivos.
+Una hipótesis científica debe formularse de manera que pueda ponerse a prueba. Las observaciones, los experimentos y la revisión por otras personas permiten evaluar explicaciones y corregir ideas.
+La ética analiza qué acciones son correctas, qué responsabilidades tenemos y cómo considerar las consecuencias para otras personas. Las distintas teorías éticas pueden dar importancia a deberes, resultados, virtudes o derechos.
+La libertad de expresión permite comunicar ideas, pero en las sociedades democráticas se debate cómo equilibrarla con otros derechos y responsabilidades. Comprender un debate requiere revisar argumentos y contexto.
+Pensar críticamente no significa rechazar todo. Significa preguntar qué evidencia respalda una afirmación, qué alternativas existen, qué incertidumbres permanecen y qué información podría cambiar una conclusión.
+
+ARTE, LITERATURA Y MÚSICA
+El arte reúne prácticas mediante las cuales las personas expresan ideas, experiencias y formas de observar el mundo. Las obras pueden utilizar imágenes, sonidos, palabras, movimiento, espacios o materiales.
+La literatura utiliza el lenguaje para crear relatos, poemas, obras dramáticas y ensayos. Los géneros literarios tienen convenciones, pero las obras pueden mezclarlos o transformarlos.
+Una narración suele incluir personajes, espacio, tiempo, conflicto y una voz narrativa. La estructura puede organizar los acontecimientos de manera lineal o jugar con recuerdos, anticipaciones y distintos puntos de vista.
+La metáfora relaciona dos ideas para producir un significado figurado. La comparación establece una semejanza de manera explícita. Los recursos literarios pueden crear ritmo, imágenes y múltiples interpretaciones.
+La música organiza sonidos y silencios en el tiempo. El ritmo se relaciona con la duración de los sonidos, la melodía con una sucesión de alturas y la armonía con sonidos que se combinan simultáneamente.
+El dibujo utiliza líneas, formas, proporciones, texturas y sombras para representar o imaginar objetos. La composición organiza los elementos dentro de una imagen y dirige la atención del observador.
+La arquitectura combina necesidades funcionales, técnicas, materiales y decisiones estéticas. Los edificios también reflejan condiciones climáticas, recursos disponibles, costumbres y momentos históricos.
+
+INTERNET, PROGRAMACIÓN Y SEGURIDAD DIGITAL
+Internet es una red mundial de redes que permite intercambiar datos mediante protocolos comunes. La web es uno de los servicios que funciona sobre Internet y utiliza direcciones, servidores y navegadores.
+Un navegador solicita recursos a servidores y muestra páginas que pueden incluir texto, imágenes, estilos y programas. HTTPS cifra la comunicación entre el navegador y el servidor y ayuda a proteger los datos durante el tránsito.
+Una base de datos organiza información para consultarla y actualizarla. Las bases relacionales usan tablas y relaciones; otras bases utilizan documentos, pares clave-valor, grafos u otros modelos.
+Una API define una forma acordada para que distintos programas intercambien solicitudes y respuestas. Puede utilizar métodos HTTP, formatos como JSON y sistemas de autenticación para controlar el acceso.
+HTML describe la estructura de una página web. CSS controla su presentación visual. JavaScript permite añadir comportamiento interactivo y también puede ejecutarse en servidores.
+La autenticación comprueba quién intenta acceder a una cuenta. La autorización determina qué acciones puede realizar esa cuenta. Una contraseña debe mantenerse privada y las aplicaciones deben proteger los datos de sesión.
+Una copia de seguridad conserva información para recuperarla después de una pérdida o daño. Es útil probar periódicamente que las copias pueden restaurarse y guardar más de una versión en lugares protegidos.
+La ingeniería de software organiza el desarrollo, las pruebas, el mantenimiento y la documentación de programas. Las revisiones de código y las pruebas automáticas ayudan a encontrar errores antes de publicar cambios.
+La inteligencia artificial generativa produce contenido a partir de patrones aprendidos durante el entrenamiento. Los sistemas de recuperación de información localizan documentos relevantes; un sistema generativo puede utilizar esos documentos como contexto, pero ambos procesos no son lo mismo.
