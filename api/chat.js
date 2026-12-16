@@ -33,6 +33,12 @@ function rateLimitKey(req) {
 }
 function allowRequest(req, now = Date.now()) {
   const key = rateLimitKey(req);
+  if (requestBuckets.size > 2000) {
+    for (const [bucketKey, bucket] of requestBuckets) {
+      if (now - bucket.startedAt >= RATE_WINDOW_MS) requestBuckets.delete(bucketKey);
+    }
+    if (requestBuckets.size > 4000) requestBuckets.clear();
+  }
   const current = requestBuckets.get(key);
   if (!current || now - current.startedAt >= RATE_WINDOW_MS) {
     requestBuckets.set(key, { startedAt: now, count: 1 });
