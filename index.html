@@ -248,18 +248,27 @@ function newChat(){activeId=null;$('prompt').value='';resize();renderChat();clos
 function resize(){$('prompt').style.height='auto';$('prompt').style.height=Math.min($('prompt').scrollHeight,170)+'px';$('sendBtn').disabled=!$('prompt').value.trim()}
 async function persist(chat){if(!user)return true;const payload={user_id:user.id,title:chat.title,messages:chat.messages,is_pinned:!!chat.is_pinned,updated_at:new Date().toISOString()};const {data,error}=await supabase.from('duckia_conversations').upsert(chat.id?{...payload,id:chat.id}:payload).select('id').single();if(error){console.error(error);$('disclaimer').textContent='No se pudo sincronizar el historial. Revisa tu conexión.';return false}chat.id=data.id;return true}
 async function send(value){
- value=(value??$('prompt').value).trim();if(!value)return;
+ value=(value??$('prompt').value).trim();if(!value&&!uploadedFiles.length)return;
+ const attachments=uploadedFiles.splice(0);
+ const extracted=attachments.filter(file=>file.text).map(file=>'DOCUMENTO: '+file.name+'\\n'+file.text).join('\\n\\n');
+ const imageNotes=attachments.filter(file=>file.kind==='image').map(file=>'Imagen adjunta guardada: '+file.name+'. El análisis visual todavía no está disponible en esta versión.');
+ let message=value;
+ if(extracted||imageNotes.length){
+  const context=[extracted,imageNotes.join('\\n')].filter(Boolean).join('\\n\\n');
+  message=(value||'Revisa los archivos adjuntos y resume su contenido.')+'\\n\\n[CONTEXTO DE ARCHIVOS ADJUNTOS]\\n'+context;
+ }
+ if(message.length>5900)message=message.slice(0,5900)+'\\n[Contenido recortado por el límite de contexto.]';
  let chat=chats.find(c=>c.id===activeId);
- if(!chat){chat={id:null,title:value.slice(0,60),messages:[],is_pinned:false};chats.unshift(chat);activeId=null}
- chat.messages.push({role:'user',content:value});
- $('prompt').value='';resize();renderChat();$('disclaimer').textContent='DUCK-IA está preparando una respuesta…';
+ if(!chat){chat={id:null,title:(value||attachments[0]?.name||'Archivos adjuntos').slice(0,60),messages:[],is_pinned:false};chats.unshift(chat);activeId=null}
+ chat.messages.push({role:'user',content:message});
+ $('prompt').value='';$('fileChips').innerHTML='';resize();renderChat();$('disclaimer').textContent='DUCK-IA está preparando una respuesta…';
  await persist(chat);if(chat.id)activeId=chat.id;renderHistory();
  try{
   const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:chat.messages.slice(-20)})});
   const result=await response.json();
   if(!response.ok)throw new Error(result?.error||'No se pudo obtener una respuesta.');
   chat.messages.push({role:'assistant',content:result.answer});
-  $('disclaimer').textContent='Información consultada en la base propia de DUCK-IA.';
+  $('disclaimer').textContent=imageNotes.length?'Los documentos se incluyeron como contexto; las imágenes aún no tienen análisis visual.':'Información consultada en la base propia de DUCK-IA.';
   renderChat();await persist(chat);
  }catch(error){
   $('disclaimer').textContent=error.message||'No se pudo conectar con DUCK-IA CORE.';
@@ -339,6 +348,28 @@ $('pluginsOverlay').addEventListener('click',e=>{if(e.target===$('pluginsOverlay
 $('attachBtn').onclick=()=>{const menu=$('attachMenu');const opening=menu.classList.contains('hidden');menu.classList.toggle('hidden');$('attachBtn').setAttribute('aria-expanded',String(opening))};
 $('chooseImages').onclick=()=>{$('attachMenu').classList.add('hidden');$('attachBtn').setAttribute('aria-expanded','false');if(!user){$('uploadStatus').textContent='Inicia sesión con Google para adjuntar imágenes.';return}$('imageInput').click()};
 $('chooseFiles').onclick=()=>{$('attachMenu').classList.add('hidden');$('attachBtn').setAttribute('aria-expanded','false');if(!user){$('uploadStatus').textContent='Inicia sesión con Google para adjuntar archivos.';return}$('fileInput').click()};
+async function extractAttachmentText(file){
+ if(file.type==='text/plain'||file.type==='text/csv')return (await file.text()).slice(0,4500);
+ if(file.type==='application/pdf'){
+  const pdfjs=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+  pdfjs.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+  const pdf=await pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  const chunks=[];
+  for(let pageNo=1;pageNo<=Math.min(pdf.numPages,12);pageNo++){
+   const page=await pdf.getPage(pageNo);const content=await page.getTextContent();
+   chunks.push(content.items.map(item=>item.str||'').join(' '));
+   if(chunks.join(' ').length>=4500)break;
+  }
+  return chunks.join('\\n').slice(0,4500);
+ }
+ if(file.type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'){
+  const mammothModule=await import('https://cdn.jsdelivr.net/npm/mammoth@1.9.0/+esm');
+  const mammoth=mammothModule.default||mammothModule;
+  const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+  return String(result.value||'').slice(0,4500);
+ }
+ return '';
+}
 async function processFiles(e){const files=[...e.target.files||[]];e.target.value='';if(!files.length)return;if(!user){$('uploadStatus').textContent='Los archivos requieren una cuenta de Google.';return}
 const allowed=['image/jpeg','image/png','image/webp','image/gif','application/pdf','text/plain','text/csv','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
 for(const file of files){if(!allowed.includes(file.type)){$('uploadStatus').textContent='Tipo no permitido: '+file.name;continue}if(file.size>10*1024*1024){$('uploadStatus').textContent=file.name+' supera 10 MB.';continue}
@@ -346,16 +377,19 @@ try{
  const start=new Date();start.setUTCHours(0,0,0,0);
  const {count,error:countError}=await supabase.from('duckia_upload_usage').select('id',{count:'exact',head:true}).eq('user_id',user.id).gte('created_at',start.toISOString());
  if(countError)throw countError;if((count||0)>=5){$('uploadStatus').textContent='Ya usaste tus 5 archivos de hoy. Vuelve mañana.';break}
- $('uploadStatus').textContent='Subiendo '+file.name+'…';
+ $('uploadStatus').textContent='Leyendo '+file.name+'…';
+ let extractedText='',extractionWarning='';
+ const isImage=file.type.startsWith('image/');
+ if(!isImage){try{extractedText=await extractAttachmentText(file);if(!extractedText.trim())extractionWarning=' No se pudo extraer texto; el archivo se guardará, pero no se podrá consultar.'}catch(extractError){console.warn('DUCK-IA document extraction:',extractError);extractionWarning=' No se pudo leer el texto de este archivo en el navegador.'}}
  const safeName=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-90);
  const objectPath=user.id+'/'+crypto.randomUUID()+'-'+safeName;
  const {error:uploadError}=await supabase.storage.from('duckia-attachments').upload(objectPath,file,{contentType:file.type,upsert:false});
  if(uploadError)throw uploadError;
  const {error:usageError}=await supabase.from('duckia_upload_usage').insert({user_id:user.id,object_path:objectPath,original_name:file.name,mime_type:file.type,size_bytes:file.size});
  if(usageError){await supabase.storage.from('duckia-attachments').remove([objectPath]);if(String(usageError.message||'').includes('DAILY_UPLOAD_LIMIT')){$('uploadStatus').textContent='Ya usaste tus 5 archivos de hoy.';break}throw usageError}
- uploadedFiles.push({name:file.name,path:objectPath});
+ uploadedFiles.push({name:file.name,path:objectPath,text:extractedText,kind:isImage?'image':'document'});
  const chip=document.createElement('span');chip.className='file-chip';chip.textContent='✓ '+file.name;chip.title='Guardado de forma privada';$('fileChips').append(chip);
- $('uploadStatus').textContent='Archivo guardado. '+Math.max(0,5-(count||0)-1)+' cargas disponibles hoy. El análisis por DUCK-IA se conectará en la siguiente fase.';
+ $('uploadStatus').textContent='Archivo guardado y listo para consultar.'+extractionWarning+' '+Math.max(0,5-(count||0)-1)+' cargas disponibles hoy.';
 }catch(err){console.error(err);$('uploadStatus').textContent='No se pudo subir el archivo. Revisa Storage y vuelve a intentarlo.'}
 }}
 $('imageInput').addEventListener('change',processFiles);$('fileInput').addEventListener('change',processFiles);
