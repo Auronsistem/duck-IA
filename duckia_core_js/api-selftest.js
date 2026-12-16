@@ -18,7 +18,7 @@ function mockResponse() {
 
 async function main() {
   const { createKnowledgeBase } = require('./knowledge');
-  const approvedBase = createKnowledgeBase('CONOCIMIENTO APROBADO\\nLa fotosintesis transforma la energia luminosa en energia quimica para las plantas.');
+  const approvedBase = createKnowledgeBase('CONOCIMIENTO APROBADO\nLa fotosintesis transforma la energia luminosa en energia quimica para las plantas.');
   const approvedAnswer = approvedBase.answer('¿Qué es la fotosíntesis?');
   assert.equal(approvedAnswer.found, true, 'El motor debe recuperar contenido añadido a su biblioteca.');
   assert.match(approvedAnswer.answer, /fotosintesis/i);
