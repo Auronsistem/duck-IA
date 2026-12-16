@@ -19,3 +19,11 @@ Primera versión de la interfaz de DUCKIA, una experiencia de chat adaptable a e
 ## Importante
 
 La interfaz actual es una vista previa funcional. Todavía no está conectada a un modelo de IA ni sincroniza conversaciones con Supabase. No se deben incluir claves privadas o secretas en el código del navegador.
+
+
+## Etapa 12 — administrador de complementos
+
+- La interfaz incluye un registro de complementos locales: Enciclopedia (acceso de consulta desde el chat), Calculadora y Archivos.
+- Cada uno puede activarse o desactivarse desde Complementos. Las preferencias se guardan en el navegador actual con la clave `duckia_plugins_v1`.
+- GitHub, Supabase, Vercel y Google Drive aparecen como integraciones externas pendientes de autorización segura del lado del servidor. No se consideran conectadas ni se solicitan tokens dentro del chat.
+- La activación local solo habilita el acceso a las funciones ya presentes en la interfaz; no crea por sí sola una integración API ni otorga permisos a servicios externos.
