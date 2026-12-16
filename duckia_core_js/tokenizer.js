@@ -3,7 +3,7 @@
 // Tokenizador léxico de DUCK-IA.
 // Conserva palabras, signos y espacios para poder reconstruir el texto.
 // También puede cargar tokenizadores antiguos basados en caracteres.
-const TOKEN_PATTERN = /[\\p{L}\\p{M}\\p{N}_]+|[^\\s\\p{L}\\p{M}\\p{N}_]|\\s+/gu;
+const TOKEN_PATTERN = /[\p{L}\p{M}\p{N}_]+|[^\s\p{L}\p{M}\p{N}_]|\s+/gu;
 
 function splitTokens(text) {
   return String(text).match(TOKEN_PATTERN) || [];
