@@ -8,6 +8,7 @@ const { buildTokenizer, tokenizerFromJSON } = require('./tokenizer');
 const { DuckiaNeural, softmax } = require('./neural');
 const { DuckiaMemory } = require('./memory');
 const { loadDuckia } = require('./runtime');
+const { createKnowledgeBase } = require('./knowledge');
 
 const source = 'DUCKIA aprende patrones. La inteligencia artificial necesita datos y pruebas. ';
 const tokenizer = buildTokenizer(source);
@@ -56,5 +57,15 @@ try {
 } finally {
   fs.rmSync(temp, { recursive: true, force: true });
 }
+
+
+const corpusPath = path.join(__dirname, '..', 'data', 'corpus.txt');
+const knowledge = createKnowledgeBase(fs.readFileSync(corpusPath, 'utf8'));
+const mathAnswer = knowledge.answer('¿Qué es una fracción?');
+assert.equal(mathAnswer.found, true, 'La base local debe encontrar información sobre fracciones.');
+assert.match(mathAnswer.answer, /numerador|denominador/i);
+const unknownAnswer = knowledge.answer('¿Cuál será el clima exacto mañana en Marte?');
+assert.equal(unknownAnswer.found, false, 'La base debe reconocer cuando no tiene información suficiente.');
+assert.ok(knowledge.size >= 10, 'La base local debe cargar los párrafos del corpus.');
 
 console.log('DUCKIA CORE: todas las pruebas básicas pasaron.');
