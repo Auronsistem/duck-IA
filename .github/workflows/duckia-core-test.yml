@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'duckia_core_js/**'
+      - 'index.html'
       - 'data/corpus.txt'
       - '.github/workflows/duckia-core-test.yml'
   pull_request:
