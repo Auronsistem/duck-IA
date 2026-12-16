@@ -1,39 +1,54 @@
-# DUCKIA CORE — motor neuronal en JavaScript
+# DUCKIA CORE — cerebro experimental en JavaScript
 
-Esta carpeta contiene un prototipo de red neuronal entrenable desde cero que no necesita Python, PyTorch, servicios de IA externos ni paquetes npm.
+Motor neuronal pequeño implementado en JavaScript puro. No necesita Python, PyTorch, servicios de IA externos ni paquetes npm.
 
 ## Requisitos
 - Node.js 18 o superior.
 - Una computadora; el primer modelo es pequeño y usa CPU.
 
-## Preparar datos
+## Archivos principales
+- `neural.js`: red neuronal, entrenamiento, generación y checkpoints.
+- `tokenizer.js`: tokenizador de caracteres.
+- `train.js`: entrenamiento local.
+- `memory.js`: memoria temporal limitada a una sesión.
+- `runtime.js`: carga el checkpoint y usa el modelo para generar texto.
+- `chat.js`: consola interactiva para probar el modelo.
+- `selftest.js`: pruebas básicas automáticas.
+
+## Preparar datos y entrenar
 Crea `data/corpus.txt` con texto propio o material cuyo uso para entrenamiento esté permitido. Para una primera prueba se recomiendan varios miles de caracteres variados. No incluyas contraseñas, datos personales ni conversaciones privadas de otras personas.
 
-## Entrenar en Windows
-Desde la carpeta raíz del repositorio:
+Desde la raíz del repositorio:
 
 ```cmd
-node --version
 node duckia_core_js/train.js --data data/corpus.txt --steps 5000
 ```
 
-El entrenamiento genera:
-- `duckia_core_js/checkpoint.json`
-- `duckia_core_js/tokenizer.json`
+Se generan `duckia_core_js/checkpoint.json` y `duckia_core_js/tokenizer.json`. No subas corpus privados ni checkpoints grandes al repositorio.
 
-No subas un corpus privado ni un checkpoint grande al repositorio.
+## Probar el modelo entrenado
 
-## Qué aprende
-DUCKIA NEURAL v0.2 es una red neuronal pequeña de predicción del siguiente carácter. Usa embeddings, una capa oculta tanh, salida softmax, retropropagación, recorte de gradientes y guardado/carga de checkpoints implementados en JavaScript.
+```cmd
+node duckia_core_js/chat.js
+```
 
-El tokenizador distingue el relleno/inicio del carácter desconocido. El motor valida las dimensiones de los checkpoints y calcula los gradientes antes de modificar los pesos.
+Escribe `/limpiar` para borrar la memoria temporal o `/salir` para terminar. La memoria de `memory.js` vive solo en el proceso actual: no se guarda en disco ni se comparte entre sesiones.
 
-Esto demuestra un ciclo real de entrenamiento de una red neuronal propia, pero **no equivale a un modelo conversacional moderno**: no razona de forma general ni conoce hechos que no aparezcan en los datos. La calidad depende mucho del corpus y del tamaño del modelo.
+## Qué puede hacer hoy
+Este prototipo aprende a predecir el siguiente carácter a partir de un contexto corto. El runtime carga los pesos entrenados y produce texto carácter a carácter. La memoria conserva algunos turnos recientes para formar el contexto.
 
-## Siguientes etapas
-1. Añadir evaluación con datos separados del entrenamiento.
-2. Medir generaciones y corregir problemas de repetición.
-3. Mejorar tokenización y arquitectura.
-4. Crear un runtime de inferencia y conectarlo a la interfaz web DUCKIA con límites de recursos y controles de seguridad.
+**Limitación importante:** no es todavía un asistente conversacional moderno ni un sistema de razonamiento general. La salida puede ser incoherente, repetitiva o contener errores. No está conectado todavía al chat web de DUCKIA; hace falta entrenar un checkpoint, evaluarlo y preparar un servicio de inferencia seguro antes de desplegarlo.
 
-El prototipo PyTorch anterior en `duckia_core/` se conserva como experimento opcional; esta implementación JavaScript no depende de él.
+## Pruebas
+
+```cmd
+node duckia_core_js/selftest.js
+```
+
+GitHub Actions ejecuta las pruebas al cambiar esta carpeta.
+
+## Próximas etapas
+1. Entrenar con un corpus autorizado y medir resultados en datos separados.
+2. Mejorar tokenización y arquitectura para contexto más largo.
+3. Crear un servicio de inferencia con límites de uso y protección.
+4. Conectar ese servicio al chat web, sin exponer archivos de modelo ni secretos.
