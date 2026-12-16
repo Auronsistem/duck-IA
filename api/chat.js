@@ -8,6 +8,40 @@ const { generateExperimentalReply } = require('../duckia_core_js/neural-runtime'
 
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 6000;
+const MAX_BODY_BYTES = 64 * 1024;
+const RATE_WINDOW_MS = 60 * 1000;
+const RATE_MAX_REQUESTS = 30;
+const requestBuckets = new Map();
+
+function setSecurityHeaders(res) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+}
+function sameOriginRequest(req) {
+  const origin = req.headers?.origin;
+  if (!origin) return true; // clients without Origin may call same-origin server routes.
+  const host = String(req.headers?.host || req.headers?.['x-forwarded-host'] || '').split(',')[0].trim().toLowerCase();
+  try { return Boolean(host) && new URL(origin).host.toLowerCase() === host; }
+  catch { return false; }
+}
+function rateLimitKey(req) {
+  const forwarded = String(req.headers?.['x-forwarded-for'] || '').split(',')[0].trim();
+  const real = String(req.headers?.['x-real-ip'] || '').trim();
+  return forwarded || real || 'unknown-client';
+}
+function allowRequest(req, now = Date.now()) {
+  const key = rateLimitKey(req);
+  const current = requestBuckets.get(key);
+  if (!current || now - current.startedAt >= RATE_WINDOW_MS) {
+    requestBuckets.set(key, { startedAt: now, count: 1 });
+    return true;
+  }
+  current.count += 1;
+  if (current.count <= RATE_MAX_REQUESTS) return true;
+  return false;
+}
 
 function json(res, status, body) {
   res.status(status).setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -27,6 +61,9 @@ function getKnowledgeBase() {
 }
 
 module.exports = async function handler(req, res) {
+  setSecurityHeaders(res);
+  if (!sameOriginRequest(req)) return json(res, 403, { error: 'Origen de solicitud no permitido.' });
+  if (!allowRequest(req)) return json(res, 429, { error: 'Has enviado muchas consultas. Espera un minuto e inténtalo de nuevo.' });
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return json(res, 405, { error: 'Método no permitido.' });
@@ -36,6 +73,10 @@ module.exports = async function handler(req, res) {
   if (typeof body === 'string') {
     try { body = JSON.parse(body); } catch { body = null; }
   }
+  let bodyBytes = 0;
+  try { bodyBytes = Buffer.byteLength(JSON.stringify(body ?? null), 'utf8'); } catch { bodyBytes = MAX_BODY_BYTES + 1; }
+  if (bodyBytes > MAX_BODY_BYTES) return json(res, 413, { error: 'La solicitud es demasiado grande. Reduce el texto y vuelve a intentarlo.' });
+
   if (!body || !Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > MAX_MESSAGES) {
     return json(res, 400, { error: 'La conversación no tiene un formato válido.' });
   }
