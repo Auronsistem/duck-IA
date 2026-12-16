@@ -54,3 +54,11 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Se añadieron pruebas de regresión para 4+4, operaciones con paréntesis, división entre cero y preguntas sin coincidencias relevantes.
 - Las pruebas de CI del commit 17c28e8 finalizaron correctamente y Vercel publicó ese commit en producción.
 - Limitación vigente: la recuperación de textos y Wikipedia no sustituye un modelo generativo general. Para responder de forma natural a preguntas abiertas, crear sitios web, explicar recetas o resolver preguntas históricas complejas, falta integrar y evaluar un modelo conversacional con capacidad real de razonamiento.
+
+## Etapa 18 — DUCK-IA Dialogue Core v1
+
+- Se incorporó un módulo propio de clasificación determinista de intenciones para saludos, confirmaciones breves, solicitudes iniciales de creación de sitios web, una receta básica y una explicación histórica general sobre la colonización de América.
+- Las intenciones reconocidas se procesan antes de la recuperación documental, para que una frase breve como “ok” no active una búsqueda temática sin sentido.
+- El módulo no es un LLM ni una red neuronal generativa: es una primera capa de diálogo controlada, con respuestas limitadas a intenciones probadas.
+- Se agregaron pruebas de regresión en api-selftest.js para las intenciones principales. El despliegue de producción de la revisión de diálogo quedó en estado READY.
+- Las preguntas no reconocidas siguen usando el corpus y la consulta enciclopédica; si no hay coincidencia fiable, DUCK-IA debe admitir que no encontró información en lugar de inventar.
