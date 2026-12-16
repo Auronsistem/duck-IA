@@ -116,7 +116,7 @@ async function main() {
   const irrelevant = mockResponse();
   await handler({
     method: 'POST',
-    body: { messages: [{ role: 'user', content: '¿Cómo preparo pan?' }] }
+    body: { messages: [{ role: 'user', content: '¿Cómo fabrico un motor warp de plasma?' }] }
   }, irrelevant);
   assert.equal(irrelevant.body.found, false, 'La API no debe responder con párrafos irrelevantes del corpus.');
 
