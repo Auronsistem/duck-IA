@@ -55,15 +55,52 @@ function json(res, status, body) {
   return res.send(JSON.stringify(body));
 }
 
+const SUPABASE_URL = 'https://xqsgfegbomgddmrrhisj.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gvuf0TGb4O9hyu6V1U3_rA_t8SXs4T5';
+const KNOWLEDGE_CACHE_MS = 60 * 1000;
 let knowledgeBase;
-function getKnowledgeBase() {
-  if (knowledgeBase) return knowledgeBase;
-  const corpusPath = path.join(__dirname, '..', 'data', 'corpus.txt');
-  const extraPath = path.join(__dirname, '..', 'data', 'knowledge_extra.txt');
-  const corpus = fs.readFileSync(corpusPath, 'utf8');
-  const extra = fs.existsSync(extraPath) ? fs.readFileSync(extraPath, 'utf8') : '';
-  knowledgeBase = createKnowledgeBase(corpus + '\n\n' + extra);
-  return knowledgeBase;
+let knowledgeBaseLoadedAt = 0;
+let knowledgeBasePromise = null;
+
+async function getKnowledgeBase() {
+  if (knowledgeBase && Date.now() - knowledgeBaseLoadedAt < KNOWLEDGE_CACHE_MS) return knowledgeBase;
+  if (knowledgeBasePromise) return knowledgeBasePromise;
+  knowledgeBasePromise = (async () => {
+    const corpusPath = path.join(__dirname, '..', 'data', 'corpus.txt');
+    const extraPath = path.join(__dirname, '..', 'data', 'knowledge_extra.txt');
+    const corpus = fs.readFileSync(corpusPath, 'utf8');
+    const extra = fs.existsSync(extraPath) ? fs.readFileSync(extraPath, 'utf8') : '';
+    let approvedText = '';
+    if (process.env.DUCKIA_DISABLE_REMOTE_KNOWLEDGE !== '1') {
+      try {
+        const endpoint = SUPABASE_URL + '/rest/v1/duckia_knowledge_base?select=title,content,source_name,source_url&order=created_at.desc&limit=100';
+        const response = await fetch(endpoint, {
+          headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Accept: 'application/json' },
+          signal: AbortSignal.timeout(2500)
+        });
+        if (!response.ok) throw new Error('Supabase knowledge HTTP ' + response.status);
+        const rows = await response.json();
+        if (Array.isArray(rows)) {
+          approvedText = rows.map(row => {
+            const title = String(row.title || '').replace(/\\s+/g, ' ').trim();
+            const content = String(row.content || '').replace(/\\s+/g, ' ').trim();
+            const source = [row.source_name, row.source_url].filter(Boolean).join(' — ');
+            return [title, content, source ? 'Fuente revisada: ' + String(source).replace(/\\s+/g, ' ').trim() : ''].filter(Boolean).join(': ');
+          }).join('\\n');
+        }
+      } catch (error) {
+        console.warn('DUCK-IA: biblioteca aprobada no disponible; se usará el corpus local:', error.message);
+      }
+    }
+    knowledgeBase = createKnowledgeBase(corpus + '\\n\\n' + extra + '\\n\\n' + approvedText);
+    knowledgeBaseLoadedAt = Date.now();
+    return knowledgeBase;
+  })();
+  try {
+    return await knowledgeBasePromise;
+  } finally {
+    knowledgeBasePromise = null;
+  }
 }
 
 function evaluateArithmeticQuestion(input) {
@@ -219,7 +256,7 @@ module.exports = async function handler(req, res) {
   const resolved = contextualizeQuestion(messages);
   const question = resolved.question;
   try {
-    const local = getKnowledgeBase().answer(question);
+    const local = (await getKnowledgeBase()).answer(question);
     if (local.found) {
       return json(res, 200, {
         answer: local.answer,
