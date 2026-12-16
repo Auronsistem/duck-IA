@@ -3,6 +3,7 @@
 const assert = require('node:assert/strict');
 process.env.DUCKIA_DISABLE_WIKIPEDIA = '1';
 process.env.DUCKIA_NEURAL_CHAT = '0';
+process.env.DUCKIA_DISABLE_REMOTE_KNOWLEDGE = '1';
 const handler = require('../api/chat');
 
 function mockResponse() {
@@ -16,6 +17,12 @@ function mockResponse() {
 }
 
 async function main() {
+  const { createKnowledgeBase } = require('./knowledge');
+  const approvedBase = createKnowledgeBase('CONOCIMIENTO APROBADO\\nLa fotosintesis transforma la energia luminosa en energia quimica para las plantas.');
+  const approvedAnswer = approvedBase.answer('¿Qué es la fotosíntesis?');
+  assert.equal(approvedAnswer.found, true, 'El motor debe recuperar contenido añadido a su biblioteca.');
+  assert.match(approvedAnswer.answer, /fotosintesis/i);
+
   const neuralRuntime = require('./neural-runtime');
   assert.equal(neuralRuntime.loadRuntime(), null, 'El modelo neuronal debe permanecer apagado por defecto.');
   // Stage 20: los seguimientos encadenados conservan el tema principal.
