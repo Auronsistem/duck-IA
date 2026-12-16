@@ -35,8 +35,8 @@ try {
   if (model.vocabSize !== tokenizer.tokens.length) throw new Error('El vocabulario del modelo no coincide con el tokenizador.');
   const promptIds = tokenizer.encode(prompt);
   const generatedIds = model.generate(promptIds, { maxNewTokens, temperature });
-  process.stdout.write(prompt + tokenizer.decode(generatedIds) + '\\n');
-  console.log('\\nModelo: DUCK-IA NEURAL | pasos de entrenamiento:', model.steps);
+  process.stdout.write(prompt + tokenizer.decode(generatedIds) + '\n');
+  console.log('\nModelo: DUCK-IA NEURAL | pasos de entrenamiento:', model.steps);
   console.log('Tokenizador:', tokenizer.format);
   console.log('Nota: prototipo experimental; puede producir texto incoherente y no verifica hechos.');
 } catch (error) {
