@@ -80,3 +80,12 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Las preguntas de seguimiento se vinculan al tema original para recuperar información pertinente del corpus.
 - Se añadieron pruebas de regresión para conversaciones con varios turnos.
 - Esto mejora la continuidad, pero no equivale a memoria permanente entre chats ni a razonamiento generativo general.
+
+## Menú de adjuntos del chat
+
+- El botón `+` ofrece accesos a Imágenes, Cámara, Archivos, Buscar información (enciclopedia), Complementos y Código.
+- Imágenes y Archivos usan el flujo de carga existente, con almacenamiento privado y el límite de cinco cargas diarias de hasta 10 MB por archivo.
+- Cámara solicita una captura desde el dispositivo cuando el navegador lo admite y reutiliza el flujo seguro de carga de imágenes.
+- Buscar información abre el inicio de consulta enciclopédica ya disponible; no se presenta como un buscador web general.
+- Complementos abre el catálogo existente y Código prepara una solicitud de programación en el chat.
+- Los botones `Más` e `Imágenes` de la parte superior de Recientes en la barra lateral no se modificaron; quedan para planificarlos aparte.
