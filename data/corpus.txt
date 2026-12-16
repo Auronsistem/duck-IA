@@ -148,3 +148,209 @@ La autenticación comprueba quién intenta acceder a una cuenta. La autorizació
 Una copia de seguridad conserva información para recuperarla después de una pérdida o daño. Es útil probar periódicamente que las copias pueden restaurarse y guardar más de una versión en lugares protegidos.
 La ingeniería de software organiza el desarrollo, las pruebas, el mantenimiento y la documentación de programas. Las revisiones de código y las pruebas automáticas ayudan a encontrar errores antes de publicar cambios.
 La inteligencia artificial generativa produce contenido a partir de patrones aprendidos durante el entrenamiento. Los sistemas de recuperación de información localizan documentos relevantes; un sistema generativo puede utilizar esos documentos como contexto, pero ambos procesos no son lo mismo.
+
+MATEMÁTICAS AVANZADAS
+El álgebra utiliza símbolos para representar números y relaciones. Una expresión algebraica combina números, variables y operaciones. Una ecuación afirma que dos expresiones tienen el mismo valor y una desigualdad compara sus valores.
+Una variable representa un valor que puede cambiar o que todavía no se conoce. Una función relaciona cada entrada de un dominio con una salida. Las funciones se pueden representar mediante fórmulas, tablas, diagramas y gráficas.
+La geometría estudia las propiedades de figuras y espacios. Un punto indica una posición, una recta se extiende en ambas direcciones y un plano representa una superficie ideal. Los ángulos miden la abertura entre dos semirrectas.
+El perímetro es la longitud del contorno de una figura. El área mide la extensión de una superficie. El volumen mide el espacio que ocupa un cuerpo tridimensional. Las unidades deben ser coherentes con la magnitud que se calcula.
+El teorema de Pitágoras relaciona los lados de un triángulo rectángulo: el cuadrado de la hipotenusa equivale a la suma de los cuadrados de los catetos. Se aplica a triángulos rectángulos en geometría euclidiana.
+La trigonometría estudia relaciones entre ángulos y lados de triángulos. El seno, el coseno y la tangente son funciones trigonométricas que también describen fenómenos periódicos.
+El cálculo diferencial estudia tasas de cambio y pendientes mediante derivadas. El cálculo integral estudia acumulaciones y áreas mediante integrales. Ambos conceptos se relacionan mediante el teorema fundamental del cálculo.
+Una sucesión es una lista ordenada de términos. Una serie es la suma de términos de una sucesión. Algunas sucesiones y series tienen límites finitos y otras crecen sin límite.
+Las unidades del Sistema Internacional permiten expresar magnitudes de forma comparable. El metro mide longitud, el kilogramo masa, el segundo tiempo, el amperio corriente eléctrica y el kelvin temperatura termodinámica.
+La notación científica expresa números grandes o pequeños usando potencias de diez. Las cifras significativas indican la precisión de una medición y ayudan a evitar una apariencia falsa de exactitud.
+
+ESTADÍSTICA Y PROBABILIDAD
+La estadística reúne métodos para recopilar, organizar, resumir y analizar datos. Una población es el conjunto completo que interesa estudiar. Una muestra es una parte de esa población.
+La media aritmética se obtiene sumando los valores y dividiendo entre la cantidad de observaciones. La mediana es el valor central después de ordenar los datos. La moda es el valor que aparece con mayor frecuencia.
+El rango es la diferencia entre el valor máximo y el mínimo. La varianza y la desviación estándar describen cuánto se dispersan los datos alrededor de la media.
+Una distribución describe cómo se reparten los valores de una variable. Un histograma agrupa datos numéricos en intervalos y permite observar la forma general de la distribución.
+La correlación mide la intensidad y dirección de una asociación entre variables. Una correlación no demuestra por sí sola que una variable cause cambios en otra; puede haber factores adicionales o coincidencias.
+Una probabilidad es un número entre cero y uno que representa la posibilidad de un evento dentro de un modelo. Cero representa un evento imposible y uno un evento seguro en ese modelo.
+En un experimento aleatorio no se conoce con certeza el resultado individual, aunque se puedan calcular probabilidades. El espacio muestral reúne todos los resultados posibles y un evento es un conjunto de esos resultados.
+Una muestra sesgada no representa adecuadamente a la población. El tamaño de la muestra, el método de selección y las preguntas utilizadas influyen en la calidad de una encuesta.
+Un gráfico debe tener título, etiquetas, unidades y una escala clara. Cambiar la escala o recortar ejes puede alterar la impresión visual de los datos, por lo que conviene revisar cómo se construyó.
+La incertidumbre acompaña a las mediciones y estimaciones. Un intervalo de confianza expresa un rango calculado mediante un método estadístico; no significa que cualquier valor dentro del intervalo sea igualmente probable.
+
+LENGUAJE, GRAMÁTICA Y LINGÜÍSTICA
+La lingüística estudia el lenguaje humano y las lenguas. Analiza sus sonidos, estructuras, significados, usos sociales y cambios a través del tiempo.
+La fonética estudia las propiedades físicas de los sonidos del habla. La fonología estudia cómo esos sonidos funcionan como unidades dentro de un sistema lingüístico.
+La morfología analiza cómo se forman las palabras mediante raíces, prefijos, sufijos y otros elementos. La sintaxis estudia cómo se combinan las palabras para formar frases y oraciones.
+La semántica estudia el significado de palabras y expresiones. La pragmática analiza cómo el contexto, la intención y la situación influyen en la interpretación de un mensaje.
+Un sustantivo nombra personas, lugares, objetos, ideas o fenómenos. Un verbo expresa acciones, estados o procesos. Un adjetivo aporta características y un adverbio modifica otras palabras o expresa circunstancias.
+El sujeto es la función sintáctica de la que se predica algo. El predicado contiene la información que se afirma sobre el sujeto. En algunas oraciones el sujeto no aparece escrito, pero puede entenderse por la forma verbal.
+La concordancia relaciona palabras para que coincidan en rasgos gramaticales como género, número o persona, según las reglas de la lengua.
+La puntuación organiza el texto y ayuda a interpretar las relaciones entre ideas. El punto cierra enunciados, la coma separa elementos y los signos de interrogación delimitan preguntas directas.
+Una lengua cambia con el tiempo y presenta variedades regionales y sociales. Ninguna variedad lingüística es intrínsecamente inferior; cada una posee reglas y cumple funciones comunicativas.
+La traducción busca expresar en otra lengua el significado de un texto. Una traducción cuidadosa considera contexto, tono, expresiones idiomáticas y diferencias culturales, no solamente equivalencias palabra por palabra.
+
+SOCIOLOGÍA Y ANTROPOLOGÍA
+La sociología estudia las relaciones sociales, las instituciones, los grupos y los cambios de las sociedades. Utiliza entrevistas, encuestas, observaciones y análisis de datos para investigar fenómenos colectivos.
+La antropología estudia a los seres humanos desde perspectivas culturales, sociales, biológicas, lingüísticas y arqueológicas. La cultura incluye prácticas, conocimientos, valores, símbolos y formas de vida que se aprenden y comparten.
+Una institución social es una forma organizada de responder a necesidades colectivas. La familia, la educación, la economía, el derecho y los sistemas políticos pueden estudiarse como instituciones.
+Las normas sociales son expectativas sobre comportamientos dentro de un grupo. Pueden ser formales, como reglamentos, o informales, como costumbres y convenciones cotidianas.
+La identidad social se relaciona con pertenencias, experiencias y vínculos. Las personas pueden participar en distintos grupos y tener identidades múltiples que cambian según los contextos.
+La migración es el desplazamiento de personas entre lugares. Puede estar relacionada con trabajo, educación, familia, seguridad, ambiente y muchas otras circunstancias.
+La urbanización describe el crecimiento de la población que vive en ciudades y la expansión de espacios urbanos. Las ciudades necesitan planificar transporte, vivienda, servicios, áreas verdes y espacios públicos.
+La desigualdad social se refiere a diferencias en acceso a recursos, oportunidades, influencia o condiciones de vida. Su estudio requiere identificar indicadores, contextos históricos y causas diversas.
+La investigación social debe proteger la privacidad y la dignidad de quienes participan. Los resultados se interpretan considerando el método, el tamaño de la muestra y las limitaciones de los datos.
+
+GOBIERNO, CIUDADANÍA Y DERECHO GENERAL
+La ciencia política estudia el poder, las instituciones, las decisiones colectivas y las formas de gobierno. Compara sistemas políticos y analiza cómo se crean, aplican y revisan las políticas públicas.
+Una constitución establece principios fundamentales y organiza las instituciones de un Estado. El contenido, los procedimientos de cambio y la interpretación de cada constitución dependen del país.
+La separación de poderes distribuye funciones estatales entre instituciones distintas. En muchos sistemas se distinguen funciones legislativas, ejecutivas y judiciales, con controles y relaciones que varían según el diseño constitucional.
+Una ley es una norma aprobada mediante un procedimiento reconocido por el sistema jurídico correspondiente. Los reglamentos y otras normas también pueden regular asuntos concretos dentro de las competencias de cada autoridad.
+El poder judicial resuelve controversias y aplica el derecho mediante procedimientos establecidos. La independencia judicial y el derecho a un proceso justo son principios importantes en muchos sistemas jurídicos.
+Los derechos humanos son derechos inherentes a todas las personas. Los tratados y las leyes nacionales establecen obligaciones y mecanismos de protección que pueden variar entre jurisdicciones.
+La ciudadanía suele incluir derechos y responsabilidades relacionados con la participación en una comunidad política. Los requisitos legales para adquirirla o ejercerla dependen de cada país.
+Una política pública es un conjunto de decisiones y acciones de las autoridades para atender un asunto colectivo. Su evaluación considera objetivos, recursos, resultados y efectos no previstos.
+El derecho cambia entre países y con el tiempo. Una explicación general no sustituye la consulta de la norma vigente ni la orientación de un profesional acreditado en la jurisdicción correspondiente.
+Una elección es un procedimiento para seleccionar representantes o decidir asuntos colectivos. La transparencia, la participación y el acceso a información verificable ayudan a evaluar los procesos electorales.
+
+GEOLOGÍA Y CIENCIAS DE LA TIERRA
+La geología estudia la composición, estructura, historia y procesos de la Tierra. Analiza minerales, rocas, fósiles, paisajes y evidencias de cambios ocurridos durante millones de años.
+Un mineral es una sustancia natural con composición química y estructura cristalina características. Una roca es un agregado de uno o varios minerales y puede tener distintos orígenes.
+Las rocas ígneas se forman cuando el magma o la lava se enfrían. Las sedimentarias se forman por acumulación y consolidación de sedimentos. Las metamórficas se transforman debido a presión, temperatura o fluidos sin fundirse por completo.
+La tectónica de placas describe el movimiento de grandes fragmentos rígidos de la litosfera. Sus interacciones contribuyen a la formación de montañas, terremotos, volcanes y fondos oceánicos.
+Un fósil es un resto o evidencia de un organismo antiguo conservado en materiales geológicos. Los fósiles ayudan a estudiar la evolución de la vida y los ambientes del pasado.
+La erosión desgasta y transporta materiales mediante agua, viento, hielo y gravedad. La sedimentación ocurre cuando esos materiales se depositan y pueden formar nuevas capas.
+La escala del tiempo geológico organiza la historia de la Tierra en eones, eras, periodos y épocas. Sus límites se basan en cambios importantes registrados en rocas y fósiles.
+Los terremotos son movimientos del suelo asociados con la liberación de energía en la corteza terrestre. La magnitud describe el tamaño del evento y la intensidad describe sus efectos en un lugar.
+Los volcanes son estructuras por las que pueden salir magma, gases y fragmentos de roca. Su actividad depende de procesos geológicos y se estudia mediante observaciones científicas.
+El ciclo de las rocas describe cómo los materiales pueden transformarse entre rocas ígneas, sedimentarias y metamórficas mediante procesos geológicos que ocurren durante tiempos muy largos.
+
+METEOROLOGÍA, CLIMA Y OCÉANOS
+La meteorología estudia la atmósfera y los fenómenos del tiempo. Utiliza mediciones de temperatura, presión, humedad, viento y precipitación para describir y pronosticar condiciones atmosféricas.
+El clima representa patrones de condiciones atmosféricas durante periodos prolongados. El tiempo describe las condiciones actuales o de corto plazo. Un día frío no contradice por sí solo una tendencia climática de largo plazo.
+La atmósfera está compuesta principalmente por nitrógeno y oxígeno, además de otros gases en cantidades menores. Sus capas tienen características diferentes y cumplen funciones importantes para el planeta.
+Las nubes se forman cuando el vapor de agua se condensa en pequeñas gotas o cristales de hielo. Su forma y altura dependen de las condiciones de humedad, temperatura y movimiento del aire.
+Los océanos regulan parte del clima al almacenar y transportar energía. Las corrientes marinas mueven agua y calor, y afectan ecosistemas y condiciones costeras.
+Las mareas son variaciones periódicas del nivel del mar relacionadas principalmente con la atracción gravitatoria de la Luna y el Sol y con la forma de las cuencas oceánicas.
+Un ecosistema marino incluye organismos y condiciones físicas del océano. Arrecifes, manglares, praderas marinas y aguas profundas tienen características ecológicas distintas.
+El cambio climático actual se relaciona principalmente con el aumento de gases de efecto invernadero producido por actividades humanas. La investigación climática estudia tendencias, impactos, incertidumbres y opciones de adaptación.
+La meteorología utiliza modelos numéricos que representan procesos físicos de la atmósfera. Los pronósticos tienen incertidumbre y suelen ser más confiables a corto plazo que a periodos muy lejanos.
+Una estación meteorológica mide variables del tiempo mediante instrumentos. Las redes de observación combinan estaciones, satélites, radares, boyas y otros sistemas para comprender la atmósfera.
+
+INGENIERÍA Y TECNOLOGÍA
+La ingeniería aplica conocimientos científicos y matemáticos para diseñar soluciones a necesidades humanas. Considera seguridad, costos, materiales, mantenimiento, impacto ambiental y utilidad.
+La ingeniería civil estudia estructuras e infraestructuras como edificios, puentes, carreteras, canales y sistemas de agua. Sus diseños deben considerar cargas, materiales, terreno y normas técnicas.
+La ingeniería mecánica estudia máquinas, mecanismos, movimiento, energía y materiales. Se utiliza en vehículos, herramientas, equipos industriales y sistemas de producción.
+La ingeniería eléctrica trabaja con generación, distribución, control y uso de la energía eléctrica. La electrónica se enfoca en circuitos y dispositivos que procesan señales y energía.
+La ingeniería química diseña procesos para transformar materias primas en productos. Considera balances de materia y energía, propiedades de sustancias, control de procesos y seguridad industrial.
+La robótica combina mecánica, electrónica, sensores y programación para construir máquinas que perciben su entorno y realizan tareas. Un robot puede funcionar con distintos niveles de autonomía.
+Un sensor mide una propiedad del entorno y la convierte en una señal. Un actuador produce una acción física, como mover una pieza, encender una luz o regular una válvula.
+Un prototipo es una versión inicial de un producto o sistema que permite probar ideas. Las pruebas ayudan a identificar errores de diseño antes de producir una versión más completa.
+El diseño centrado en las personas considera las necesidades de quienes utilizarán un producto. La accesibilidad, la claridad y la facilidad de uso forman parte de una buena experiencia.
+La innovación consiste en introducir o mejorar ideas, procesos o productos que aportan utilidad. Una idea novedosa necesita evaluación para demostrar que funciona y responde a una necesidad real.
+
+COMPUTACIÓN Y CIENCIA DE DATOS
+Los sistemas operativos coordinan el hardware y permiten ejecutar aplicaciones. Administran procesos, memoria, archivos, dispositivos y permisos.
+Un procesador ejecuta instrucciones y realiza operaciones. La memoria de trabajo almacena datos que se utilizan mientras los programas funcionan; el almacenamiento conserva archivos durante más tiempo.
+Una red informática conecta dispositivos para intercambiar datos. Los protocolos establecen reglas comunes para identificar equipos, dividir mensajes y gestionar la comunicación.
+Una dirección IP identifica una interfaz dentro de una red que utiliza el protocolo de Internet. El sistema de nombres de dominio relaciona nombres legibles con direcciones utilizadas por los sistemas de red.
+Un algoritmo de búsqueda localiza información dentro de una colección. Un algoritmo de ordenamiento organiza elementos según un criterio. El análisis de complejidad estudia cómo cambian los recursos necesarios al aumentar el tamaño de la entrada.
+Una estructura de datos organiza información para facilitar operaciones. Las listas, pilas, colas, árboles, tablas hash y grafos sirven para problemas diferentes.
+La programación orientada a objetos organiza un programa en objetos que combinan datos y operaciones. Otros estilos, como la programación funcional y la programación imperativa, ofrecen formas distintas de estructurar soluciones.
+El aprendizaje automático utiliza datos para ajustar modelos que reconocen patrones o realizan predicciones. La evaluación con datos separados ayuda a estimar cómo funciona un modelo con ejemplos nuevos.
+El sobreajuste ocurre cuando un modelo se adapta demasiado a los ejemplos de entrenamiento y pierde capacidad para generalizar. La validación, la regularización y conjuntos de datos variados ayudan a estudiar este problema.
+Una base de datos necesita reglas de acceso y copias de seguridad. Los permisos deben limitarse a las acciones necesarias para cada usuario y las operaciones importantes deben poder auditarse.
+La accesibilidad digital procura que los servicios puedan ser utilizados por personas con distintas capacidades y dispositivos. El contraste, el texto alternativo, la navegación por teclado y las etiquetas claras son prácticas útiles.
+La compresión reduce el tamaño de los datos. Los métodos sin pérdida permiten recuperar exactamente el original; los métodos con pérdida reducen información para lograr archivos más pequeños.
+La criptografía estudia técnicas matemáticas para proteger información. El cifrado transforma datos de forma que solo quienes poseen la clave adecuada puedan recuperar su contenido legible.
+
+ECONOMÍA, EMPRESAS Y COMERCIO
+La microeconomía estudia decisiones de consumidores, empresas y mercados individuales. La macroeconomía analiza fenómenos agregados como producción, empleo, inflación y crecimiento económico.
+El producto interno bruto mide el valor de los bienes y servicios finales producidos dentro de un territorio durante un periodo. Tiene límites y no representa por sí solo el bienestar de todas las personas.
+La productividad relaciona la producción obtenida con los recursos utilizados. Puede mejorar mediante formación, tecnología, organización y procesos más eficientes.
+Una empresa combina recursos y organiza actividades para ofrecer bienes o servicios. Su planificación considera clientes, costos, proveedores, competencia, calidad y obligaciones legales.
+La contabilidad registra y resume operaciones económicas. Los estados financieros ayudan a comprender activos, pasivos, patrimonio, ingresos y gastos.
+El flujo de caja registra entradas y salidas de dinero durante un periodo. Una organización puede tener ventas y aun así enfrentar dificultades si no dispone de efectivo cuando debe pagar sus compromisos.
+El comercio permite intercambiar bienes y servicios entre personas, empresas y países. La logística organiza almacenamiento, transporte, inventarios y distribución.
+Una marca identifica productos o servicios y ayuda a distinguirlos. La identidad de marca incluye nombre, símbolos, tono de comunicación y experiencias asociadas.
+El marketing estudia necesidades de clientes y formas de comunicar el valor de una oferta. Una comunicación responsable debe evitar afirmaciones engañosas y describir las condiciones de manera clara.
+Los impuestos financian servicios públicos y otras funciones del Estado. Las obligaciones tributarias dependen de la legislación, la actividad y la jurisdicción correspondiente.
+La competencia económica puede estimular innovación y variedad, pero los mercados también presentan fallas, barreras y concentraciones de poder. La regulación intenta responder a problemas definidos por cada sociedad.
+
+EDUCACIÓN, INVESTIGACIÓN Y APRENDIZAJE
+La investigación comienza con una pregunta delimitada y una revisión de lo que ya se conoce. Después se define un método apropiado, se recopilan datos y se comunican resultados y limitaciones.
+Una fuente primaria presenta información directa de un acontecimiento o investigación. Una fuente secundaria analiza, resume o interpreta fuentes primarias. Ambas pueden ser útiles según la pregunta.
+Una cita permite identificar de dónde proviene una idea o un dato. Las referencias facilitan que otras personas comprueben la información y reconozcan el trabajo de sus autores.
+Una hipótesis propone una explicación que puede contrastarse con evidencia. Una teoría científica integra explicaciones respaldadas por un conjunto amplio de observaciones y pruebas; en ciencia, teoría no significa una simple ocurrencia.
+La reproducibilidad consiste en comprobar si un estudio puede volver a producir resultados semejantes mediante procedimientos descritos. La replicación utiliza nuevas observaciones o experimentos para examinar una conclusión.
+Un experimento controlado modifica uno o más factores mientras intenta mantener otros constantes. No todos los campos pueden realizar experimentos controlados, por lo que también utilizan observación y métodos comparativos.
+Una revisión por pares permite que especialistas evalúen un trabajo antes de su publicación académica. Este proceso puede mejorar la calidad, aunque no garantiza que todo resultado publicado sea correcto.
+La alfabetización informacional ayuda a encontrar, evaluar y utilizar información. Es útil revisar autoría, fecha, evidencia, propósito, referencias y posibles conflictos de interés.
+La educación combina conocimientos, habilidades, valores y experiencias. Una enseñanza efectiva puede integrar explicación, práctica, discusión, proyectos, retroalimentación y evaluación.
+El pensamiento creativo explora alternativas y combina ideas de maneras nuevas. La creatividad se puede desarrollar mediante curiosidad, experimentación, revisión y disposición para aprender de los errores.
+
+AGRICULTURA, ALIMENTOS Y RECURSOS
+La agricultura cultiva plantas y organiza sistemas de producción de alimentos y materias primas. Depende del suelo, el agua, el clima, la biodiversidad, las técnicas de cultivo y las condiciones sociales.
+El suelo contiene minerales, materia orgánica, agua, aire y organismos. Su estructura influye en la retención de humedad, el crecimiento de raíces y el movimiento de nutrientes.
+La rotación de cultivos alterna especies vegetales en una parcela durante distintos periodos. Puede ayudar a mantener la fertilidad y reducir determinados problemas de cultivo, dependiendo del sistema aplicado.
+La polinización permite la reproducción de muchas plantas con flores. Puede ocurrir mediante insectos, aves, murciélagos, viento u otros agentes.
+La cadena de suministro de alimentos incluye producción, almacenamiento, transporte, procesamiento, venta y consumo. Las pérdidas pueden ocurrir en distintas etapas y dependen de infraestructura y prácticas.
+La energía renovable procede de fuentes que se reponen de manera natural a escala humana, como la luz solar, el viento y ciertos recursos hidráulicos. Cada tecnología tiene beneficios, limitaciones e impactos.
+La eficiencia energética busca ofrecer el mismo servicio utilizando menos energía. El aislamiento, los equipos eficientes y la gestión de la demanda pueden reducir consumo sin eliminar la utilidad.
+La economía circular busca mantener materiales y productos en uso mediante reparación, reutilización, rediseño y reciclaje. No todos los materiales pueden reciclarse indefinidamente, por lo que prevenir residuos también es importante.
+El agua dulce es un recurso limitado y distribuido de manera desigual. La gestión del agua considera disponibilidad, calidad, ecosistemas, infraestructura y necesidades de comunidades.
+La conservación de recursos naturales combina conocimiento científico, planificación y participación. Las decisiones deben considerar ecosistemas, actividades humanas y condiciones de cada región.
+
+ARQUITECTURA, DISEÑO Y COMUNICACIÓN VISUAL
+La arquitectura organiza espacios para actividades humanas y considera estructura, iluminación, ventilación, materiales, accesibilidad y relación con el entorno.
+La composición visual distribuye elementos dentro de una imagen. El equilibrio, el contraste, la jerarquía, la proporción y el espacio vacío influyen en cómo se percibe el diseño.
+La tipografía estudia el diseño y uso de letras. La legibilidad depende del tamaño, la forma, el espaciado, el contraste y el contexto en el que aparece el texto.
+El color puede describirse mediante tono, saturación y luminosidad. Los sistemas de color permiten reproducir combinaciones de manera consistente en pantallas e impresión.
+El diseño de interfaces organiza controles, información y navegación para que una persona pueda completar tareas. Las pruebas con usuarios ayudan a descubrir dificultades que el equipo de diseño no había previsto.
+Un mapa representa información espacial mediante símbolos, escalas y leyendas. Los mapas temáticos muestran variables específicas y deben incluir fecha, fuente y método de elaboración.
+La fotografía registra luz mediante un dispositivo. La exposición, el enfoque, la distancia focal y la composición modifican el resultado visual.
+La animación crea la ilusión de movimiento mediante una secuencia de imágenes. Los principios de tiempo, ritmo, anticipación y continuidad ayudan a construir movimientos comprensibles.
+
+CULTURA, MEDIOS Y DEPORTE
+La cultura reúne prácticas, conocimientos, expresiones artísticas, memoria y formas de convivencia. Cambia mediante aprendizaje, intercambio, migración y creación.
+Los medios de comunicación distribuyen información y expresiones culturales. Los formatos, los intereses editoriales y las plataformas influyen en cómo se presenta un mensaje.
+La verificación de información compara afirmaciones con documentos, datos y fuentes independientes. Una imagen o video puede necesitar contexto para conocer su fecha, lugar y origen.
+El cine combina imagen en movimiento, sonido, montaje, actuación y narración. El montaje organiza planos para construir ritmo, continuidad y significado.
+El teatro utiliza actuación, texto, espacio, iluminación y sonido para representar situaciones ante un público. Sus formas han cambiado en distintas épocas y culturas.
+El deporte comprende actividades físicas organizadas con reglas. Las reglas definen participantes, objetivos, límites y formas de determinar resultados.
+En el fútbol, dos equipos intentan introducir el balón en la portería rival siguiendo reglas sobre juego, faltas, saques y fuera de juego. Las competiciones pueden tener reglamentos específicos.
+En el baloncesto, dos equipos intentan anotar introduciendo el balón en el aro rival. El reglamento establece tiempos, faltas, posesión, drible y valor de los lanzamientos.
+En el voleibol, los equipos envían el balón por encima de una red e intentan que toque el suelo del campo contrario. Las reglas organizan rotaciones, contactos y puntuación.
+Los Juegos Olímpicos reúnen competiciones de distintos deportes y se organizan en ediciones de verano e invierno. El programa deportivo puede cambiar entre ediciones.
+El juego limpio promueve respeto, honestidad y cumplimiento de las reglas. La actividad física organizada también puede desarrollar cooperación y habilidades sociales.
+
+PERÚ: TERRITORIO, HISTORIA Y DIVERSIDAD
+El Perú se ubica en la parte occidental de América del Sur y limita con Ecuador, Colombia, Brasil, Bolivia, Chile y el océano Pacífico. Su territorio incluye costa, Andes y Amazonía.
+La costa peruana comprende una franja árida y valles donde se desarrollan ciudades, agricultura, pesca y actividades portuarias. Los ríos que descienden de los Andes forman valles importantes.
+La región andina presenta cordilleras, altiplanos, valles y pisos ecológicos diversos. La altitud influye en temperaturas, cultivos, comunicaciones y formas de vida.
+La Amazonía peruana contiene bosques tropicales, ríos y una gran diversidad biológica y cultural. Los ecosistemas amazónicos cumplen funciones importantes en los ciclos del agua y del carbono.
+El lago Titicaca se encuentra en el altiplano andino y es compartido por Perú y Bolivia. Es un ecosistema de gran importancia ambiental y cultural.
+La historia peruana incluye numerosas sociedades anteriores a los incas, como Caral, Chavín, Paracas, Nazca, Moche, Wari y Chimú. Cada una desarrolló expresiones culturales y formas de organización propias.
+El Imperio inca organizó una amplia región de los Andes mediante redes de caminos, centros administrativos y sistemas de producción. Su capital política fue Cusco.
+La conquista española transformó profundamente las sociedades andinas y dio inicio a un periodo colonial. La historia de ese periodo incluye cambios políticos, económicos, culturales y demográficos.
+La independencia del Perú se proclamó en 1821 y el proceso político y militar continuó durante los años siguientes. La construcción de la república implicó debates y cambios institucionales.
+El Perú es un país pluricultural y multilingüe. El castellano y diversas lenguas originarias forman parte de su patrimonio lingüístico, entre ellas quechuas, aimara y lenguas amazónicas.
+La gastronomía peruana reúne tradiciones regionales e influencias diversas. Sus platos y técnicas reflejan productos locales, intercambios históricos y creatividad culinaria.
+La biodiversidad peruana se relaciona con la variedad de climas, altitudes y ecosistemas. Su conservación requiere estudiar presiones ambientales y trabajar con comunidades y autoridades.
+
+CONCEPTOS DE SALUD Y CUERPO HUMANO — INFORMACIÓN GENERAL
+La anatomía describe la estructura del cuerpo y la fisiología estudia cómo funcionan sus partes. Los sistemas corporales interactúan y no funcionan como unidades completamente separadas.
+El sistema circulatorio transporta sangre, oxígeno, nutrientes y otras sustancias. El corazón impulsa la sangre a través de vasos sanguíneos.
+El sistema respiratorio permite el intercambio de gases entre el aire y la sangre. Los pulmones contienen estructuras pequeñas donde ocurre gran parte de ese intercambio.
+El sistema digestivo transforma los alimentos y permite absorber nutrientes y agua. Sus órganos realizan funciones coordinadas durante la digestión.
+El sistema nervioso recibe información, la procesa y coordina respuestas. El cerebro, la médula espinal y los nervios participan en la comunicación del organismo.
+El sistema inmunitario participa en la defensa del organismo frente a agentes que pueden causar enfermedad. Incluye barreras, células y moléculas con funciones diferentes.
+El sueño es un proceso biológico necesario para el funcionamiento cotidiano. Sus patrones varían con la edad, los horarios, el ambiente y las características individuales.
+La nutrición estudia cómo el organismo obtiene y utiliza energía y nutrientes. Los alimentos contienen combinaciones diferentes de carbohidratos, proteínas, grasas, vitaminas, minerales y agua.
+La investigación biomédica estudia procesos de salud y enfermedad mediante métodos científicos. Sus resultados deben evaluarse por calidad, población estudiada, limitaciones y revisión independiente.
+La información general sobre salud no permite diagnosticar a una persona ni sustituye una evaluación profesional. Las preguntas personales de salud deben conversarse con un adulto de confianza y un profesional sanitario.
+
+ÉTICA, CONOCIMIENTO Y FILOSOFÍA DE LA CIENCIA
+La epistemología estudia qué significa conocer y cómo se justifican las creencias. Analiza evidencia, razonamiento, percepción, memoria y límites del conocimiento.
+Una afirmación verificable puede contrastarse con observaciones o documentos. Una opinión expresa una valoración y puede depender de preferencias o criterios personales.
+La ética de la investigación considera consentimiento, privacidad, honestidad, bienestar y responsabilidad al recopilar y comunicar información.
+La ética tecnológica examina cómo los sistemas digitales afectan derechos, autonomía, seguridad, oportunidades y relaciones sociales.
+Un sistema automatizado puede cometer errores por datos incompletos, sesgos, diseño inadecuado o cambios en el entorno. La supervisión humana y la evaluación continua ayudan a detectar problemas.
+La transparencia consiste en explicar de manera comprensible cómo se obtiene un resultado y qué limitaciones existen. No siempre es posible revelar cada detalle técnico, pero sí describir los aspectos relevantes para una decisión.
+La propiedad intelectual reúne derechos y normas relacionados con obras, invenciones, marcas y diseños. Las condiciones de uso cambian según el país y la clase de material.
+El conocimiento científico es provisional y revisable. Una explicación sólida puede modificarse cuando aparecen evidencias nuevas o cuando se detectan errores en métodos anteriores.
