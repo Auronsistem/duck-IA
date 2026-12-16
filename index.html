@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0e12"><meta name="description" content="DUCKIA by Banano Studio">
-<meta name="application-name" content="DUCKIA"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="application-name" content="DUCK-IA"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/duckia-mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/duckia-mark.svg">
 <title>DUCKIA — Banano Studio</title>
@@ -53,7 +53,8 @@ const SUPABASE_URL='https://xqsgfegbomgddmrrhisj.supabase.co';
 const SUPABASE_KEY='sb_publishable_gvuf0TGb4O9hyu6V1U3_rA_t8SXs4T5';
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let user=null,guest=false,chats=[],activeId=null;\nlet uploadedFiles=[];
+let user=null,guest=false,chats=[],activeId=null;
+let uploadedFiles=[];
 const setError=t=>$('authError').textContent=t||'';
 $('googleBtn').onclick=async()=>{setError('');const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin}});if(error)setError('No se pudo iniciar sesión: '+error.message)};
 $('guestBtn').onclick=()=>{guest=true;user=null;chats=[];activeId=null;enterApp()};
