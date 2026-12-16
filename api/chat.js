@@ -237,12 +237,8 @@ module.exports = async function handler(req, res) {
     return json(res, 400, { error: 'El último mensaje debe ser del usuario.' });
   }
 
-  const dialogueAnswer = respondToIntent(messages[messages.length - 1].content, messages.slice(0, -1));
-  if (dialogueAnswer) return json(res, 200, { ...dialogueAnswer, engine: 'DUCK-IA Dialogue Core v2', contextUsed: false });
-
-  const attachmentAnswer = answerFromAttachments(messages[messages.length - 1].content);
-  if (attachmentAnswer) return json(res, 200, attachmentAnswer);
-
+  // Prioridad 1: resolver matemáticas antes de cualquier respuesta conversacional.
+  // Así una intención de diálogo nunca puede interceptar una operación válida.
   const arithmeticResult = evaluateArithmeticQuestion(messages[messages.length - 1].content);
   if (arithmeticResult !== null) {
     return json(res, 200, {
@@ -253,6 +249,12 @@ module.exports = async function handler(req, res) {
       contextUsed: false
     });
   }
+
+  const dialogueAnswer = respondToIntent(messages[messages.length - 1].content, messages.slice(0, -1));
+  if (dialogueAnswer) return json(res, 200, { ...dialogueAnswer, engine: 'DUCK-IA Dialogue Core v2', contextUsed: false });
+
+  const attachmentAnswer = answerFromAttachments(messages[messages.length - 1].content);
+  if (attachmentAnswer) return json(res, 200, attachmentAnswer);
   const resolved = contextualizeQuestion(messages);
   const question = resolved.question;
   try {
