@@ -24,3 +24,6 @@ create policy "Users can read their own DuckIA feedback"
   using (auth.uid() = user_id);
 
 -- No se habilitan UPDATE ni DELETE desde el cliente.
+
+
+grant select, insert on public.duckia_answer_feedback to authenticated;
