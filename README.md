@@ -89,3 +89,11 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Buscar información abre el inicio de consulta enciclopédica ya disponible; no se presenta como un buscador web general.
 - Complementos abre el catálogo existente y Código prepara una solicitud de programación en el chat.
 - Los botones `Más` e `Imágenes` de la parte superior de Recientes en la barra lateral no se modificaron; quedan para planificarlos aparte.
+
+## Etapa 21 — propuestas controladas de conocimiento
+
+- Se creó `public.duckia_knowledge_proposals` para recibir aportes con título, explicación y fuente opcional.
+- Las propuestas comienzan como `pending`; cada usuario autenticado solo puede consultar sus propias propuestas y enviar nuevas.
+- RLS está habilitado. No se concede a los usuarios permiso de actualizar, aprobar o rechazar propuestas; esos cambios quedan reservados a un proceso de revisión privilegiado.
+- La interfaz de Complementos incorpora **Conocimiento comunitario**, con formulario y lista del estado de las últimas propuestas propias.
+- Los aportes no se agregan automáticamente al corpus ni entrenan pesos neuronales. La conexión del contenido aprobado con el motor de recuperación se implementará después de definir y verificar el flujo de revisión.
