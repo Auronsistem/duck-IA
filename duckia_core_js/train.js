@@ -14,7 +14,7 @@ function arg(name, fallback) {
 const dataPath = path.resolve(arg('--data', 'data/prepared_corpus.txt'));
 const outputPath = path.resolve(arg('--out', 'duckia_core_js/checkpoint.json'));
 const tokenizerPath = path.resolve(arg('--tokenizer-out', path.join(path.dirname(outputPath), 'tokenizer.json')));
-const steps = Number(arg('--steps', '8000'));
+const steps = Number(arg('--steps', '3000'));
 const learningRate = Number(arg('--learning-rate', '0.02'));
 const validationRatio = Number(arg('--validation-ratio', '0.1'));
 
@@ -58,9 +58,9 @@ if (trainIds.length < 20) {
 }
 const model = new DuckiaNeural({
   vocabSize: tokenizer.tokens.length,
-  contextSize: 16,
-  embeddingSize: 16,
-  hiddenSize: 64
+  contextSize: 12,
+  embeddingSize: 12,
+  hiddenSize: 48
 });
 console.log('DUCK-IA NEURAL v0.4 · MODELO LÉXICO');
 console.log('Tokens de entrenamiento:', trainIds.length, '| Validación:', validationIds.length);
