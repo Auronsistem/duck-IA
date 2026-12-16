@@ -23,44 +23,134 @@
 /* Interfaz sobria y menú de adjuntos */
 :root{--bg:#101214;--panel:#171a1d;--panel2:#202428;--line:#30363b;--text:#eceeed;--muted:#9ba2a5;--lime:#b8c99a}
 .app{background:#101214}.auth-screen{background:#101214}.auth-card{background:#171a1d;box-shadow:0 18px 55px #0005;border-radius:18px}.sidebar{background:#141719;border-right-color:#292e32}.new-chat,.side-action.new-chat{background:#202622;border-color:#394239}.welcome-mark,.brand-mark{background:#171a1d;border-color:#343a35}.welcome h2 span{color:#c4c9bc}.suggestion{background:#171a1d;border-color:#30363b;border-radius:11px}.suggestion:hover{background:#202428;border-color:#56604f}.topbar{border-bottom-color:#292e32}.composer{background:#191d20;border-color:#363c40;border-radius:16px}.message-body{background:#1b2023}.message.user .message-body{background:#242a26;border-color:#394239}.send{background:#d4d8ce;color:#1c211b;border-radius:9px}.send:hover{background:#e2e5dd}.btn.primary{background:#d4d8ce;color:#1c211b;border-color:#d4d8ce}.btn.primary:hover{background:#e2e5dd}.attach-row{position:relative;min-height:38px}.attach-menu-wrap{position:relative}.attach-plus-button{width:36px;height:36px;border:1px solid #454c50;background:#22272b;color:#f1f2ef;border-radius:10px;font-size:23px;line-height:1;display:grid;place-items:center}.attach-plus-button:hover{background:#2b3135;border-color:#69716d}.attach-menu{position:absolute;left:0;bottom:45px;width:245px;padding:7px;background:#202528;border:1px solid #42494d;border-radius:13px;box-shadow:0 14px 36px #0009;z-index:8}.attach-option{width:100%;display:flex;align-items:center;gap:11px;padding:10px;border:0;border-radius:9px;background:transparent;color:#f0f1ef;text-align:left}.attach-option:hover{background:#30373a}.attach-option b{display:block;font-size:13px;font-weight:600}.attach-option small{display:block;margin-top:2px;color:#aeb5b5;font-size:11px}.option-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#30383a;color:#e1e5dc;font-size:20px}.file-chip{background:#252d27;color:#dce4d3;border-color:#465044}
+
+/* DUCK-IA: interfaz de trabajo sobria, sin brillos ni estética de plantilla */
+:root{color-scheme:light;--bg:#f6f6f4;--panel:#fff;--panel2:#efefec;--line:#deded9;--text:#222522;--muted:#737872;--lime:#737c6c}
+body{background:#f6f6f4;color:#222522;font-family:Arial,Helvetica,sans-serif}
+.app{background:#f7f7f5}
+.auth-screen{background:#f5f5f2}
+.auth-card{background:#fff;border:1px solid #deded9;border-radius:13px;box-shadow:0 10px 28px #0000000b}
+.auth-card h1{font-size:29px;letter-spacing:-.7px;color:#252824}
+.auth-card p{color:#70756f}
+.duck,.brand-mark,.welcome-mark{background:transparent;border:0;border-radius:0}
+.duck img,.brand-mark img,.welcome-mark img{object-fit:contain}
+.btn{background:#f1f1ee;color:#292d29;border:1px solid #d8dad5;border-radius:8px;font-weight:600;box-shadow:none}
+.btn.primary{background:#242824;color:white;border-color:#242824}
+.btn.primary:hover{background:#3a403a;border-color:#3a403a}
+.app{background:#f7f7f5}
+.sidebar{background:#f0f0ed;border-right:1px solid #deded9}
+.brand{padding-bottom:20px}
+.brand-mark{width:42px;height:42px}
+.brand-name{color:#242824}
+.brand-sub{color:#747971;letter-spacing:1px}
+.new-chat,.side-action.new-chat{background:#fff;border:1px solid #d9dbd6;color:#282c28;border-radius:8px}
+.side-action{border-radius:7px;color:#414641;font-weight:500;padding:10px 11px}
+.side-action:hover,.side-action.new-chat:hover{background:#e6e7e3;border-color:#e0e1dc;color:#222622}
+.side-icon{color:#515850}
+.side-icon svg,.toolbar-symbol svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.history-item{color:#575e58;border-radius:6px}
+.history-item.active,.history-item:hover{background:#e1e2dd;color:#222622}
+.profile{border-top-color:#deded9}
+.avatar{background:#dedfd9;color:#303630}
+.topbar{background:#f7f7f5;border-bottom:1px solid #deded9}
+.icon-btn{background:transparent;border:1px solid #d9dbd6;color:#3d433e;border-radius:8px}
+.status{background:#888e86}
+.model{color:#303530}
+.byline{color:#858b84}
+.welcome h2{color:#252925;font-weight:600}
+.welcome h2 span{color:#596452}
+.welcome p{color:#737972}
+.suggestion{background:transparent;border:1px solid #deded9;border-radius:8px;color:#2e332e}
+.suggestion:hover{background:#eeefeb;border-color:#cfd2cb}
+.suggestion strong{font-weight:600}
+.suggestion span{color:#777d76}
+.messages{gap:22px}
+.message-icon{background:#e2e4df;color:#535c50;border-radius:8px}
+.message.user .message-icon{background:#e5e5e2;color:#505550}
+.message-body{background:transparent;color:#252925;border-radius:0;padding:6px 2px}
+.message.user .message-body{background:#ecece8;border:0;border-radius:9px;padding:10px 13px}
+.composer-wrap{background:linear-gradient(transparent,#f7f7f5 25%)}
+.composer{background:#fff;border:1px solid #d9dbd6;border-radius:12px;box-shadow:0 3px 12px #00000008}
+.composer textarea{color:#292e29}
+.send{background:#303630;color:#fff;border-radius:8px}
+.send:hover{background:#4a5149}
+.send:disabled{opacity:.38}
+.disclaimer,.hint,.attach-note{color:#838981}
+.attach-plus-button{background:#f0f1ed;border:1px solid #d8dbd5;color:#333a33;border-radius:8px}
+.attach-plus-button:hover{background:#e7e8e3;border-color:#c8ccc4}
+.attach-menu{background:#fff;border:1px solid #d9dbd6;border-radius:10px;box-shadow:0 8px 24px #00000012}
+.attach-option{color:#2c322c;border-radius:7px}
+.attach-option:hover{background:#f0f1ed}
+.attach-option small{color:#797f78}
+.option-icon{background:#eceee9;color:#51594f;border-radius:7px}
+.dialog{background:#fff;border:1px solid #deded9;border-radius:13px;box-shadow:0 12px 40px #0002;color:#262b26}
+.dialog h2{font-size:20px;font-weight:600}
+.dialog p{color:#747b73}
+.plugins-dialog{width:min(760px,100%)}
+.dialog-subtitle{margin:5px 0 0;font-size:12px!important}
+.plugin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid #e5e6e1;margin-top:16px}
+.plugin-card{background:transparent;border:0;border-bottom:1px solid #e5e6e1;border-radius:0;padding:15px 12px;min-width:0}
+.plugin-card:hover{background:#f7f7f4;border-color:#e5e6e1}
+.plugin-heading{display:flex;align-items:center;gap:11px}
+.plugin-heading strong{font-size:14px;font-weight:600;color:#292e29}
+.plugin-icon{width:31px;height:31px;flex:0 0 31px;border:0;background:transparent;color:#313731;border-radius:0}
+.plugin-icon svg{width:24px;height:24px}
+.github-mark{color:#242824}.supabase-mark{color:#479b72}.vercel-mark{color:#242824}
+.plugin-card small{display:block;color:#7a8079;line-height:1.45;font-size:11px;min-height:30px;margin-top:3px}
+.plugin-action{display:inline-flex;align-items:center;margin:12px 0 0 42px;padding:0;border:0;background:none;color:#3d5140;font-size:12px;font-weight:600;text-decoration:none;cursor:pointer}
+.plugin-action:hover{text-decoration:underline;color:#1e2c20}
+.plugins-note{font-size:11px!important;margin:14px 0 0!important;color:#858b84!important}
+.calculator-dialog{width:min(420px,100%)}
+.calc-label{display:block;margin-top:18px;font-size:12px;color:#575e57}
+.calc-input{width:100%;margin-top:7px;padding:12px;border:1px solid #d5d8d1;border-radius:8px;background:#fff;color:#242924;font:inherit;outline:none}
+.calc-input:focus{border-color:#858f81}
+.calc-help{font-size:11px;color:#7c827b;margin:8px 0 14px}
+.calc-run{padding:9px 15px;border:1px solid #303630;border-radius:7px;background:#303630;color:#fff;font-size:13px;font-weight:600}
+.calc-run:hover{background:#485048}
+.calc-result{margin-top:14px;border-top:1px solid #e2e3df;padding-top:13px;min-height:42px;color:#303730;font-weight:600}
+.overlay{background:#0006}
+@media(max-width:560px){.plugin-grid{grid-template-columns:1fr}.plugins-dialog{max-height:86dvh}.plugin-card{padding:13px 7px}}
+@media(max-width:760px){.sidebar{background:#f0f0ed;box-shadow:12px 0 35px #0002}.topbar{background:#f7f7f5}.composer-wrap{background:linear-gradient(transparent,#f7f7f5 25%)}}
 </style>
 </head>
 <body>
 <section class="auth-screen" id="authScreen">
- <div class="auth-card"><div class="duck"><img src="/icons/duckia-mark.svg" alt="Símbolo de DUCK-IA"></div><h1>DUCK-IA</h1><p>Tu espacio para pensar, crear y descubrir.<br><b>by Banano Studio</b></p>
+ <div class="auth-card"><div class="duck"><img src="/icons/duckia-mark.svg?v=3" alt="Símbolo de DUCK-IA"></div><h1>DUCK-IA</h1><p>Tu espacio para pensar, crear y descubrir.<br><b>by Banano Studio</b></p>
  <button class="btn primary" id="googleBtn">Continuar con Google</button>
  <button class="btn" id="guestBtn">Continuar como invitado</button>
  <p class="fine">Al continuar, aceptas usar DUCK-IA de forma responsable.<br>El modo invitado no guarda tus conversaciones.</p>
  <p id="authError" role="status" style="color:#ff9b9b;font-size:12px"></p></div>
 </section>
 <div class="app hidden" id="app">
- <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark"><img src="/icons/duckia-mark.svg" alt="Logo DUCK-IA"></div><div><div class="brand-name">DUCK-IA</div><div class="brand-sub">by Banano Studio</div></div></div>
+ <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark"><img src="/icons/duckia-mark.svg?v=3" alt="Logo DUCK-IA"></div><div><div class="brand-name">DUCK-IA</div><div class="brand-sub">by Banano Studio</div></div></div>
  <nav class="side-nav" aria-label="Navegación principal">
- <button class="side-action new-chat" id="newChat"><span class="side-icon">＋</span><span>Chat nuevo</span></button>
- <button class="side-action" id="imagesNav"><span class="side-icon">▧</span><span>Imágenes</span></button>
- <button class="side-action" id="libraryNav"><span class="side-icon">▤</span><span>Biblioteca</span></button>
- <button class="side-action" id="pluginsNav"><span class="side-icon">▦</span><span>Complementos</span></button>
- <button class="side-action" id="moreNav"><span class="side-icon">•••</span><span>Más</span></button>
+ <button class="side-action new-chat" id="newChat"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Chat nuevo</span></button>
+ <button class="side-action" id="imagesNav"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span>Imágenes</span></button>
+ <button class="side-action" id="libraryNav"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span>Biblioteca</span></button>
+ <button class="side-action" id="pluginsNav"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span>Complementos</span></button>
+ <button class="side-action" id="moreNav"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span><span>Más</span></button>
  </nav>
  <div class="side-label">Recientes</div><div class="history" id="history"></div>
  <div class="profile"><div class="avatar" id="avatar">I</div><div><div class="profile-name" id="profileName">Invitado</div><div class="profile-sub" id="profileSub">Solo esta sesión</div></div></div></aside>
  <div class="mobile-shade" id="shade"></div><main class="main">
- <header class="topbar"><div class="top-left"><button class="icon-btn" id="menuBtn" aria-label="Menú">☰</button><div class="model"><span class="status"></span>DUCK-IA</div></div><div class="top-right"><button class="plugins-btn" id="pluginsBtn"><span class="toolbar-symbol" aria-hidden="true">▦</span> Herramientas</button><div class="byline">Una creación de <b>Banano Studio</b></div><button class="icon-btn" id="signOutBtn" title="Salir">↪</button></div></header>
- <section class="conversation" id="conversation"><div class="welcome" id="welcome"><div class="welcome-mark"><img src="/icons/duckia-mark.svg" alt="Logo DUCK-IA"></div><h2>Hola, soy <span>DUCK-IA.</span></h2><p>Tu espacio para pensar, aprender, crear y resolver ideas. ¿Qué te gustaría hacer hoy?</p><div class="suggestions">
- <button class="suggestion" data-prompt="Ayúdame a aprender algo nuevo"><strong>📚 Aprender algo nuevo</strong><span>Explica cualquier tema paso a paso.</span></button>
- <button class="suggestion" data-prompt="Ayúdame a desarrollar una idea"><strong>💡 Desarrollar una idea</strong><span>Convierte una idea en un plan.</span></button>
- <button class="suggestion" data-prompt="Ayúdame a escribir algo creativo"><strong>✍️ Crear y escribir</strong><span>Historias, textos y proyectos.</span></button>
- <button class="suggestion" data-prompt="Ayúdame a resolver un problema"><strong>🧩 Resolver un problema</strong><span>Ordena los pasos y encuentra soluciones.</span></button></div></div><div class="messages hidden" id="messages"></div></section>
+ <header class="topbar"><div class="top-left"><button class="icon-btn" id="menuBtn" aria-label="Menú">☰</button><div class="model"><span class="status"></span>DUCK-IA</div></div><div class="top-right"><button class="plugins-btn" id="pluginsBtn"><span class="toolbar-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span> Complementos</button><div class="byline">Una creación de <b>Banano Studio</b></div><button class="icon-btn" id="signOutBtn" title="Salir">↪</button></div></header>
+ <section class="conversation" id="conversation"><div class="welcome" id="welcome"><div class="welcome-mark"><img src="/icons/duckia-mark.svg?v=3" alt="Logo DUCK-IA"></div><h2>Hola, soy <span>DUCK-IA.</span></h2><p>Tu espacio para pensar, aprender, crear y resolver ideas. ¿Qué te gustaría hacer hoy?</p><div class="suggestions">
+ <button class="suggestion" data-prompt="Ayúdame a aprender algo nuevo"><strong>Aprender algo nuevo</strong><span>Explica cualquier tema paso a paso.</span></button>
+ <button class="suggestion" data-prompt="Ayúdame a desarrollar una idea"><strong>Desarrollar una idea</strong><span>Convierte una idea en un plan.</span></button>
+ <button class="suggestion" data-prompt="Ayúdame a escribir algo creativo"><strong>Crear y escribir</strong><span>Historias, textos y proyectos.</span></button>
+ <button class="suggestion" data-prompt="Ayúdame a resolver un problema"><strong>Resolver un problema</strong><span>Ordena los pasos y encuentra soluciones.</span></button></div></div><div class="messages hidden" id="messages"></div></section>
  <div class="composer-wrap"><form class="composer" id="composer"><textarea id="prompt" rows="1" placeholder="Escribe un mensaje a DUCK-IA..." aria-label="Escribe un mensaje"></textarea><div class="attach-row"><div class="attach-menu-wrap"><button class="attach-plus-button" type="button" id="attachBtn" aria-label="Añadir contenido" aria-expanded="false">＋</button><div class="attach-menu hidden" id="attachMenu"><button type="button" class="attach-option" id="chooseImages"><span class="option-icon image-option">▧</span><span><b>Imágenes</b><small>Subir fotos e imágenes</small></span></button><button type="button" class="attach-option" id="chooseFiles"><span class="option-icon file-option">▤</span><span><b>Archivos</b><small>PDF, documentos y texto</small></span></button></div></div><input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden><input id="fileInput" type="file" accept="application/pdf,text/plain,text/csv,application/vnd.openxmlformats-officedocument.wordprocessingml.document" multiple hidden><span class="attach-note" id="uploadStatus">Añade imágenes o archivos · 5 al día · máx. 10 MB c/u</span><div id="fileChips"></div></div><div class="composer-bottom"><span class="hint">Enter para enviar · Shift + Enter para nueva línea</span><button class="send" id="sendBtn" type="submit" disabled>↑</button></div></form><div class="disclaimer" id="disclaimer">DUCK-IA · Espacio de trabajo</div></div>
  </main></div>
-<div class="overlay hidden" id="pluginsOverlay" role="dialog" aria-modal="true" aria-labelledby="pluginsTitle"><section class="dialog"><div class="dialog-head"><h2 id="pluginsTitle">Herramientas</h2><button class="icon-btn" id="closePlugins" aria-label="Cerrar">×</button></div><p>Un espacio para las herramientas disponibles y las integraciones que estamos preparando.</p><div class="plugin-grid">
-<div class="plugin-card"><div class="plugin-heading"><span class="plugin-icon github-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.06 3.12 1.56.1-.72.39-1.2.7-1.48-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></span><strong>GitHub</strong></div><small>Repositorios, archivos y control de versiones para proyectos.</small><span class="plugin-state">Conexión pendiente</span></div>
-<div class="plugin-card"><div class="plugin-heading"><span class="plugin-icon supabase-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.1 2.4 4.2 13.2c-.5.6-.1 1.5.7 1.5h6l-.8 6.9c-.1.9 1 1.3 1.5.6l9-11.1c.5-.6.1-1.5-.7-1.5h-6l.7-6.6c.1-.8-1-1.2-1.5-.6Z"/></svg></span><strong>Supabase</strong></div><small>Base de datos, cuentas, almacenamiento y funciones.</small><span class="plugin-state">Conexión pendiente</span></div>
-<div class="plugin-card"><div class="plugin-heading"><span class="plugin-icon vercel-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 23 21H1L12 3Z"/></svg></span><strong>Vercel</strong></div><small>Publicación de la aplicación y revisión de despliegues.</small><span class="plugin-state">Próximamente</span></div>
-<div class="plugin-card"><div class="plugin-heading"><span class="plugin-icon web-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><strong>Web</strong></div><small>Consulta de páginas e información actualizada.</small><span class="plugin-state">Próximamente</span></div>
-<div class="plugin-card"><div class="plugin-heading"><span class="plugin-icon calc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h.01M15.5 18.5h.01"/></svg></span><strong>Calculadora</strong></div><small>Operaciones, porcentajes y conversiones numéricas.</small><span class="plugin-state">Próximamente</span></div>
-<div class="plugin-card"><div class="plugin-heading"><span class="plugin-icon docs-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 12h5M10 16h5"/></svg></span><strong>Documentos e imágenes</strong></div><small>Lectura de archivos y análisis de imágenes adjuntas.</small><span class="plugin-state">Carga disponible · análisis pendiente</span></div>
-</div><p style="margin-bottom:0">Las integraciones externas necesitarán autorización antes de poder usarse. No compartas contraseñas ni códigos de acceso.</p></section></div>
+<div class="overlay hidden" id="pluginsOverlay" role="dialog" aria-modal="true" aria-labelledby="pluginsTitle"><section class="dialog plugins-dialog"><div class="dialog-head"><div><h2 id="pluginsTitle">Complementos</h2><p class="dialog-subtitle">Herramientas para trabajar desde DUCK-IA.</p></div><button class="icon-btn" id="closePlugins" aria-label="Cerrar">×</button></div>
+<div class="plugin-grid">
+ <article class="plugin-card"><div class="plugin-heading"><span class="plugin-icon github-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.06 3.12 1.56.1-.72.39-1.2.7-1.48-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.56 0c2.12-1.44 3.05-1.15 3.05-1.15.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></span><div><strong>GitHub</strong><small>Repositorio y código de DUCK-IA.</small></div></div><a class="plugin-action" href="https://github.com/Auronsistem/duck-IA" target="_blank" rel="noopener noreferrer">Abrir repositorio ↗</a></article>
+ <article class="plugin-card"><div class="plugin-heading"><span class="plugin-icon supabase-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.1 2.4 4.2 13.2c-.5.6-.1 1.5.7 1.5h6l-.8 6.9c-.1.9 1 1.3 1.5.6l9-11.1c.5-.6.1-1.5-.7-1.5h-6l.7-6.6c.1-.8-1-1.2-1.5-.6Z"/></svg></span><div><strong>Supabase</strong><small>Base de datos y archivos del proyecto.</small></div></div><a class="plugin-action" href="https://supabase.com/dashboard/project/xqsgfegbomgddmrrhisj" target="_blank" rel="noopener noreferrer">Abrir proyecto ↗</a></article>
+ <article class="plugin-card"><div class="plugin-heading"><span class="plugin-icon vercel-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 23 21H1L12 3Z"/></svg></span><div><strong>Vercel</strong><small>Despliegues y configuración del sitio.</small></div></div><a class="plugin-action" href="https://vercel.com/auronsistem/duckia" target="_blank" rel="noopener noreferrer">Abrir proyecto ↗</a></article>
+ <article class="plugin-card"><div class="plugin-heading"><span class="plugin-icon web-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><div><strong>Enciclopedia</strong><small>Busca información general y consulta una fuente.</small></div></div><button class="plugin-action" type="button" id="wikiPluginBtn">Preguntar en el chat →</button></article>
+ <article class="plugin-card"><div class="plugin-heading"><span class="plugin-icon calc-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 15h.01M12 15h.01M15.5 15h.01"/></svg></span><div><strong>Calculadora</strong><small>Operaciones, porcentajes y paréntesis.</small></div></div><button class="plugin-action" type="button" id="calcOpenBtn">Abrir calculadora →</button></article>
+ <article class="plugin-card"><div class="plugin-heading"><span class="plugin-icon docs-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 12h5M10 16h5"/></svg></span><div><strong>Archivos</strong><small>Añade documentos desde tu dispositivo.</small></div></div><button class="plugin-action" type="button" id="docsPluginBtn">Elegir archivos →</button></article>
+</div><p class="plugins-note">GitHub, Supabase y Vercel se abren en sus propias plataformas. La enciclopedia y la calculadora funcionan dentro de DUCK-IA.</p></section></div>
+<div class="overlay hidden" id="calculatorOverlay" role="dialog" aria-modal="true" aria-labelledby="calculatorTitle"><section class="dialog calculator-dialog"><div class="dialog-head"><h2 id="calculatorTitle">Calculadora</h2><button class="icon-btn" id="closeCalculator" aria-label="Cerrar">×</button></div><label for="calcExpression" class="calc-label">Escribe una operación</label><input id="calcExpression" class="calc-input" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej. (25 × 4) / 2  · usa * para multiplicar"><div class="calc-help">Operadores: +, −, *, /, %, ^ y paréntesis.</div><button type="button" class="calc-run" id="calculateBtn">Calcular</button><div class="calc-result" id="calcResult" aria-live="polite">El resultado aparecerá aquí.</div></section></div>
 <div class="overlay hidden" id="sectionOverlay" role="dialog" aria-modal="true" aria-labelledby="sectionTitle"><section class="dialog"><div class="dialog-head"><h2 id="sectionTitle">Biblioteca</h2><button class="icon-btn" id="closeSection" aria-label="Cerrar">×</button></div><div id="sectionContent"></div></section></div>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
@@ -107,7 +197,30 @@ $('composer').addEventListener('submit',e=>{e.preventDefault();send()});
 function showSection(title,description){$('sectionTitle').textContent=title;$('sectionContent').innerHTML='<p>'+description+'</p><p style="margin-bottom:0;color:#74808d;font-size:12px">Esta sección se irá habilitando dentro de DUCK-IA.</p>';$('sectionOverlay').classList.remove('hidden')}
 $('imagesNav').onclick=()=>{showSection('Imágenes','Aquí podrás crear y organizar imágenes desde DUCK-IA. La herramienta de imágenes todavía no está conectada.')};
 $('libraryNav').onclick=()=>{showSection('Biblioteca','Aquí se reunirán tus archivos y elementos guardados. La vista de biblioteca está en preparación.')};
+
 $('pluginsNav').onclick=()=>$('pluginsOverlay').classList.remove('hidden');
+$('wikiPluginBtn').onclick=()=>{$('pluginsOverlay').classList.add('hidden');$('prompt').value='Busca y explícame: ';resize();$('prompt').focus()};
+$('docsPluginBtn').onclick=()=>{$('pluginsOverlay').classList.add('hidden');$('chooseFiles').click()};
+$('calcOpenBtn').onclick=()=>{$('calculatorOverlay').classList.remove('hidden');$('calcExpression').focus()};
+$('closeCalculator').onclick=()=>$('calculatorOverlay').classList.add('hidden');
+$('calculatorOverlay').addEventListener('click',e=>{if(e.target===$('calculatorOverlay'))$('calculatorOverlay').classList.add('hidden')});
+function calculateExpression(expression){
+ const source=String(expression||'').replace(/,/g,'.').replace(/\s+/g,'');
+ if(!source||source.length>90)throw new Error('Escribe una operación válida.');
+ const tokens=source.match(/(?:\d+(?:\.\d*)?|\.\d+)|[()+\-*/%^]/g)||[];
+ if(tokens.join('')!==source)throw new Error('Usa solo números, paréntesis y operadores permitidos.');
+ let position=0;
+ const primary=()=>{const token=tokens[position++];if(token==='('){const value=addSub();if(tokens[position++]!==')')throw new Error('Revisa los paréntesis.');return value}if(token===undefined)throw new Error('Falta un número.');const n=Number(token);if(!Number.isFinite(n))throw new Error('Número no válido.');return n};
+ const power=()=>{const base=primary();if(tokens[position]==='^'){position++;return base**unary()}return base};
+ const unary=()=>{if(tokens[position]==='+'){position++;return unary()}if(tokens[position]==='-'){position++;return -unary()}return power()};
+ const mulDiv=()=>{let value=unary();while(['*','/','%'].includes(tokens[position])){const op=tokens[position++],right=unary();if((op==='/'||op==='%')&&right===0)throw new Error('No se puede dividir entre cero.');value=op==='*'?value*right:op==='/'?value/right:value%right}return value};
+ const addSub=()=>{let value=mulDiv();while(['+','-'].includes(tokens[position])){const op=tokens[position++],right=mulDiv();value=op==='+'?value+right:value-right}return value};
+ const result=addSub();if(position!==tokens.length||!Number.isFinite(result)||Math.abs(result)>1e15)throw new Error('No pude calcular esa operación.');return result;
+}
+function runCalculator(){try{const value=calculateExpression($('calcExpression').value);$('calcResult').textContent='Resultado: '+Number(value.toPrecision(12)).toString()}catch(error){$('calcResult').textContent=error.message}}
+$('calculateBtn').onclick=runCalculator;
+$('calcExpression').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runCalculator()}});
+
 $('moreNav').onclick=()=>{showSection('Más','Próximamente: ajustes, ayuda y otras opciones de tu espacio DUCK-IA.')};
 $('closeSection').onclick=()=>$('sectionOverlay').classList.add('hidden');
 $('sectionOverlay').addEventListener('click',e=>{if(e.target===$('sectionOverlay'))$('sectionOverlay').classList.add('hidden')});
