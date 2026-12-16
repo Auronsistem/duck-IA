@@ -25,9 +25,9 @@ function createTokenizer(tokens, format = 'duckia-lexical-v1') {
 }
 
 function buildTokenizer(text, options = {}) {
-  const maxVocab = Number.isInteger(options.maxVocab) ? options.maxVocab : 12000;
+  const maxVocab = Number.isInteger(options.maxVocab) ? options.maxVocab : 4000;
   const minFrequency = Number.isInteger(options.minFrequency) ? options.minFrequency : 1;
-  if (maxVocab < 16 || maxVocab > 100000) throw new Error('maxVocab debe estar entre 16 y 100000.');
+  if (maxVocab < 16 || maxVocab > 40000) throw new Error('maxVocab debe estar entre 16 y 100000.');
   if (minFrequency < 1) throw new Error('minFrequency debe ser al menos 1.');
   const counts = new Map();
   for (const token of splitTokens(text)) counts.set(token, (counts.get(token) || 0) + 1);
