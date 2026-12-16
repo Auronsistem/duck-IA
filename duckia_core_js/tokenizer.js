@@ -1,39 +1,33 @@
 'use strict';
 
-// Tokenizador de caracteres para el primer prototipo de DUCKIA.
-// No usa librerías externas. El token 0 se reserva para el inicio/relleno.
-function buildTokenizer(text) {
-  const chars = [...new Set(Array.from(text))].sort();
-  const tokens = ['<BOS>', ...chars];
+// Tokenizador por caracteres para el primer prototipo de DUCKIA.
+// ID 0 = relleno/inicio; ID 1 = carácter desconocido.
+function createTokenizer(tokens) {
   const stoi = new Map(tokens.map((token, index) => [token, index]));
   return {
     tokens,
     encode(text) {
-      return Array.from(text, ch => stoi.has(ch) ? stoi.get(ch) : 0);
+      return Array.from(text, ch => stoi.has(ch) ? stoi.get(ch) : 1);
     },
     decode(ids) {
-      return ids.map(id => tokens[id] && id !== 0 ? tokens[id] : '').join('');
+      return ids.map(id => id >= 2 && id < tokens.length ? tokens[id] : '').join('');
     },
-    toJSON() { return { tokens }; }
+    toJSON() { return { format: 'duckia-char-v2', tokens }; }
   };
+}
+
+function buildTokenizer(text) {
+  const chars = [...new Set(Array.from(text))].sort();
+  return createTokenizer(['<BOS>', '<UNK>', ...chars]);
 }
 
 function tokenizerFromJSON(data) {
   if (!data || !Array.isArray(data.tokens) || data.tokens[0] !== '<BOS>') {
     throw new Error('Tokenizador DUCKIA inválido.');
   }
-  const tokens = data.tokens;
-  const stoi = new Map(tokens.map((token, index) => [token, index]));
-  return {
-    tokens,
-    encode(text) {
-      return Array.from(text, ch => stoi.has(ch) ? stoi.get(ch) : 0);
-    },
-    decode(ids) {
-      return ids.map(id => tokens[id] && id !== 0 ? tokens[id] : '').join('');
-    },
-    toJSON() { return { tokens }; }
-  };
+  // Compatibilidad con tokenizadores v1 y el nuevo formato v2.
+  if (data.tokens[1] !== '<UNK>') data.tokens.splice(1, 0, '<UNK>');
+  return createTokenizer(data.tokens);
 }
 
 module.exports = { buildTokenizer, tokenizerFromJSON };
