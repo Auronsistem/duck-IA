@@ -27,3 +27,11 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Cada uno puede activarse o desactivarse desde Complementos. Las preferencias se guardan en el navegador actual con la clave `duckia_plugins_v1`.
 - GitHub, Supabase, Vercel y Google Drive aparecen como integraciones externas pendientes de autorización segura del lado del servidor. No se consideran conectadas ni se solicitan tokens dentro del chat.
 - La activación local solo habilita el acceso a las funciones ya presentes en la interfaz; no crea por sí sola una integración API ni otorga permisos a servicios externos.
+
+## Etapa 15 — pruebas finales y lanzamiento
+
+- GitHub Actions valida la sintaxis JavaScript de la página, las pruebas del núcleo, tokenizador y API, prepara el corpus, entrena un modelo de inicio y genera su evaluación.
+- El flujo de CI es de solo lectura sobre la rama principal. Los artefactos del modelo se guardan en GitHub Actions y no se intentan insertar automáticamente en `main`, evitando conflictos entre commits y ejecuciones concurrentes.
+- Última ejecución de validación: **correcta** (commit `d60f136a4474a90a8ffc60d9b36381a6252a7c8a`). Pasaron todos los pasos de prueba, entrenamiento y evaluación.
+- La publicación de producción de esta revisión quedó pendiente: Vercel rechazó la creación manual del despliegue por alcanzar el límite diario de la API de despliegues del plan. El último despliegue de producción verificado corresponde a una revisión anterior; no se declara publicada esta revisión hasta que Vercel la construya.
+- Antes de anunciar el lanzamiento público, comprobar inicio de sesión, chat, subida de archivos, tema claro/oscuro, votos de respuestas y búsquedas desde un navegador real.
