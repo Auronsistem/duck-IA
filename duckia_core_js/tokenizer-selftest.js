@@ -17,6 +17,6 @@ assert.equal(loaded.format, 'duckia-lexical-v1');
 
 // Compatibilidad con el tokenizador antiguo de caracteres.
 const legacy = tokenizerFromJSON({ format: 'duckia-char-v2', tokens: ['<BOS>', '<UNK>', 'a', 'b'] });
-assert.deepEqual(legacy.encode('abba'), [3, 3, 2, 2]);
+assert.deepEqual(legacy.encode('abba'), [2, 3, 3, 2]);
 assert.equal(legacy.decode([2, 3, 3, 2]), 'abba');
 console.log('DUCK-IA tokenizer: pruebas léxicas y compatibilidad superadas.');
