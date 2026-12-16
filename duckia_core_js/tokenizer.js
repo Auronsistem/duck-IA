@@ -15,7 +15,8 @@ function createTokenizer(tokens, format = 'duckia-lexical-v1') {
     tokens,
     format,
     encode(text) {
-      return splitTokens(text).map(token => stoi.has(token) ? stoi.get(token) : 1);
+      const units = format === 'duckia-char-v2' ? Array.from(String(text)) : splitTokens(text);
+      return units.map(token => stoi.has(token) ? stoi.get(token) : 1);
     },
     decode(ids) {
       return ids.map(id => id >= 2 && id < tokens.length ? tokens[id] : '').join('');
