@@ -124,6 +124,21 @@ async function main() {
   assert.match(academic.abstract, /Learning research matters/);
   assert.equal(academic.url, 'https://doi.org/10.1234/example');
 
+  const documentAnswer = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content:
+      '¿Cuáles son las ideas principales del documento?\\n\\n[CONTEXTO DE ARCHIVOS ADJUNTOS]\\n' +
+      'DOCUMENTO: informe.txt\\n' +
+      'La energía solar convierte la luz del sol en electricidad mediante paneles fotovoltaicos. ' +
+      'Los paneles pueden instalarse en viviendas y edificios. La energía solar es renovable y reduce la dependencia de combustibles fósiles.' }] }
+  }, documentAnswer);
+  assert.equal(documentAnswer.statusCode, 200);
+  assert.equal(documentAnswer.body.source, 'user-attachments');
+  assert.equal(documentAnswer.body.found, true);
+  assert.match(documentAnswer.body.answer, /energía solar/i);
+  assert.match(documentAnswer.body.answer, /informe.txt/);
+
   console.log('DUCK-IA API: pruebas de consulta contextual superadas.');
 }
 
