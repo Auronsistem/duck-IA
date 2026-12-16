@@ -128,8 +128,8 @@ async function main() {
   await handler({
     method: 'POST',
     body: { messages: [{ role: 'user', content:
-      '¿Cuáles son las ideas principales del documento?\\n\\n[CONTEXTO DE ARCHIVOS ADJUNTOS]\\n' +
-      'DOCUMENTO: informe.txt\\n' +
+      '¿Cuáles son las ideas principales del documento?\n\n[CONTEXTO DE ARCHIVOS ADJUNTOS]\n' +
+      'DOCUMENTO: informe.txt\n' +
       'La energía solar convierte la luz del sol en electricidad mediante paneles fotovoltaicos. ' +
       'Los paneles pueden instalarse en viviendas y edificios. La energía solar es renovable y reduce la dependencia de combustibles fósiles.' }] }
   }, documentAnswer);
