@@ -1,23 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-<title>DUCK-IA — pato con corona</title>
-<g fill="none" stroke="#c6f36a" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
-  <!-- Corona -->
-  <path d="M45 22 49 10 59 19 67 7 75 19 85 11 88 26"/>
-  <path d="M46 29h43"/>
-  <!-- Cabeza y pico, en trazos separados -->
-  <path d="M39 43c3-10 13-16 25-16 12 0 22 7 26 18"/>
-  <path d="M91 45c7 0 13 4 17 10-7 4-14 5-22 3"/>
-  <path d="M34 47c-3 7-4 14-2 21"/>
-  <!-- Cuello y pecho -->
-  <path d="M34 68c2 13 12 22 25 25"/>
-  <path d="M60 94c11 2 23-2 31-10"/>
-  <!-- Espalda y cola -->
-  <path d="M88 79c9-4 16-4 23 0-4 7-10 11-18 13"/>
-  <!-- Ala -->
-  <path d="M42 68c10-7 24-7 35 0"/>
-  <path d="M47 78c9-4 18-3 26 2"/>
-  <!-- Base -->
-  <path d="M38 103c16 7 37 8 54 1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">DUCK-IA — pato coronado</title>
+<desc id="desc">Pato de perfil dibujado con trazos separados y una corona sobre la cabeza.</desc>
+<g fill="none" stroke="#d9ddd5" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M45 29 49 14 62 25 73 9 85 25 99 16 101 32"/>
+  <path d="M43 35h60"/>
+  <path d="M42 57c1-14 12-24 27-24 14 0 24 8 27 21"/>
+  <path d="M94 50 116 58 94 66"/>
+  <path d="M45 58c-7 8-9 19-5 30"/>
+  <path d="M42 86c7 12 21 18 37 17"/>
+  <path d="M78 103c12 0 22-5 27-13"/>
+  <path d="M48 82c12-9 28-10 42-2"/>
+  <path d="M53 91c10-4 21-3 30 2"/>
+  <path d="M100 87c7-5 14-6 20-3-3 7-8 11-15 13"/>
+  <path d="M63 105l-2 9m19-9 2 9m-28 1h12m12 0h12"/>
 </g>
-<circle cx="75" cy="42" r="3.2" fill="#c6f36a"/>
+<circle cx="83" cy="48" r="3.4" fill="#d9ddd5"/>
+<path d="M45 29 49 14 62 25 73 9 85 25 99 16 101 32" fill="none" stroke="#89947e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
