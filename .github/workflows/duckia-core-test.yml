@@ -34,5 +34,19 @@ jobs:
         run: node duckia_core_js/tokenizer-selftest.js
       - name: Test the local chat API
         run: node duckia_core_js/api-selftest.js
-      - name: Train and validate the starter model
-        run: node duckia_core_js/train.js --data data/corpus.txt --steps 1200 --out /tmp/duckia-checkpoint.json --tokenizer-out /tmp/duckia-tokenizer.json
+      - name: Prepare the training corpus
+        run: node duckia_core_js/prepare-corpus.js
+      - name: Train the starter model
+        run: node duckia_core_js/train.js --data data/prepared_corpus.txt --steps 1200 --out /tmp/duckia-checkpoint.json --tokenizer-out /tmp/duckia-tokenizer.json
+      - name: Evaluate the trained model
+        run: node duckia_core_js/evaluate.js --data data/prepared_corpus.txt --model /tmp/duckia-checkpoint.json --tokenizer /tmp/duckia-tokenizer.json --report /tmp/duckia-evaluation.json
+      - name: Save trained model artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: duckia-neural-model
+          path: |
+            /tmp/duckia-checkpoint.json
+            /tmp/duckia-tokenizer.json
+            /tmp/duckia-evaluation.json
+          if-no-files-found: error
+          retention-days: 14
