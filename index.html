@@ -250,8 +250,8 @@ async function persist(chat){if(!user)return true;const payload={user_id:user.id
 async function send(value){
  value=(value??$('prompt').value).trim();if(!value&&!uploadedFiles.length)return;
  const attachments=uploadedFiles.splice(0);
- const extracted=attachments.filter(file=>file.text).map(file=>'DOCUMENTO: '+file.name+'\\n'+file.text).join('\\n\\n');
- const imageNotes=attachments.filter(file=>file.kind==='image').map(file=>'Imagen adjunta guardada: '+file.name+'. El análisis visual todavía no está disponible en esta versión.');
+ const extracted=attachments.filter(file=>file.text).map(file=>(file.kind==='image'?'TEXTO DETECTADO EN IMAGEN: ':'DOCUMENTO: ')+file.name+'\\n'+file.text).join('\\n\\n');
+ const imageNotes=attachments.filter(file=>file.kind==='image'&&!file.text).map(file=>'Imagen adjunta guardada: '+file.name+'. No se detectó texto legible en la imagen.');
  let message=value;
  if(extracted||imageNotes.length){
   const context=[extracted,imageNotes.join('\\n')].filter(Boolean).join('\\n\\n');
@@ -362,7 +362,7 @@ async function extractAttachmentText(file){
   }
   return chunks.join('\\n').slice(0,4500);
  }
- if(file.type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'){
+ if(file.type.startsWith('image/')){\n  const tesseractModule=await import('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/+esm');\n  const tesseract=tesseractModule.default||tesseractModule;\n  const worker=await tesseract.createWorker('spa+eng');\n  try{const result=await worker.recognize(file);return String(result?.data?.text||'').replace(/\\s+/g,' ').trim().slice(0,3500)}finally{await worker.terminate()}\n }\n if(file.type==='application/vnd.openxmlformats-officedocument.wordprocessingml.document'){
   const mammothModule=await import('https://cdn.jsdelivr.net/npm/mammoth@1.9.0/+esm');
   const mammoth=mammothModule.default||mammothModule;
   const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
@@ -389,7 +389,7 @@ try{
  if(usageError){await supabase.storage.from('duckia-attachments').remove([objectPath]);if(String(usageError.message||'').includes('DAILY_UPLOAD_LIMIT')){$('uploadStatus').textContent='Ya usaste tus 5 archivos de hoy.';break}throw usageError}
  uploadedFiles.push({name:file.name,path:objectPath,text:extractedText,kind:isImage?'image':'document'});
  const chip=document.createElement('span');chip.className='file-chip';chip.textContent='✓ '+file.name;chip.title='Guardado de forma privada';$('fileChips').append(chip);
- $('uploadStatus').textContent='Archivo guardado y listo para consultar.'+extractionWarning+' '+Math.max(0,5-(count||0)-1)+' cargas disponibles hoy.';
+ $('uploadStatus').textContent=(isImage?(extractedText?'Imagen guardada; texto detectado listo para consultar.':'Imagen guardada; no se detectó texto legible.'):'Archivo guardado y listo para consultar.')+extractionWarning+' '+Math.max(0,5-(count||0)-1)+' cargas disponibles hoy.';
 }catch(err){console.error(err);$('uploadStatus').textContent='No se pudo subir el archivo. Revisa Storage y vuelve a intentarlo.'}
 }}
 $('imageInput').addEventListener('change',processFiles);$('fileInput').addEventListener('change',processFiles);
