@@ -25,6 +25,15 @@ async function main() {
   assert.equal(good.body.found, true);
   assert.match(good.body.answer, /numerador|denominador/i);
 
+  const expanded = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Qué es un eclipse?' }] }
+  }, expanded);
+  assert.equal(expanded.statusCode, 200);
+  assert.equal(expanded.body.found, true, 'La API debe consultar también el conocimiento complementario.');
+  assert.match(expanded.body.answer, /eclipse/i);
+
   const unknown = mockResponse();
   await handler({
     method: 'POST',
