@@ -35,3 +35,13 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Última ejecución de validación: **correcta** (commit `d60f136a4474a90a8ffc60d9b36381a6252a7c8a`). Pasaron todos los pasos de prueba, entrenamiento y evaluación.
 - La publicación de producción de esta revisión quedó pendiente: Vercel rechazó la creación manual del despliegue por alcanzar el límite diario de la API de despliegues del plan. El último despliegue de producción verificado corresponde a una revisión anterior; no se declara publicada esta revisión hasta que Vercel la construya.
 - Antes de anunciar el lanzamiento público, comprobar inicio de sesión, chat, subida de archivos, tema claro/oscuro, votos de respuestas y búsquedas desde un navegador real.
+
+## Etapa 16 — lectura de documentos e imágenes
+
+- Los archivos PDF (hasta 12 páginas), DOCX, TXT y CSV se procesan en el navegador para extraer texto. El texto extraído se envía junto con la pregunta a la API de DUCK-IA.
+- Las imágenes JPG, PNG, WEBP y GIF se pueden guardar en el bucket privado y se intenta reconocer texto en español e inglés mediante OCR en el navegador. Esto permite consultar texto visible, pero no equivale a comprensión visual de escenas, gráficos o fotografías.
+- La API responde con fragmentos relevantes del documento usando búsqueda extractiva. No se presenta como un resumen generativo ni como una interpretación semántica completa.
+- Se mantienen los límites actuales: cinco cargas por día y 10 MB por archivo. El contenido de los adjuntos se recorta para respetar el límite de mensajes de la API.
+- Las bibliotecas de lectura PDF, DOCX y OCR se cargan desde jsDelivr cuando se necesitan; la primera lectura puede requerir conexión a internet.
+- Las cargas siguen en Supabase Storage privado, con políticas RLS para que cada cuenta solo pueda acceder a sus propios archivos.
+
