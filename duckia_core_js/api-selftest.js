@@ -84,6 +84,29 @@ async function main() {
   assert.match(wiki.summary, /campo de la informática/i);
   assert.match(wiki.url, /^https:\/\/es\.wikipedia\.org\/wiki\//);
 
+
+  const { searchOpenAlex, reconstructAbstract } = require('./wikipedia');
+  const abstractIndex = { 'La': [0], 'ciencia': [1], 'avanza': [2], 'hoy.': [3] };
+  assert.equal(reconstructAbstract(abstractIndex), 'La ciencia avanza hoy.');
+  const academic = await searchOpenAlex('estudios científicos sobre aprendizaje', {
+    fetchImpl: async () => ({
+      ok: true,
+      json: async () => ({ results: [{
+        title: 'Research on learning',
+        authorships: [{ author: { display_name: 'A. Researcher' } }],
+        publication_year: 2024,
+        doi: 'https://doi.org/10.1234/example',
+        primary_location: { landing_page_url: 'https://example.org/article' },
+        abstract_inverted_index: { 'Learning': [0], 'research': [1], 'matters.': [2] },
+        type: 'article'
+      }] })
+    })
+  });
+  assert.equal(academic.title, 'Research on learning');
+  assert.equal(academic.year, 2024);
+  assert.match(academic.abstract, /Learning research matters/);
+  assert.equal(academic.url, 'https://doi.org/10.1234/example');
+
   console.log('DUCK-IA API: pruebas de consulta contextual superadas.');
 }
 
