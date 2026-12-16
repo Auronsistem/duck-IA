@@ -59,3 +59,10 @@ GitHub Actions ejecuta las pruebas del núcleo, la API y un entrenamiento peque�
 3. Preparar conjuntos de evaluación para medir calidad y errores.
 4. Conectar análisis de documentos e imágenes con permisos y límites claros.
 5. Integrar la red neuronal propia en el chat solo cuando supere pruebas de calidad.
+
+## Etapa 11 — señales de mejora y memoria
+
+- El chat conserva el contexto reciente que envía el cliente y la tabla de conversaciones guarda el historial del usuario autenticado.
+- Las respuestas del chat muestran controles **Útil / No útil**. El voto se guarda en `duckia_answer_feedback`, vinculado al usuario, conversación e índice del mensaje; no se almacena una copia adicional del texto privado.
+- Ejecuta `duckia_core_js/feedback-schema.sql` en el SQL Editor de Supabase para crear la tabla y sus políticas RLS.
+- Las valoraciones son señales para revisión humana. No entrenan automáticamente la red neuronal ni convierten una respuesta votada como útil en conocimiento verificado. Los cambios al corpus y los reentrenamientos siguen siendo procesos revisados y separados.
