@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
     paths:
-      - 'duckia_core_js/**'
+      - 'duckia_core_js/*.js'
+      - '!duckia_core_js/checkpoint.json'
+      - '!duckia_core_js/tokenizer.json'
       - 'index.html'
       - 'data/corpus.txt'
       - 'data/knowledge_extra.txt'
@@ -15,6 +17,9 @@ on:
       - 'duckia_core_js/**'
       - 'data/corpus.txt'
       - '.github/workflows/duckia-core-test.yml'
+
+permissions:
+  contents: write
 
 jobs:
   self-test:
@@ -50,3 +55,16 @@ jobs:
             /tmp/duckia-evaluation.json
           if-no-files-found: error
           retention-days: 14
+
+      - name: Install trained model for Vercel
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cp /tmp/duckia-checkpoint.json duckia_core_js/checkpoint.json
+          cp /tmp/duckia-tokenizer.json duckia_core_js/tokenizer.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add duckia_core_js/checkpoint.json duckia_core_js/tokenizer.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Add trained DUCK-IA neural model"
+            git push
+          fi
