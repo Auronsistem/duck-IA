@@ -89,7 +89,8 @@ function createKnowledgeBase(source) {
       return { section: doc.section, text: doc.text, score: score * (0.65 + 0.35 * coverage), coverage, matched };
     });
     return ranked
-      .filter(item => item.matched > 0 && item.coverage >= 0.2)
+      // Evita respuestas irrelevantes basadas en una coincidencia aislada.
+      .filter(item => item.matched > 0 && item.coverage >= 0.4)
       .sort((a, b) => b.score - a.score)
       .slice(0, Math.max(1, Math.min(5, limit)));
   }
