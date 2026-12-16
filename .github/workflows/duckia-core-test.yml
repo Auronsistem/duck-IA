@@ -30,6 +30,8 @@ jobs:
         run: node duckia_core_js/check-inline-syntax.js
       - name: Run DUCKIA core self-tests
         run: node duckia_core_js/selftest.js
+      - name: Test lexical tokenizer and legacy compatibility
+        run: node duckia_core_js/tokenizer-selftest.js
       - name: Test the local chat API
         run: node duckia_core_js/api-selftest.js
       - name: Train and validate the starter model
