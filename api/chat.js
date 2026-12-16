@@ -4,6 +4,7 @@ const path = require('node:path');
 const { createKnowledgeBase } = require('../duckia_core_js/knowledge');
 const { contextualizeQuestion } = require('../duckia_core_js/context');
 const { searchWikipedia } = require('../duckia_core_js/wikipedia');
+const { generateExperimentalReply } = require('../duckia_core_js/neural-runtime');
 
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 6000;
@@ -87,6 +88,27 @@ module.exports = async function handler(req, res) {
         }
       } catch (error) {
         console.warn('DUCK-IA: búsqueda enciclopédica no disponible:', error.message);
+      }
+    }
+
+    // El modelo neuronal solo funciona como último recurso y con activación explícita.
+    // Su salida se identifica como experimental: no es una respuesta verificada.
+    if (process.env.DUCKIA_NEURAL_CHAT === '1') {
+      try {
+        const draft = generateExperimentalReply(question, { maxNewTokens: 48 });
+        if (draft) {
+          return json(res, 200, {
+            answer: draft,
+            engine: 'DUCK-IA Neural Experimental',
+            source: 'modelo-neuronal-no-verificado',
+            found: false,
+            experimental: true,
+            warning: 'Texto experimental generado por un modelo pequeño. Puede contener errores y no sustituye fuentes verificadas.',
+            contextUsed: resolved.contextUsed
+          });
+        }
+      } catch (error) {
+        console.warn('DUCK-IA: modelo neuronal no disponible:', error.message);
       }
     }
 
