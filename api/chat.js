@@ -82,17 +82,17 @@ async function getKnowledgeBase() {
         const rows = await response.json();
         if (Array.isArray(rows)) {
           approvedText = rows.map(row => {
-            const title = String(row.title || '').replace(/\\s+/g, ' ').trim();
-            const content = String(row.content || '').replace(/\\s+/g, ' ').trim();
+            const title = String(row.title || '').replace(/\s+/g, ' ').trim();
+            const content = String(row.content || '').replace(/\s+/g, ' ').trim();
             const source = [row.source_name, row.source_url].filter(Boolean).join(' — ');
-            return [title, content, source ? 'Fuente revisada: ' + String(source).replace(/\\s+/g, ' ').trim() : ''].filter(Boolean).join(': ');
-          }).join('\\n');
+            return [title, content, source ? 'Fuente revisada: ' + String(source).replace(/\s+/g, ' ').trim() : ''].filter(Boolean).join(': ');
+          }).join('\n');
         }
       } catch (error) {
         console.warn('DUCK-IA: biblioteca aprobada no disponible; se usará el corpus local:', error.message);
       }
     }
-    knowledgeBase = createKnowledgeBase(corpus + '\\n\\n' + extra + '\\n\\n' + approvedText);
+    knowledgeBase = createKnowledgeBase(corpus + '\n\n' + extra + '\n\n' + approvedText);
     knowledgeBaseLoadedAt = Date.now();
     return knowledgeBase;
   })();
