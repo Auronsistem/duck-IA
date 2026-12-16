@@ -18,6 +18,22 @@ function mockResponse() {
 async function main() {
   const neuralRuntime = require('./neural-runtime');
   assert.equal(neuralRuntime.loadRuntime(), null, 'El modelo neuronal debe permanecer apagado por defecto.');
+  // Stage 20: los seguimientos encadenados conservan el tema principal.
+  const { isFollowUp, contextualizeQuestion } = require('./context');
+  assert.equal(isFollowUp('¿Cuál es su temperatura?'), true);
+  assert.equal(isFollowUp('¿Qué es un planeta?'), false);
+  const threadContext = contextualizeQuestion([
+    { role: 'user', content: '¿Qué es una estrella?' },
+    { role: 'assistant', content: 'Una estrella es una esfera de plasma.' },
+    { role: 'user', content: '¿Y su temperatura?' },
+    { role: 'assistant', content: 'Depende de la estrella.' },
+    { role: 'user', content: '¿Cómo se compara con el Sol?' }
+  ]);
+  assert.equal(threadContext.contextUsed, true);
+  assert.equal(threadContext.question, '¿Qué es una estrella?');
+  assert.equal(threadContext.followUpQuestion, '¿Cómo se compara con el Sol?');
+  assert.equal(threadContext.followUpDepth, 2);
+
   // Regression checks for the public-facing deterministic dialogue routes.
   const { respondToIntent } = require('./dialogue');
   assert.match(respondToIntent('hola').answer, /¡Hola!/);
