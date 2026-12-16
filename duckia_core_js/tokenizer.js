@@ -1,34 +1,52 @@
 'use strict';
 
-// Tokenizador por caracteres para el primer prototipo de DUCKIA.
-// ID 0 = relleno/inicio; ID 1 = carácter desconocido.
-function createTokenizer(tokens) {
+// Tokenizador léxico de DUCK-IA.
+// Conserva palabras, signos y espacios para poder reconstruir el texto.
+// También puede cargar tokenizadores antiguos basados en caracteres.
+const TOKEN_PATTERN = /[\\p{L}\\p{M}\\p{N}_]+|[^\\s\\p{L}\\p{M}\\p{N}_]|\\s+/gu;
+
+function splitTokens(text) {
+  return String(text).match(TOKEN_PATTERN) || [];
+}
+
+function createTokenizer(tokens, format = 'duckia-lexical-v1') {
   const stoi = new Map(tokens.map((token, index) => [token, index]));
   return {
     tokens,
+    format,
     encode(text) {
-      return Array.from(text, ch => stoi.has(ch) ? stoi.get(ch) : 1);
+      return splitTokens(text).map(token => stoi.has(token) ? stoi.get(token) : 1);
     },
     decode(ids) {
       return ids.map(id => id >= 2 && id < tokens.length ? tokens[id] : '').join('');
     },
-    toJSON() { return { format: 'duckia-char-v2', tokens }; }
+    toJSON() { return { format, tokens }; }
   };
 }
 
-function buildTokenizer(text) {
-  const chars = [...new Set(Array.from(text))].sort();
-  return createTokenizer(['<BOS>', '<UNK>', ...chars]);
+function buildTokenizer(text, options = {}) {
+  const maxVocab = Number.isInteger(options.maxVocab) ? options.maxVocab : 12000;
+  const minFrequency = Number.isInteger(options.minFrequency) ? options.minFrequency : 1;
+  if (maxVocab < 16 || maxVocab > 100000) throw new Error('maxVocab debe estar entre 16 y 100000.');
+  if (minFrequency < 1) throw new Error('minFrequency debe ser al menos 1.');
+  const counts = new Map();
+  for (const token of splitTokens(text)) counts.set(token, (counts.get(token) || 0) + 1);
+  const vocabulary = [...counts.entries()]
+    .filter(([, count]) => count >= minFrequency)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'))
+    .slice(0, maxVocab - 2)
+    .map(([token]) => token);
+  return createTokenizer(['<BOS>', '<UNK>', ...vocabulary]);
 }
 
 function tokenizerFromJSON(data) {
   if (!data || !Array.isArray(data.tokens) || data.tokens[0] !== '<BOS>') {
-    throw new Error('Tokenizador DUCKIA inválido.');
+    throw new Error('Tokenizador DUCK-IA inválido.');
   }
-  // Compatibilidad con tokenizadores v1 y el nuevo formato v2.
   const tokens = data.tokens.slice();
   if (tokens[1] !== '<UNK>') tokens.splice(1, 0, '<UNK>');
-  return createTokenizer(tokens);
+  const format = data.format === 'duckia-lexical-v1' ? data.format : 'duckia-char-v2';
+  return createTokenizer(tokens, format);
 }
 
-module.exports = { buildTokenizer, tokenizerFromJSON };
+module.exports = { buildTokenizer, tokenizerFromJSON, splitTokens };
