@@ -1,6 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
+process.env.DUCKIA_DISABLE_WIKIPEDIA = '1';
 const handler = require('../api/chat');
 
 function mockResponse() {
@@ -20,7 +21,7 @@ async function main() {
     body: { messages: [{ role: 'user', content: '¿Qué es una fracción?' }] }
   }, good);
   assert.equal(good.statusCode, 200);
-  assert.equal(good.body.engine, 'DUCK-IA Knowledge v1');
+  assert.equal(good.body.engine, 'DUCK-IA Knowledge v2');
   assert.equal(good.body.found, true);
   assert.match(good.body.answer, /numerador|denominador/i);
 
