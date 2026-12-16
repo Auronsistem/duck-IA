@@ -78,13 +78,18 @@ function createKnowledgeBase(source) {
       for (const token of doc.words) counts.set(token, (counts.get(token) || 0) + 1);
       let score = 0;
       let matched = 0;
-      for (const token of query) {
-        const tf = counts.get(token) || 0;
-        if (!tf) continue;
-        matched++;
-        const df = documentFrequency.get(token) || 0;
-        const idf = Math.log(1 + (documents.length - df + 0.5) / (df + 0.5));
-        score += idf * (tf * 2.2) / (tf + 1.2);
+      for (const originalToken of originalQuery) {
+        const relatedTokens = [originalToken, ...(QUERY_SYNONYMS[originalToken] || [])];
+        let tokenMatched = false;
+        for (const token of relatedTokens) {
+          const tf = counts.get(token) || 0;
+          if (!tf) continue;
+          tokenMatched = true;
+          const df = documentFrequency.get(token) || 0;
+          const idf = Math.log(1 + (documents.length - df + 0.5) / (df + 0.5));
+          score += idf * (tf * 2.2) / (tf + 1.2);
+        }
+        if (tokenMatched) matched++;
       }
       const coverage = Math.min(1, matched / Math.max(1, originalQuery.length));
       return { section: doc.section, text: doc.text, score: score * (0.65 + 0.35 * coverage), coverage, matched };
