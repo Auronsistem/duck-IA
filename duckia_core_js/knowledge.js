@@ -7,7 +7,7 @@ const STOP_WORDS = new Set([
   'a','al','algo','algunas','algunos','ante','como','con','cual','cuando','de','del',
   'desde','donde','dos','el','ella','ellas','ello','ellos','en','entre','era','es',
   'esa','esas','ese','eso','esos','esta','estaba','estan','estar','este','esto',
-  'estos','fue','ha','hace','hacia','han','hasta','hay','la','las','le','les','lo',
+  'estos','fue','ha','hace','hacia','han','hasta','hay','funciona','funcionar','la','las','le','les','lo',
   'los','mas','me','mi','mis','muy','no','nos','o','para','pero','por','porque',
   'que','se','ser','si','sin','sobre','su','sus','te','tiene','tu','tus','un',
   'una','uno','unos','unas','y','ya'
