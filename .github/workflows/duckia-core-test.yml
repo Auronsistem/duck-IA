@@ -25,5 +25,7 @@ jobs:
           node-version: 22
       - name: Run DUCKIA core self-tests
         run: node duckia_core_js/selftest.js
+      - name: Test the local chat API
+        run: node duckia_core_js/api-selftest.js
       - name: Train and validate the starter model
         run: node duckia_core_js/train.js --data data/corpus.txt --steps 1200 --out /tmp/duckia-checkpoint.json --tokenizer-out /tmp/duckia-tokenizer.json
