@@ -115,4 +115,11 @@ try{
 document.querySelectorAll('[data-prompt]').forEach(b=>b.onclick=()=>send(b.dataset.prompt));
 const {data:{session}}=await supabase.auth.getSession();if(session?.user){user=session.user;await loadChats();enterApp()}
 </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(error => console.error('DUCKIA PWA:', error));
+  });
+}
+</script>
 </body></html>
