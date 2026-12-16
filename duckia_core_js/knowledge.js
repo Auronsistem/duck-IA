@@ -89,9 +89,12 @@ function createKnowledgeBase(source) {
       const coverage = Math.min(1, matched / Math.max(1, originalQuery.length));
       return { section: doc.section, text: doc.text, score: score * (0.65 + 0.35 * coverage), coverage, matched };
     });
+    // Para preguntas cortas exigimos coincidencias mucho más fuertes:
+    // una palabra genérica no debe arrastrar un párrafo de otro tema.
+    const minCoverage = originalQuery.length <= 2 ? 0.99
+      : originalQuery.length <= 4 ? 0.66 : 0.5;
     return ranked
-      // Evita respuestas irrelevantes basadas en una coincidencia aislada.
-      .filter(item => item.matched > 0 && item.coverage >= 0.4)
+      .filter(item => item.matched > 0 && item.coverage >= minCoverage && item.score >= 0.45)
       .sort((a, b) => b.score - a.score)
       .slice(0, Math.max(1, Math.min(5, limit)));
   }
