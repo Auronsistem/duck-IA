@@ -9,7 +9,7 @@ const STOP_WORDS = new Set([
   'esa','esas','ese','eso','esos','esta','estaba','estan','estar','este','esto',
   'estos','fue','ha','hace','hacia','han','hasta','hay','la','las','le','les','lo',
   'los','mas','me','mi','mis','muy','no','nos','o','para','pero','por','porque',
-  'que','se','ser','si','sin','sobre','su','sus','te',' tiene','tu','tus','un',
+  'que','se','ser','si','sin','sobre','su','sus','te','tiene','tu','tus','un',
   'una','uno','unos','unas','y','ya'
 ]);
 
