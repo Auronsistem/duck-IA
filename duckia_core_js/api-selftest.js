@@ -21,9 +21,10 @@ async function main() {
     body: { messages: [{ role: 'user', content: '¿Qué es una fracción?' }] }
   }, good);
   assert.equal(good.statusCode, 200);
-  assert.equal(good.body.engine, 'DUCK-IA Knowledge v2');
+  assert.equal(good.body.engine, 'DUCK-IA Contextual Knowledge v3');
   assert.equal(good.body.found, true);
   assert.match(good.body.answer, /numerador|denominador/i);
+  assert.equal(good.body.contextUsed, false);
 
   const expanded = mockResponse();
   await handler({
@@ -33,6 +34,20 @@ async function main() {
   assert.equal(expanded.statusCode, 200);
   assert.equal(expanded.body.found, true, 'La API debe consultar también el conocimiento complementario.');
   assert.match(expanded.body.answer, /eclipse/i);
+
+  const followUp = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [
+      { role: 'user', content: '¿Qué es una estrella?' },
+      { role: 'assistant', content: 'Una estrella es un objeto astronómico.' },
+      { role: 'user', content: '¿Qué características tiene?' }
+    ] }
+  }, followUp);
+  assert.equal(followUp.statusCode, 200);
+  assert.equal(followUp.body.found, true, 'La pregunta de seguimiento debe recuperar el tema anterior.');
+  assert.equal(followUp.body.contextUsed, true);
+  assert.match(followUp.body.answer, /estrella|plasma|energía/i);
 
   const unknown = mockResponse();
   await handler({
@@ -45,7 +60,6 @@ async function main() {
   const invalid = mockResponse();
   await handler({ method: 'GET' }, invalid);
   assert.equal(invalid.statusCode, 405);
-
 
   const { searchWikipedia } = require('./wikipedia');
   const mockFetch = async url => {
@@ -67,7 +81,7 @@ async function main() {
   assert.match(wiki.summary, /campo de la informática/i);
   assert.match(wiki.url, /^https:\/\/es\.wikipedia\.org\/wiki\//);
 
-  console.log('DUCK-IA API: pruebas de consulta local superadas.');
+  console.log('DUCK-IA API: pruebas de consulta contextual superadas.');
 }
 
 main().catch(error => {
