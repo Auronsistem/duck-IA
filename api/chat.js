@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { createKnowledgeBase } = require('../duckia_core_js/knowledge');
+const { contextualizeQuestion } = require('../duckia_core_js/context');
 const { searchWikipedia } = require('../duckia_core_js/wikipedia');
 
 const MAX_MESSAGES = 20;
@@ -51,15 +52,17 @@ module.exports = async function handler(req, res) {
     return json(res, 400, { error: 'El último mensaje debe ser del usuario.' });
   }
 
-  const question = messages[messages.length - 1].content;
+  const resolved = contextualizeQuestion(messages);
+  const question = resolved.question;
   try {
     const local = getKnowledgeBase().answer(question);
     if (local.found) {
       return json(res, 200, {
         answer: local.answer,
-        engine: 'DUCK-IA Knowledge v2',
+        engine: 'DUCK-IA Contextual Knowledge v3',
         source: local.source,
-        found: true
+        found: true,
+        contextUsed: resolved.contextUsed
       });
     }
 
@@ -74,11 +77,12 @@ module.exports = async function handler(req, res) {
             '\n\nEs una fuente colaborativa; para decisiones importantes conviene contrastar la información.';
           return json(res, 200, {
             answer,
-            engine: 'DUCK-IA Knowledge v2 + búsqueda enciclopédica',
+            engine: 'DUCK-IA Contextual Knowledge v3 + búsqueda enciclopédica',
             source: 'wikipedia-es',
             sourceUrl: encyclopedia.url,
             sourceTitle: encyclopedia.title,
-            found: true
+            found: true,
+            contextUsed: resolved.contextUsed
           });
         }
       } catch (error) {
@@ -88,9 +92,10 @@ module.exports = async function handler(req, res) {
 
     return json(res, 200, {
       answer: 'Todavía no encuentro información suficiente en mi base propia. La consulta enciclopédica no está disponible ahora. Puedes probar con otra expresión o consultar una fuente especializada.',
-      engine: 'DUCK-IA Knowledge v2',
+      engine: 'DUCK-IA Contextual Knowledge v3',
       source: 'sin-coincidencia',
-      found: false
+      found: false,
+      contextUsed: resolved.contextUsed
     });
   } catch (error) {
     console.error('DUCK-IA knowledge error:', error.message);
