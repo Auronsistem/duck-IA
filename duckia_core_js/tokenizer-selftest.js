@@ -3,7 +3,7 @@
 const assert = require('node:assert/strict');
 const { buildTokenizer, tokenizerFromJSON, splitTokens } = require('./tokenizer');
 
-const sample = 'DUCK-IA aprende palabras.\\nLa IA aprende patrones.';
+const sample = 'DUCK-IA aprende palabras.\nLa IA aprende patrones.';
 const tokenizer = buildTokenizer(sample);
 const ids = tokenizer.encode(sample);
 assert.equal(tokenizer.decode(ids), sample, 'El tokenizador debe reconstruir exactamente el texto.');
