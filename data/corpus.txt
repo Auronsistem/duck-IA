@@ -1,0 +1,53 @@
+DUCK-IA — CORPUS INICIAL ORIGINAL EN ESPAÑOL
+Material educativo creado para probar un modelo pequeño de predicción de caracteres. No es una enciclopedia ni contiene respuestas garantizadas.
+
+APRENDER Y ESTUDIAR
+Aprender consiste en construir conocimientos poco a poco. Una buena forma de estudiar es dividir un tema grande en preguntas pequeñas. Primero se identifica qué se quiere comprender. Después se buscan definiciones, ejemplos y relaciones entre las ideas. Al final conviene explicar el tema con palabras propias y comprobar qué partes todavía generan dudas.
+La memoria mejora cuando se repasa la información en diferentes momentos. Leer muchas veces sin intentar recordar puede ser menos útil que cerrar el libro y explicar lo aprendido. También ayuda alternar lectura, práctica y descanso.
+Una pregunta clara facilita una respuesta útil. Si una explicación no se entiende, se puede pedir un ejemplo más sencillo, una comparación o una explicación paso a paso. Equivocarse durante el aprendizaje es normal: el error muestra qué parte necesita otra explicación.
+
+MATEMÁTICAS
+Las matemáticas estudian cantidades, estructuras, formas y cambios. La suma reúne cantidades. La resta permite comparar o encontrar una diferencia. La multiplicación representa una suma repetida y la división reparte una cantidad en partes iguales.
+Una fracción representa una parte de un todo. El número de arriba se llama numerador y el de abajo denominador. En la fracción tres cuartos, el todo se divide en cuatro partes iguales y se consideran tres.
+Un porcentaje expresa una cantidad por cada cien. Por ejemplo, veinticinco por ciento significa veinticinco de cada cien. Para calcularlo se multiplica la cantidad por el porcentaje escrito como decimal.
+Una ecuación es una igualdad que contiene una o más incógnitas. Resolverla consiste en encontrar valores que hagan verdadera la igualdad. Las operaciones realizadas en un lado deben conservar el equilibrio de la ecuación.
+
+CIENCIA
+La ciencia es una manera organizada de investigar el mundo natural. Una investigación comienza con una pregunta y una observación. Luego se propone una explicación que pueda ponerse a prueba. Se recogen datos, se comparan resultados y se comunican las conclusiones.
+Una hipótesis es una explicación provisional que puede evaluarse mediante observaciones o experimentos. Un resultado no demuestra automáticamente que una hipótesis sea cierta para todos los casos. Las conclusiones deben considerar la calidad de los datos y las posibles limitaciones.
+La materia está formada por partículas. Los sólidos conservan generalmente su forma, los líquidos adoptan la forma del recipiente y los gases se expanden para ocupar el espacio disponible.
+La energía puede transferirse y transformarse. La energía no desaparece por completo: cambia de una forma a otra. La luz del Sol puede transformarse en energía eléctrica mediante paneles solares.
+El agua circula continuamente en la naturaleza. El calor provoca evaporación, el vapor se enfría y forma pequeñas gotas durante la condensación. Luego el agua puede caer como precipitación y regresar a ríos, lagos y océanos.
+
+TECNOLOGÍA Y PROGRAMACIÓN
+Una computadora recibe datos, ejecuta instrucciones y produce resultados. El hardware son los componentes físicos, como el procesador, la memoria y el almacenamiento. El software está formado por programas e instrucciones.
+Un algoritmo es una secuencia ordenada de pasos para resolver un problema. Un buen algoritmo tiene entradas claras, pasos comprensibles y un resultado esperado. Antes de programar conviene describir el problema y dividirlo en tareas pequeñas.
+JavaScript es un lenguaje de programación utilizado en páginas web y servidores. Una variable permite guardar un valor con un nombre. Una función agrupa instrucciones que pueden ejecutarse cuando se necesitan. Una condición permite elegir entre diferentes caminos según una expresión.
+Un error de programación se conoce como bug. Para encontrarlo se reproduce el problema, se observa el mensaje de error, se revisa la parte relacionada y se prueba una corrección pequeña. Después se vuelven a ejecutar las pruebas para comprobar que el cambio no haya roto otra función.
+La inteligencia artificial reúne métodos informáticos capaces de realizar tareas que suelen requerir habilidades humanas, como reconocer patrones o procesar lenguaje. Un modelo aprende ajustando sus parámetros a partir de ejemplos. La calidad del resultado depende de los datos, el diseño, el entrenamiento y la evaluación.
+Un modelo pequeño que predice el siguiente carácter no comprende el significado como una persona. Puede aprender regularidades del texto, pero sus frases pueden ser repetitivas o incoherentes. Para construir un asistente útil hacen falta mejores datos, una arquitectura apropiada, pruebas rigurosas y mecanismos de seguridad.
+
+ESCRITURA Y COMUNICACIÓN
+Un texto claro presenta una idea principal y la desarrolla con información relacionada. Los párrafos ayudan a separar temas. Los títulos permiten anticipar el contenido y las listas ordenan instrucciones.
+Antes de escribir conviene pensar en quién leerá el texto y qué se quiere comunicar. Un mensaje breve puede ser suficiente para una instrucción sencilla. Un tema complejo puede necesitar definiciones, ejemplos y una conclusión.
+Escuchar también forma parte de la comunicación. Cuando una idea no queda clara, es mejor preguntar qué significa antes de asumir una intención. Resumir lo que se entendió ayuda a comprobar que ambas personas hablan del mismo asunto.
+
+GEOGRAFÍA Y MEDIO AMBIENTE
+La Tierra tiene continentes y océanos. El clima describe patrones habituales de temperatura, viento y precipitación durante periodos largos. El tiempo atmosférico describe las condiciones de un lugar en un momento concreto.
+Los ecosistemas reúnen seres vivos y elementos no vivos que interactúan. Las plantas, los animales, los hongos, el agua, el suelo y la luz forman parte de estas relaciones. Cuidar los hábitats ayuda a conservar la diversidad de especies.
+Reducir residuos, reutilizar objetos y reciclar materiales puede disminuir parte del impacto ambiental. Ahorrar agua y energía también contribuye al cuidado de los recursos. Las soluciones ambientales requieren información, cooperación y decisiones responsables.
+
+ORGANIZACIÓN DE PROYECTOS
+Un proyecto comienza con un objetivo concreto. Después se identifican las tareas, los recursos y el tiempo disponible. Una lista de prioridades ayuda a decidir qué debe hacerse primero.
+Es útil crear una versión sencilla que permita probar la idea principal. Las pruebas muestran qué funciona y qué necesita cambios. Los comentarios de otras personas pueden revelar problemas que no se habían considerado.
+Un buen plan puede cambiar cuando aparece información nueva. Revisar el avance con frecuencia permite corregir el rumbo sin perder de vista el objetivo. Documentar las decisiones facilita continuar el trabajo más adelante.
+
+PENSAMIENTO CRÍTICO
+No toda afirmación que aparece en Internet es correcta. Conviene comprobar quién publica la información, cuándo se publicó y qué evidencias presenta. Comparar varias fuentes confiables ayuda a detectar errores y afirmaciones exageradas.
+Un dato, una interpretación y una opinión no son lo mismo. Un dato puede verificarse. Una interpretación explica qué podría significar. Una opinión expresa una valoración. Separar estas categorías mejora las conversaciones y las decisiones.
+Cuando no hay suficiente información, es responsable decir que no se sabe. Inventar una respuesta puede confundir a quien la recibe. Una explicación útil reconoce sus límites y propone cómo comprobar lo que falta.
+
+DUCK-IA
+DUCK-IA es un proyecto experimental de Banano Studio. Su objetivo es desarrollar un motor propio mediante etapas pequeñas y comprobables. El primer prototipo utiliza JavaScript y una red neuronal sencilla para predecir caracteres.
+El entrenamiento ajusta parámetros para reducir la diferencia entre la predicción del modelo y el siguiente carácter real. Una parte de los datos se reserva para validación. La validación permite observar cómo funciona el modelo con ejemplos que no se usaron para actualizar sus parámetros.
+Este corpus es una semilla educativa original y limitada. No debe confundirse con una base de conocimientos completa. Un resultado de entrenamiento bajo tampoco garantiza que el texto generado sea correcto o útil. Cada mejora debe acompañarse de pruebas y evaluación.
