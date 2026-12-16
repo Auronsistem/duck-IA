@@ -2,6 +2,7 @@
 
 const assert = require('node:assert/strict');
 process.env.DUCKIA_DISABLE_WIKIPEDIA = '1';
+process.env.DUCKIA_NEURAL_CHAT = '0';
 const handler = require('../api/chat');
 
 function mockResponse() {
@@ -14,7 +15,7 @@ function mockResponse() {
   };
 }
 
-async function main() {
+async function main() {\n  const neuralRuntime = require('./neural-runtime');\n  assert.equal(neuralRuntime.loadRuntime(), null, 'El modelo neuronal debe permanecer apagado por defecto.');
   const good = mockResponse();
   await handler({
     method: 'POST',
