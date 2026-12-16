@@ -259,7 +259,7 @@ $('calculatorOverlay').addEventListener('click',e=>{if(e.target===$('calculatorO
 function calculateExpression(expression){
  const source=String(expression||'').replace(/,/g,'.').replace(/\s+/g,'');
  if(!source||source.length>90)throw new Error('Escribe una operación válida.');
- const tokens=source.match(/(?:\d+(?:\.\d*)?|\.\d+)|[()+\-*/%^]/g)||[];
+ const tokens=source.match(/(?:\d+(?:\.\d*)?|\.\d+)|[()+\-*\/%^]/g)||[];
  if(tokens.join('')!==source)throw new Error('Usa solo números, paréntesis y operadores permitidos.');
  let position=0;
  const primary=()=>{const token=tokens[position++];if(token==='('){const value=addSub();if(tokens[position++]!==')')throw new Error('Revisa los paréntesis.');return value}if(token===undefined)throw new Error('Falta un número.');const n=Number(token);if(!Number.isFinite(n))throw new Error('Número no válido.');return n};
