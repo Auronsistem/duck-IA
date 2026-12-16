@@ -66,6 +66,60 @@ function getKnowledgeBase() {
   return knowledgeBase;
 }
 
+function evaluateArithmeticQuestion(input) {
+  let expression = normalizeSearchText(input)
+    .replace(/[¿?=]/g, ' ')
+    .replace(/\b(cuanto es|cuanto da|cuanto seria|calcula|calcular|resuelve|resultado de|operacion de)\b/g, ' ')
+    .replace(/\s+/g, '');
+  if (!expression || expression.length > 80 || !/^[0-9+\-*/().,]+$/.test(expression)) return null;
+  expression = expression.replace(/,/g, '.');
+  let index = 0;
+  function parseExpression() {
+    let value = parseTerm();
+    while (expression[index] === '+' || expression[index] === '-') {
+      const operator = expression[index++];
+      const right = parseTerm();
+      value = operator === '+' ? value + right : value - right;
+    }
+    return value;
+  }
+  function parseTerm() {
+    let value = parseFactor();
+    while (expression[index] === '*' || expression[index] === '/') {
+      const operator = expression[index++];
+      const right = parseFactor();
+      if (operator === '/' && right === 0) throw new Error('division-by-zero');
+      value = operator === '*' ? value * right : value / right;
+    }
+    return value;
+  }
+  function parseFactor() {
+    if (expression[index] === '+') { index++; return parseFactor(); }
+    if (expression[index] === '-') { index++; return -parseFactor(); }
+    if (expression[index] === '(') {
+      index++;
+      const value = parseExpression();
+      if (expression[index] !== ')') throw new Error('unclosed-parenthesis');
+      index++;
+      return value;
+    }
+    const start = index;
+    while (/[0-9.]/.test(expression[index] || '') && index < expression.length) index++;
+    if (start === index) throw new Error('expected-number');
+    const token = expression.slice(start, index);
+    if (!/^(?:\d+\.?\d*|\.\d+)$/.test(token)) throw new Error('invalid-number');
+    return Number(token);
+  }
+  try {
+    const result = parseExpression();
+    if (index !== expression.length || !Number.isFinite(result)) return null;
+    const rounded = Math.round((result + Number.EPSILON) * 1e10) / 1e10;
+    return Object.is(rounded, -0) ? 0 : rounded;
+  } catch {
+    return null;
+  }
+}
+
 function normalizeSearchText(value) {
   return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
@@ -148,6 +202,17 @@ module.exports = async function handler(req, res) {
 
   const attachmentAnswer = answerFromAttachments(messages[messages.length - 1].content);
   if (attachmentAnswer) return json(res, 200, attachmentAnswer);
+
+  const arithmeticResult = evaluateArithmeticQuestion(messages[messages.length - 1].content);
+  if (arithmeticResult !== null) {
+    return json(res, 200, {
+      answer: 'El resultado es **' + String(arithmeticResult) + '**.',
+      engine: 'DUCK-IA Math — calculadora segura',
+      source: 'arithmetic',
+      found: true,
+      contextUsed: false
+    });
+  }
   const resolved = contextualizeQuestion(messages);
   const question = resolved.question;
   try {
@@ -216,26 +281,8 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    // El modelo neuronal solo funciona como último recurso y con activación explícita.
-    // Su salida se identifica como experimental: no es una respuesta verificada.
-    if (process.env.DUCKIA_NEURAL_CHAT === '1') {
-      try {
-        const draft = generateExperimentalReply(question, { maxNewTokens: 48 });
-        if (draft) {
-          return json(res, 200, {
-            answer: draft,
-            engine: 'DUCK-IA Neural Experimental',
-            source: 'modelo-neuronal-no-verificado',
-            found: false,
-            experimental: true,
-            warning: 'Texto experimental generado por un modelo pequeño. Puede contener errores y no sustituye fuentes verificadas.',
-            contextUsed: resolved.contextUsed
-          });
-        }
-      } catch (error) {
-        console.warn('DUCK-IA: modelo neuronal no disponible:', error.message);
-      }
-    }
+    // El generador neuronal experimental no se usa en respuestas públicas:
+    // su calidad no ha superado todavía las pruebas de coherencia.
 
     return json(res, 200, {
       answer: 'Todavía no encuentro información suficiente en mi base propia. La consulta enciclopédica no está disponible ahora. Puedes probar con otra expresión o consultar una fuente especializada.',
