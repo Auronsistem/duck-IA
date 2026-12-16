@@ -1,7 +1,7 @@
 'use strict';
 
-// DUCKIA NEURAL v0.2
-// Red neuronal pequeña de predicción del siguiente carácter.
+// DUCKIA NEURAL v0.4 · predictor léxico
+// Red neuronal pequeña de predicción del siguiente token léxico.
 // JavaScript puro: embeddings -> capa tanh -> softmax + retropropagación.
 
 const fs = require('node:fs');
