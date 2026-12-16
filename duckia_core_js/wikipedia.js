@@ -88,14 +88,14 @@ function reconstructAbstract(index) {
       if (Number.isInteger(position) && position >= 0 && position < 1200) words[position] = word;
     }
   }
-  return words.filter(Boolean).join(' ').replace(/\\s+/g, ' ').trim().slice(0, 2600);
+  return words.filter(Boolean).join(' ').replace(/\s+/g, ' ').trim().slice(0, 2600);
 }
 
 // Búsqueda académica opcional: se usa solo cuando la pregunta pide estudios o papers.
 async function searchOpenAlex(question, options = {}) {
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   const timeoutMs = Number.isInteger(options.timeoutMs) ? options.timeoutMs : 5500;
-  const query = String(question || '').replace(/[\\u0000-\\u001f]/g, ' ').replace(/\\s+/g, ' ').trim().slice(0, 180);
+  const query = String(question || '').replace(/[\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180);
   if (!query || typeof fetchImpl !== 'function') return null;
   const url = new URL('https://api.openalex.org/works');
   url.searchParams.set('search', query);
@@ -108,9 +108,9 @@ async function searchOpenAlex(question, options = {}) {
   const abstract = reconstructAbstract(work.abstract_inverted_index);
   const authors = (Array.isArray(work.authorships) ? work.authorships : [])
     .slice(0, 3).map(item => cleanText(item?.author?.display_name || '')).filter(Boolean);
-  const doi = typeof work.doi === 'string' && /^https:\\/\\/doi\\.org\\//i.test(work.doi) ? work.doi : '';
+  const doi = typeof work.doi === 'string' && /^https:\/\/doi\.org\//i.test(work.doi) ? work.doi : '';
   const landing = work.primary_location?.landing_page_url;
-  const sourceUrl = doi || (typeof landing === 'string' && /^https:\\/\\//.test(landing) ? landing : 'https://openalex.org/');
+  const sourceUrl = doi || (typeof landing === 'string' && /^https:\/\//.test(landing) ? landing : 'https://openalex.org/');
   return {
     title: cleanText(work.title),
     authors,
