@@ -4,7 +4,6 @@ const path = require('node:path');
 const { createKnowledgeBase } = require('../duckia_core_js/knowledge');
 const { contextualizeQuestion } = require('../duckia_core_js/context');
 const { searchWikipedia, searchOpenAlex } = require('../duckia_core_js/wikipedia');
-const { generateExperimentalReply } = require('../duckia_core_js/neural-runtime');
 
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 6000;
