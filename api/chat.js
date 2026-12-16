@@ -200,7 +200,7 @@ module.exports = async function handler(req, res) {
     return json(res, 400, { error: 'El último mensaje debe ser del usuario.' });
   }
 
-  const dialogueAnswer = respondToIntent(messages[messages.length - 1].content);
+  const dialogueAnswer = respondToIntent(messages[messages.length - 1].content, messages.slice(0, -1));
   if (dialogueAnswer) return json(res, 200, { ...dialogueAnswer, engine: 'DUCK-IA Dialogue Core v1', contextUsed: false });
 
   const attachmentAnswer = answerFromAttachments(messages[messages.length - 1].content);
