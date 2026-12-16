@@ -1,0 +1,45 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const handler = require('../api/chat');
+
+function mockResponse() {
+  return {
+    statusCode: 200,
+    headers: {},
+    status(code) { this.statusCode = code; return this; },
+    setHeader(name, value) { this.headers[name] = value; },
+    send(body) { this.body = JSON.parse(body); return this; }
+  };
+}
+
+async function main() {
+  const good = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Qué es una fracción?' }] }
+  }, good);
+  assert.equal(good.statusCode, 200);
+  assert.equal(good.body.engine, 'DUCK-IA Knowledge v1');
+  assert.equal(good.body.found, true);
+  assert.match(good.body.answer, /numerador|denominador/i);
+
+  const unknown = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Qué es la tokenización cuántica de cristales?' }] }
+  }, unknown);
+  assert.equal(unknown.statusCode, 200);
+  assert.equal(unknown.body.found, false);
+
+  const invalid = mockResponse();
+  await handler({ method: 'GET' }, invalid);
+  assert.equal(invalid.statusCode, 405);
+
+  console.log('DUCK-IA API: pruebas de consulta local superadas.');
+}
+
+main().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
