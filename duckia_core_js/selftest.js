@@ -64,7 +64,7 @@ const knowledge = createKnowledgeBase(fs.readFileSync(corpusPath, 'utf8'));
 const mathAnswer = knowledge.answer('¿Qué es una fracción?');
 assert.equal(mathAnswer.found, true, 'La base local debe encontrar información sobre fracciones.');
 assert.match(mathAnswer.answer, /numerador|denominador/i);
-const unknownAnswer = knowledge.answer('¿Cuál será el clima exacto mañana en Marte?');
+const unknownAnswer = knowledge.answer('¿Qué es la tokenización cuántica de cristales?');
 assert.equal(unknownAnswer.found, false, 'La base debe reconocer cuando no tiene información suficiente.');
 assert.ok(knowledge.size >= 10, 'La base local debe cargar los párrafos del corpus.');
 
