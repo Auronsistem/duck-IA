@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { createKnowledgeBase } = require('../duckia_core_js/knowledge');
 const { contextualizeQuestion } = require('../duckia_core_js/context');
+const { respondToIntent } = require('../duckia_core_js/dialogue');
 const { searchWikipedia, searchOpenAlex } = require('../duckia_core_js/wikipedia');
 
 const MAX_MESSAGES = 20;
@@ -198,6 +199,9 @@ module.exports = async function handler(req, res) {
   if (messages[messages.length - 1].role !== 'user') {
     return json(res, 400, { error: 'El último mensaje debe ser del usuario.' });
   }
+
+  const dialogueAnswer = respondToIntent(messages[messages.length - 1].content);
+  if (dialogueAnswer) return json(res, 200, { ...dialogueAnswer, engine: 'DUCK-IA Dialogue Core v1', contextUsed: false });
 
   const attachmentAnswer = answerFromAttachments(messages[messages.length - 1].content);
   if (attachmentAnswer) return json(res, 200, attachmentAnswer);
