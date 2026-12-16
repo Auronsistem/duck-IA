@@ -60,6 +60,37 @@ async function main() {
   assert.equal(unknown.statusCode, 200);
   assert.equal(unknown.body.found, false);
 
+  const addition = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Cuánto es 4+4=' }] }
+  }, addition);
+  assert.equal(addition.statusCode, 200);
+  assert.equal(addition.body.source, 'arithmetic');
+  assert.match(addition.body.answer, /8/);
+
+  const parentheses = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Cuánto es (10 - 2) * 3?' }] }
+  }, parentheses);
+  assert.equal(parentheses.body.source, 'arithmetic');
+  assert.match(parentheses.body.answer, /24/);
+
+  const divisionByZero = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '8 / 0' }] }
+  }, divisionByZero);
+  assert.notEqual(divisionByZero.body.source, 'arithmetic');
+
+  const irrelevant = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Cómo preparo pan?' }] }
+  }, irrelevant);
+  assert.equal(irrelevant.body.found, false, 'La API no debe responder con párrafos irrelevantes del corpus.');
+
   const invalid = mockResponse();
   await handler({ method: 'GET' }, invalid);
   assert.equal(invalid.statusCode, 405);
