@@ -70,6 +70,7 @@ function createKnowledgeBase(source) {
   }
 
   function search(question, limit = 2) {
+    const originalQuery = terms(question);
     const query = expandQueryTerms(question);
     if (!query.length || !documents.length) return [];
     const ranked = documents.map(doc => {
@@ -85,7 +86,7 @@ function createKnowledgeBase(source) {
         const idf = Math.log(1 + (documents.length - df + 0.5) / (df + 0.5));
         score += idf * (tf * 2.2) / (tf + 1.2);
       }
-      const coverage = matched / query.length;
+      const coverage = Math.min(1, matched / Math.max(1, originalQuery.length));
       return { section: doc.section, text: doc.text, score: score * (0.65 + 0.35 * coverage), coverage, matched };
     });
     return ranked
