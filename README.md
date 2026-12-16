@@ -71,3 +71,12 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - La API entrega el historial previo al módulo de diálogo para resolver esas referencias sencillas.
 - Se agregaron pruebas de regresión para las nuevas intenciones y la continuidad conversacional.
 - Esta versión sigue siendo un sistema determinista de reglas y recuperación; no es todavía un modelo generativo general ni aprende automáticamente de las conversaciones.
+
+
+## Etapa 20 — Continuidad de conversaciones por tema
+
+- El contexto identifica el último tema principal y evita confundirlo con preguntas de seguimiento anteriores.
+- Reconoce referencias encadenadas como “¿y su temperatura?” y “¿cómo se compara con el Sol?”.
+- Las preguntas de seguimiento se vinculan al tema original para recuperar información pertinente del corpus.
+- Se añadieron pruebas de regresión para conversaciones con varios turnos.
+- Esto mejora la continuidad, pero no equivale a memoria permanente entre chats ni a razonamiento generativo general.
