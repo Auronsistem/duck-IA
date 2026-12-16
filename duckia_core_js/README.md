@@ -66,3 +66,12 @@ GitHub Actions ejecuta las pruebas del núcleo, la API y un entrenamiento peque�
 - Las respuestas del chat muestran controles **Útil / No útil**. El voto se guarda en `duckia_answer_feedback`, vinculado al usuario, conversación e índice del mensaje; no se almacena una copia adicional del texto privado.
 - Ejecuta `duckia_core_js/feedback-schema.sql` en el SQL Editor de Supabase para crear la tabla y sus políticas RLS.
 - Las valoraciones son señales para revisión humana. No entrenan automáticamente la red neuronal ni convierten una respuesta votada como útil en conocimiento verificado. Los cambios al corpus y los reentrenamientos siguen siendo procesos revisados y separados.
+
+## Etapa 13 — búsqueda y consulta de información
+
+- La recuperación local sigue teniendo prioridad para responder con el corpus propio.
+- Para preguntas generales sin coincidencia local, DUCK-IA consulta Wikipedia en español y devuelve el título y el enlace de la entrada.
+- Cuando la pregunta solicita expresamente estudios, papers o evidencia científica, DUCK-IA intenta localizar publicaciones en OpenAlex. Si existe un resumen público, reconstruye el abstract; también muestra autores, año y DOI o página de origen cuando están disponibles.
+- Las consultas externas tienen tiempo límite y fallan de forma controlada: si una fuente no responde, DUCK-IA continúa con las alternativas disponibles.
+- Un resultado de búsqueda es material de referencia, no una verificación automática de su exactitud. El usuario debe revisar el artículo original y contrastar fuentes, especialmente en temas importantes.
+- Pruebas automatizadas cubren el adaptador de Wikipedia y la reconstrucción de metadatos académicos de OpenAlex.
