@@ -1,4 +1,4 @@
-# DUCKIA CORE — cerebro experimental en JavaScript
+# DUCK-IA CORE — cerebro experimental en JavaScript
 
 Motor neuronal pequeño implementado en JavaScript puro. No necesita Python, PyTorch, servicios de IA externos ni paquetes npm.
 
@@ -16,12 +16,12 @@ Motor neuronal pequeño implementado en JavaScript puro. No necesita Python, PyT
 - `selftest.js`: pruebas básicas automáticas.
 
 ## Preparar datos y entrenar
-Crea `data/corpus.txt` con texto propio o material cuyo uso para entrenamiento esté permitido. Para una primera prueba se recomiendan varios miles de caracteres variados. No incluyas contraseñas, datos personales ni conversaciones privadas de otras personas.
+El repositorio incluye `data/corpus.txt`, una semilla educativa original en español para la primera prueba. Es pequeña y limitada: no es una base de conocimientos ni garantiza respuestas útiles. Para ampliar el entrenamiento, añade únicamente texto propio o material autorizado. No incluyas contraseñas, datos personales ni conversaciones privadas.
 
 Desde la raíz del repositorio:
 
 ```cmd
-node duckia_core_js/train.js --data data/corpus.txt --steps 5000
+node duckia_core_js/train.js --data data/corpus.txt --steps 5000 --validation-ratio 0.1
 ```
 
 Se generan `duckia_core_js/checkpoint.json` y `duckia_core_js/tokenizer.json`. No subas corpus privados ni checkpoints grandes al repositorio.
@@ -37,7 +37,7 @@ Escribe `/limpiar` para borrar la memoria temporal o `/salir` para terminar. La 
 ## Qué puede hacer hoy
 Este prototipo aprende a predecir el siguiente carácter a partir de un contexto corto. El runtime carga los pesos entrenados y produce texto carácter a carácter. La memoria conserva algunos turnos recientes para formar el contexto.
 
-**Limitación importante:** no es todavía un asistente conversacional moderno ni un sistema de razonamiento general. La salida puede ser incoherente, repetitiva o contener errores. No está conectado todavía al chat web de DUCKIA; hace falta entrenar un checkpoint, evaluarlo y preparar un servicio de inferencia seguro antes de desplegarlo.
+**Limitación importante:** no es todavía un asistente conversacional moderno ni un sistema de razonamiento general. La salida puede ser incoherente, repetitiva o contener errores. No está conectado todavía al chat web de DUCK-IA; hace falta entrenar un checkpoint, evaluarlo y preparar un servicio de inferencia seguro antes de desplegarlo.
 
 ## Pruebas
 
