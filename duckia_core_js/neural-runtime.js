@@ -46,7 +46,7 @@ function generateExperimentalReply(prompt, options = {}) {
   const generated = runtime.model.generate(seed, { maxNewTokens, temperature: 0.7 });
   const text = runtime.tokenizer.decode(generated).trim();
   // Evita enviar una salida vacía o compuesta solo por signos/espacios.
-  if (!/[\\p{L}\\p{N}]/u.test(text)) return null;
+  if (!/[\p{L}\p{N}]/u.test(text)) return null;
   return text;
 }
 
