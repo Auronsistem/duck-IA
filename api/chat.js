@@ -66,6 +66,52 @@ function getKnowledgeBase() {
   return knowledgeBase;
 }
 
+function normalizeSearchText(value) {
+  return String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
+}
+function answerFromAttachments(content) {
+  const marker = '\\n\\n[CONTEXTO DE ARCHIVOS ADJUNTOS]\\n';
+  const markerIndex = String(content || '').indexOf(marker);
+  if (markerIndex < 0) return null;
+  const question = String(content).slice(0, markerIndex).trim();
+  const context = String(content).slice(markerIndex + marker.length);
+  const filePattern = /^(DOCUMENTO|TEXTO DETECTADO EN IMAGEN): ([^\\n]+)\\n([\\s\\S]*?)(?=\\n\\n(?:DOCUMENTO|TEXTO DETECTADO EN IMAGEN): |$)/gm;
+  const files = [];
+  let match;
+  while ((match = filePattern.exec(context)) !== null) {
+    const text = match[3].trim();
+    if (text) files.push({ name: match[2].trim(), kind: match[1], text });
+  }
+  if (!files.length) return null;
+  const combined = files.map(file => file.text).join('\\n');
+  const stop = new Set(['para','como','donde','cuando','porque','sobre','desde','hasta','este','esta','estos','estas','entre','tambien','solo','todo','toda','todas','todos','puede','pueden','quiero','necesito','documento','archivo','imagen','texto','dime','explica','resume','resumen','sintetiza','contenido','cuales','cual','que','del','las','los','una','uno','unos','unas','por','con','sin','mas','muy','hay','ser','fue','son']);
+  const terms = normalizeSearchText(question).match(/[a-z0-9]{3,}/g)?.filter(word => !stop.has(word)) || [];
+  const uniqueTerms = [...new Set(terms)];
+  const sentences = combined.split(/(?<=[.!?])\\s+|\\n+/).map(text => text.trim()).filter(text => text.length > 25);
+  const ranked = sentences.map((text, index) => {
+    const normalized = normalizeSearchText(text);
+    const words = new Set(normalized.match(/[a-z0-9]{3,}/g) || []);
+    const score = uniqueTerms.reduce((total, term) => total + (words.has(term) ? 1 : 0), 0);
+    return { text, index, score };
+  });
+  const summaryIntent = /\\b(resume|resumen|sintetiza|ideas principales|puntos clave|de que trata)\\b/i.test(normalizeSearchText(question));
+  const selected = ranked.filter(item => item.score > 0).sort((a,b) => b.score-a.score || a.index-b.index).slice(0, summaryIntent ? 6 : 4);
+  const chosen = (selected.length ? selected : ranked.slice(0, summaryIntent ? 6 : 4)).sort((a,b) => a.index-b.index);
+  const excerpts = chosen.map(item => '• ' + item.text).join('\\n');
+  const fileNames = [...new Set(files.map(file => file.name))].join(', ');
+  const lead = summaryIntent
+    ? 'Leí el texto extraído de tus archivos. Este es un resumen por fragmentos relevantes (no una interpretación generada):'
+    : 'Busqué en el texto extraído de tus archivos. Estos son los fragmentos más relacionados con tu pregunta:';
+  return {
+    answer: lead + '\\n\\nArchivos: ' + fileNames + '\\n\\n' + excerpts.slice(0, 2200) +
+      '\\n\\nNota: DUCK-IA está mostrando fragmentos del documento; verifica el contexto original antes de tomar decisiones.',
+    engine: 'DUCK-IA Document Reader — búsqueda extractiva',
+    source: 'user-attachments',
+    found: chosen.length > 0,
+    contextUsed: true
+  };
+}
+
 module.exports = async function handler(req, res) {
   setSecurityHeaders(res);
   if (!sameOriginRequest(req)) return json(res, 403, { error: 'Origen de solicitud no permitido.' });
@@ -100,6 +146,8 @@ module.exports = async function handler(req, res) {
     return json(res, 400, { error: 'El último mensaje debe ser del usuario.' });
   }
 
+  const attachmentAnswer = answerFromAttachments(messages[messages.length - 1].content);
+  if (attachmentAnswer) return json(res, 200, attachmentAnswer);
   const resolved = contextualizeQuestion(messages);
   const question = resolved.question;
   try {
