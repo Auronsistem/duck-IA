@@ -7,6 +7,8 @@ on:
       - 'duckia_core_js/**'
       - 'index.html'
       - 'data/corpus.txt'
+      - 'data/knowledge_extra.txt'
+      - 'api/chat.js'
       - '.github/workflows/duckia-core-test.yml'
   pull_request:
     paths:
