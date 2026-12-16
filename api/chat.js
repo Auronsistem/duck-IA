@@ -201,7 +201,7 @@ module.exports = async function handler(req, res) {
   }
 
   const dialogueAnswer = respondToIntent(messages[messages.length - 1].content, messages.slice(0, -1));
-  if (dialogueAnswer) return json(res, 200, { ...dialogueAnswer, engine: 'DUCK-IA Dialogue Core v1', contextUsed: false });
+  if (dialogueAnswer) return json(res, 200, { ...dialogueAnswer, engine: 'DUCK-IA Dialogue Core v2', contextUsed: false });
 
   const attachmentAnswer = answerFromAttachments(messages[messages.length - 1].content);
   if (attachmentAnswer) return json(res, 200, attachmentAnswer);
