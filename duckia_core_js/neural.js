@@ -185,7 +185,11 @@ class DuckiaNeural {
   }
 
   static fromJSON(data) {
-    if (!data || data.format !== 'duckia-neural-v1') throw new Error('Checkpoint DUCKIA no válido.');
+    if (!data || data.format !== 'duckia-neural-v1' || !Number.isInteger(data.vocabSize) ||
+        !Number.isInteger(data.contextSize) || !Number.isInteger(data.embeddingSize) ||
+        !Number.isInteger(data.hiddenSize)) {
+      throw new Error('Checkpoint inválido: configuración.');
+    }
     const model = new DuckiaNeural(data);
     checkMatrix(data.embeddings, model.vocabSize, model.embeddingSize, 'embeddings');
     checkMatrix(data.W1, model.contextSize * model.embeddingSize, model.hiddenSize, 'W1');
