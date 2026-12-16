@@ -157,6 +157,32 @@ body.theme-dark{color-scheme:dark;background:#171a1d;color:#eceeed}body.theme-da
 .plugin-toggle:focus-visible,.plugin-action:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .plugin-state[data-active="true"]{color:var(--lime)}
 .plugin-state[data-active="false"]{color:var(--muted)}
+
+/* Contraste coherente en todos los elementos de navegación y complementos */
+body:not(.theme-dark) .sidebar :is(.side-action,.history-title,.chat-pin-btn,.chat-more-btn,.chat-menu-option,.profile-name),
+body:not(.theme-dark) #pluginsOverlay :is(.dialog h2,.dialog p,.plugin-heading strong,.plugin-card small,.plugin-action,.plugin-state,.plugins-note,.plugin-toggle),
+body:not(.theme-dark) #pluginDetailsOverlay :is(h2,p),
+body:not(.theme-dark) #sectionOverlay :is(h2,p,.library-open,.library-unpin),
+body:not(.theme-dark) .history :is(button,span,small) { color:#171a17 !important; }
+
+body.theme-dark .sidebar :is(.side-action,.history-title,.chat-pin-btn,.chat-more-btn,.chat-menu-option,.profile-name),
+body.theme-dark #pluginsOverlay :is(.dialog h2,.dialog p,.plugin-heading strong,.plugin-card small,.plugin-action,.plugin-state,.plugins-note,.plugin-toggle),
+body.theme-dark #pluginDetailsOverlay :is(h2,p),
+body.theme-dark #sectionOverlay :is(h2,p,.library-open,.library-unpin),
+body.theme-dark .history :is(button,span,small) { color:#f4f6f2 !important; }
+
+body.theme-dark .chat-pin-btn:hover,
+body.theme-dark .chat-more-btn:hover,
+body.theme-dark .chat-menu-option:hover { background:#30383d; }
+body:not(.theme-dark) .chat-pin-btn:hover,
+body:not(.theme-dark) .chat-more-btn:hover,
+body:not(.theme-dark) .chat-menu-option:hover { background:#e8eae5; }
+body.theme-dark .chat-menu,
+body.theme-dark .chat-rename-input { background:#22282c; border-color:#41494e; color:#f4f6f2; }
+body:not(.theme-dark) .chat-rename-input { background:#fff; color:#171a17; }
+body.theme-dark .rename-save { background:#d4d8ce; color:#171a17; }
+body.theme-dark .rename-cancel { background:#30383d; color:#f4f6f2; }
+
 </style>
 </head>
 <body>
