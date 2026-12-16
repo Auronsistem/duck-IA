@@ -15,7 +15,8 @@ function mockResponse() {
   };
 }
 
-async function main() {\n  const neuralRuntime = require('./neural-runtime');\n  assert.equal(neuralRuntime.loadRuntime(), null, 'El modelo neuronal debe permanecer apagado por defecto.');
+async function main() {
+  const neuralRuntime = require('./neural-runtime');\n  assert.equal(neuralRuntime.loadRuntime(), null, 'El modelo neuronal debe permanecer apagado por defecto.');
   const good = mockResponse();
   await handler({
     method: 'POST',
