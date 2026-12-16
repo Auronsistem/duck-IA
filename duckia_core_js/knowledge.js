@@ -40,6 +40,26 @@ function parseCorpus(source) {
   return documents;
 }
 
+const QUERY_SYNONYMS = {
+  ia: ['inteligencia', 'artificial'],
+  ordenador: ['computadora'],
+  pc: ['computadora'],
+  programar: ['programacion', 'algoritmo'],
+  codigo: ['programacion', 'programa'],
+  estudiar: ['aprender'],
+  naturaleza: ['ecosistemas', 'ambiente'],
+  medioambiental: ['ambiente', 'ecosistemas']
+};
+
+function expandQueryTerms(question) {
+  const original = terms(question);
+  const expanded = [];
+  for (const token of original) {
+    expanded.push(token, ...(QUERY_SYNONYMS[token] || []));
+  }
+  return [...new Set(expanded)];
+}
+
 function createKnowledgeBase(source) {
   const documents = parseCorpus(source);
   const documentFrequency = new Map();
@@ -50,7 +70,7 @@ function createKnowledgeBase(source) {
   }
 
   function search(question, limit = 2) {
-    const query = [...new Set(terms(question))];
+    const query = expandQueryTerms(question);
     if (!query.length || !documents.length) return [];
     const ranked = documents.map(doc => {
       const counts = new Map();
