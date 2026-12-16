@@ -1,9 +1,8 @@
-// DUCK-IA CORE — motor propio de consulta del conocimiento local.
-// Esta primera fase no llama a proveedores externos ni inventa respuestas.
-
+// DUCK-IA CORE — conocimiento local ampliado y consulta enciclopédica con fuentes.
 const fs = require('node:fs');
 const path = require('node:path');
 const { createKnowledgeBase } = require('../duckia_core_js/knowledge');
+const { searchWikipedia } = require('../duckia_core_js/wikipedia');
 
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 6000;
@@ -18,8 +17,7 @@ let knowledgeBase;
 function getKnowledgeBase() {
   if (knowledgeBase) return knowledgeBase;
   const corpusPath = path.join(__dirname, '..', 'data', 'corpus.txt');
-  const corpus = fs.readFileSync(corpusPath, 'utf8');
-  knowledgeBase = createKnowledgeBase(corpus);
+  knowledgeBase = createKnowledgeBase(fs.readFileSync(corpusPath, 'utf8'));
   return knowledgeBase;
 }
 
@@ -33,7 +31,6 @@ module.exports = async function handler(req, res) {
   if (typeof body === 'string') {
     try { body = JSON.parse(body); } catch { body = null; }
   }
-
   if (!body || !Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > MAX_MESSAGES) {
     return json(res, 400, { error: 'La conversación no tiene un formato válido.' });
   }
@@ -41,27 +38,59 @@ module.exports = async function handler(req, res) {
   const messages = [];
   for (const item of body.messages) {
     if (!item || !['user', 'assistant'].includes(item.role) ||
-        typeof item.content !== 'string' ||
-        item.content.length === 0 || item.content.length > MAX_MESSAGE_CHARS) {
+        typeof item.content !== 'string' || item.content.length === 0 ||
+        item.content.length > MAX_MESSAGE_CHARS) {
       return json(res, 400, { error: 'Uno de los mensajes no es válido.' });
     }
     messages.push({ role: item.role, content: item.content });
   }
-
   if (messages[messages.length - 1].role !== 'user') {
     return json(res, 400, { error: 'El último mensaje debe ser del usuario.' });
   }
 
+  const question = messages[messages.length - 1].content;
   try {
-    const result = getKnowledgeBase().answer(messages[messages.length - 1].content);
+    const local = getKnowledgeBase().answer(question);
+    if (local.found) {
+      return json(res, 200, {
+        answer: local.answer,
+        engine: 'DUCK-IA Knowledge v2',
+        source: local.source,
+        found: true
+      });
+    }
+
+    if (process.env.DUCKIA_DISABLE_WIKIPEDIA !== '1') {
+      try {
+        const encyclopedia = await searchWikipedia(question);
+        if (encyclopedia) {
+          const answer = 'Encontré una entrada relacionada en la enciclopedia abierta: ' +
+            encyclopedia.title + '.\n\n' + encyclopedia.summary +
+            '\n\nFuente: ' + encyclopedia.source + ' — ' + encyclopedia.title +
+            '\n' + encyclopedia.url +
+            '\n\nEs una fuente colaborativa; para decisiones importantes conviene contrastar la información.';
+          return json(res, 200, {
+            answer,
+            engine: 'DUCK-IA Knowledge v2 + búsqueda enciclopédica',
+            source: 'wikipedia-es',
+            sourceUrl: encyclopedia.url,
+            sourceTitle: encyclopedia.title,
+            found: true
+          });
+        }
+      } catch (error) {
+        console.warn('DUCK-IA: búsqueda enciclopédica no disponible:', error.message);
+      }
+    }
+
     return json(res, 200, {
-      answer: result.answer,
-      engine: 'DUCK-IA Knowledge v1',
-      source: result.source,
-      found: result.found
+      answer: 'Todavía no encuentro información suficiente en mi base propia. La consulta enciclopédica no está disponible ahora. Puedes probar con otra expresión o consultar una fuente especializada.',
+      engine: 'DUCK-IA Knowledge v2',
+      source: 'sin-coincidencia',
+      found: false
     });
   } catch (error) {
-    console.error('DUCK-IA local knowledge error:', error.message);
-    return json(res, 500, { error: 'El conocimiento local de DUCK-IA no está disponible ahora.' });
+    console.error('DUCK-IA knowledge error:', error.message);
+    return json(res, 500, { error: 'El conocimiento de DUCK-IA no está disponible ahora.' });
   }
 };
