@@ -64,6 +64,23 @@ async function main() {
   await handler({ method: 'GET' }, invalid);
   assert.equal(invalid.statusCode, 405);
 
+
+  const forbiddenOrigin = mockResponse();
+  await handler({
+    method: 'POST',
+    headers: { origin: 'https://attacker.example', host: 'duck-ia.vercel.app' },
+    body: { messages: [{ role: 'user', content: 'hola' }] }
+  }, forbiddenOrigin);
+  assert.equal(forbiddenOrigin.statusCode, 403);
+
+  const oversized = mockResponse();
+  await handler({
+    method: 'POST',
+    headers: { host: 'duck-ia.vercel.app' },
+    body: { messages: [{ role: 'user', content: 'x'.repeat(70000) }] }
+  }, oversized);
+  assert.equal(oversized.statusCode, 413);
+
   const { searchWikipedia } = require('./wikipedia');
   const mockFetch = async url => {
     const value = String(url);
