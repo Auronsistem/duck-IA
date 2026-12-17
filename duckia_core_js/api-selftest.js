@@ -130,6 +130,39 @@ async function main() {
   assert.equal(addition.body.source, 'arithmetic');
   assert.match(addition.body.answer, /8/);
 
+  const multiplicationSymbol = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Cuánto es 125 × 48?' }] }
+  }, multiplicationSymbol);
+  assert.equal(multiplicationSymbol.statusCode, 200);
+  assert.equal(multiplicationSymbol.body.source, 'arithmetic');
+  assert.match(multiplicationSymbol.body.answer, /6000/);
+
+  const multiplicationX = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Cuánto es 125 x 48?' }] }
+  }, multiplicationX);
+  assert.equal(multiplicationX.body.source, 'arithmetic');
+  assert.match(multiplicationX.body.answer, /6000/);
+
+  const multiplicationWord = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '125 por 48' }] }
+  }, multiplicationWord);
+  assert.equal(multiplicationWord.body.source, 'arithmetic');
+  assert.match(multiplicationWord.body.answer, /6000/);
+
+  const divisionSymbol = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '144 ÷ 12' }] }
+  }, divisionSymbol);
+  assert.equal(divisionSymbol.body.source, 'arithmetic');
+  assert.match(divisionSymbol.body.answer, /12/);
+
   const plainAddition = mockResponse();
   await handler({
     method: 'POST',
