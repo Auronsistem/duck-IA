@@ -14,12 +14,17 @@ async function main() {
     dModel: 16,
     numHeads: 4,
     ffDim: 32,
-    numLayers: 1
+    numLayers: 1,
+    seed: 77
   });
   const input = tf.tensor2d([[1, 2, 3, 4]], [1, 4], 'int32');
   const logits = model.forward(input);
   assert.deepEqual(logits.shape, [1, 4, 24]);
   const values = await model.predictNext([1, 2, 3, 4]);
+  const sameSeedModel = new DuckiaTransformer({ ...model.config });
+  const sameSeedValues = await sameSeedModel.predictNext([1, 2, 3, 4]);
+  assert.deepEqual(sameSeedValues, values, 'La misma semilla debe inicializar pesos reproducibles.');
+  sameSeedModel.dispose();
   assert.equal(values.length, 24);
   assert.ok(values.every(Number.isFinite));
   assert.ok(Math.abs(values.reduce((sum, value) => sum + value, 0) - 1) < 1e-4);
