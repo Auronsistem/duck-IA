@@ -372,7 +372,7 @@ module.exports = async function handler(req, res) {
     // su calidad no ha superado todavía las pruebas de coherencia.
 
     return json(res, 200, {
-      answer: 'Todavía no encuentro información suficiente en mi base propia. La consulta enciclopédica no está disponible ahora. Puedes probar con otra expresión o consultar una fuente especializada.',
+      answer: 'Lo siento, no reconozco esa frase.',
       engine: 'DUCK-IA Contextual Knowledge v3',
       source: 'sin-coincidencia',
       found: false,
