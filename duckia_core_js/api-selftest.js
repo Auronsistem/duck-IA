@@ -154,7 +154,7 @@ async function main() {
     body: { messages: [{ role: 'user', content: 'crea un sitio web' }] }
   }, websiteRequest);
   assert.equal(websiteRequest.statusCode, 200);
-  assert.equal(websiteRequest.body.source, 'dialogue-website-intent');
+  assert.equal(websiteRequest.body.source, 'reasoning-website-clarify');
   assert.match(websiteRequest.body.answer, /¿De qué será la página/);
 
   const parentheses = mockResponse();
