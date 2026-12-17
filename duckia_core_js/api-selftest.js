@@ -121,6 +121,24 @@ async function main() {
   assert.equal(addition.body.source, 'arithmetic');
   assert.match(addition.body.answer, /8/);
 
+  const plainAddition = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '4+4' }] }
+  }, plainAddition);
+  assert.equal(plainAddition.statusCode, 200);
+  assert.equal(plainAddition.body.source, 'arithmetic');
+  assert.match(plainAddition.body.answer, /8/);
+
+  const websiteRequest = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: 'crea un sitio web' }] }
+  }, websiteRequest);
+  assert.equal(websiteRequest.statusCode, 200);
+  assert.equal(websiteRequest.body.source, 'dialogue-website-intent');
+  assert.match(websiteRequest.body.answer, /¿De qué será la página/);
+
   const parentheses = mockResponse();
   await handler({
     method: 'POST',
