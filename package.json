@@ -1,0 +1,12 @@
+{
+  "name": "duck-ia-core",
+  "version": "0.24.0",
+  "private": true,
+  "description": "Núcleo neuronal experimental de Duck-IA en JavaScript",
+  "scripts": {
+    "test:transformer": "node duckia_core_js/transformer-selftest.js"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "4.22.0"
+  }
+}
