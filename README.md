@@ -108,3 +108,14 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Se añadió una prueba del motor para recuperar contenido nuevo y se desactiva la consulta remota durante el self-test.
 - Las fuentes se muestran como parte del contenido recuperado. La aprobación es una revisión editorial del proyecto, no una garantía absoluta de veracidad; conviene contrastar las fuentes.
 - Tras asignar el rol administrativo, cerrar sesión y volver a entrar con la cuenta principal de Google para que Supabase emita un JWT actualizado.
+
+
+## Etapa 23 — puerta de enlace de IA en Python
+
+- Se añadió `api/brain.py`, una función Python de Vercel que conecta DUCK-IA con un proveedor de inferencia compatible con el formato OpenAI Chat Completions.
+- La interfaz y el enrutamiento principal continúan en JavaScript; el servidor Node llama a la función Python de forma interna. La clave del proveedor nunca se envía al navegador.
+- El motor Python está desactivado por defecto. Si no está configurado o el proveedor falla, DUCK-IA conserva sus respuestas actuales.
+- Para activarlo, configura como variables de entorno privadas en Vercel: `DUCKIA_PYTHON_BRAIN_ENABLED=1`, `DUCKIA_INTERNAL_SECRET` (una clave aleatoria larga), `DUCKIA_LLM_API_KEY`, `DUCKIA_LLM_BASE_URL` (base HTTPS del proveedor, por ejemplo `https://api.example.com/v1`) y `DUCKIA_LLM_MODEL` (identificador exacto del modelo).
+- Las cuatro credenciales/configuraciones del proveedor son necesarias; no se deben guardar en GitHub ni en el código del navegador. La misma `DUCKIA_INTERNAL_SECRET` debe estar disponible para las funciones Node y Python del proyecto.
+- La función Python actúa como pasarela segura; **no ejecuta un modelo grande dentro de Vercel ni entrena uno desde cero**. La generación la realiza el proveedor configurado. El prototipo PyTorch local sigue siendo experimental y no se activa en producción.
+- Se añadieron pruebas Python con un proveedor simulado y una prueba Node para comprobar el enrutamiento sin consumir una API real.
