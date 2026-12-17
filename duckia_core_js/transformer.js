@@ -20,7 +20,8 @@ class DuckiaTransformer {
       dModel: config.dModel ?? 32,
       numHeads: config.numHeads ?? 4,
       ffDim: config.ffDim ?? 64,
-      numLayers: config.numLayers ?? 1
+      numLayers: config.numLayers ?? 1,
+      seed: config.seed ?? 1337
     };
     const c = this.config;
     assertInteger(c.vocabSize, 'vocabSize', 2, 20000);
@@ -33,7 +34,9 @@ class DuckiaTransformer {
       throw new Error('dModel debe ser divisible por numHeads.');
     }
 
+    assertInteger(c.seed, 'seed', 0, 2147483647);
     this.variables = [];
+    this.randomCounter = 0;
     this.tokenEmbedding = this.variable([c.vocabSize, c.dModel], 0.02);
     this.positionEmbedding = this.variable([c.sequenceLength, c.dModel], 0.02);
     this.blocks = Array.from({ length: c.numLayers }, () => this.createBlock());
@@ -44,8 +47,9 @@ class DuckiaTransformer {
   }
 
   variable(shape, scale = 0.02, constant = null) {
+    const seed = (this.config.seed + this.randomCounter++) >>> 0;
     const initial = constant === null
-      ? tf.randomNormal(shape, 0, scale)
+      ? tf.randomNormal(shape, 0, scale, 'float32', seed)
       : tf.fill(shape, constant);
     const result = tf.variable(initial);
     initial.dispose();
