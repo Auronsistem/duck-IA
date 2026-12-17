@@ -11,15 +11,13 @@ on:
       - 'data/corpus.txt'
       - 'data/knowledge_extra.txt'
       - 'api/chat.js'
-      - 'api/brain.py'
-      - 'duckia_core/test_python_brain.py'
+      - 'package.json'
+      - 'package.json'
       - '.github/workflows/duckia-core-test.yml'
   pull_request:
     paths:
       - 'duckia_core_js/**'
       - 'api/chat.js'
-      - 'api/brain.py'
-      - 'duckia_core/test_python_brain.py'
       - 'data/corpus.txt'
       - '.github/workflows/duckia-core-test.yml'
 
@@ -36,12 +34,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Test the Python language model gateway
-        run: python -m unittest discover -s duckia_core -p 'test_*.py'
+      - name: Install JavaScript neural runtime
+        run: npm install --no-audit --no-fund
+      - name: Test the JavaScript Transformer
+        run: node duckia_core_js/transformer-selftest.js
       - name: Check DUCK-IA page JavaScript syntax
         run: node duckia_core_js/check-inline-syntax.js
       - name: Run DUCKIA core self-tests
