@@ -5,6 +5,7 @@
 const WORD_RE = /[\p{L}\p{M}]+/gu;
 const COMMON_CORRECTIONS = new Map([
   ['velta', 'vuelta'],
+  ['compulador', 'compilador'],
   ['qeu', 'que'],
   ['ke', 'que'],
   ['kiero', 'quiero'],
