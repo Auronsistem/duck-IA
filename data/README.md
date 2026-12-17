@@ -10,7 +10,7 @@ Desde la raíz del repositorio ejecuta:
 node duckia_core_js/prepare-corpus.js
 ```
 
-El programa combina `corpus.txt` y `knowledge_extra.txt`, normaliza espacios y elimina párrafos exactamente repetidos (ignorando mayúsculas y minúsculas). El resultado se guarda en `prepared_corpus.txt`.
+El programa lee `sources.json`, exige que cada archivo esté aprobado y tenga título, autoría y licencia, normaliza espacios y elimina párrafos exactamente repetidos. Genera `prepared_corpus.txt` y `prepared_corpus.txt.manifest.json`, con hashes SHA-256 y estadísticas por fuente.
 
 Para preparar otros archivos de texto:
 
@@ -24,7 +24,7 @@ node duckia_core_js/prepare-corpus.js --sources data/archivo1.txt data/archivo2.
 node duckia_core_js/train-transformer.js --data data/prepared_corpus.txt --steps 1000 --sequence-length 32 --d-model 32 --heads 4 --layers 1
 ```
 
-El entrenamiento guarda un checkpoint JSON y el tokenizador en las rutas configuradas con `--out` y `--tokenizer-out`. Evalúa después con `node duckia_core_js/evaluate-transformer.js` usando un conjunto reservado.
+El entrenamiento guarda un checkpoint JSON y el tokenizador en las rutas configuradas con `--out` y `--tokenizer-out`. Ejemplo:\n\n```bash\nnode duckia_core_js/train-transformer.js --data data/prepared_corpus.txt --steps 1000 --sequence-length 32 --d-model 32 --heads 4 --layers 1 --out checkpoints/duckia-transformer.json --tokenizer-out checkpoints/duckia-tokenizer.json\nnode duckia_core_js/evaluate-transformer.js --data data/prepared_corpus.txt --model checkpoints/duckia-transformer.json --tokenizer checkpoints/duckia-tokenizer.json\n```
 
 ## Criterios de calidad
 
