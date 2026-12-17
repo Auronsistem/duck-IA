@@ -92,6 +92,23 @@ async function main() {
   assert.match(good.body.answer, /numerador|denominador/i);
   assert.equal(good.body.contextUsed, false);
 
+  const technicalTerm = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Qué es la entropía?' }] }
+  }, technicalTerm);
+  assert.equal(technicalTerm.statusCode, 200);
+  assert.equal(technicalTerm.body.found, true, 'La API debe recuperar definiciones del vocabulario técnico.');
+  assert.match(technicalTerm.body.answer, /entropía|termodinámica/i);
+
+  const programmingTerm = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Qué es un compilador?' }] }
+  }, programmingTerm);
+  assert.equal(programmingTerm.body.found, true);
+  assert.match(programmingTerm.body.answer, /compilador|código fuente/i);
+
   const expanded = mockResponse();
   await handler({
     method: 'POST',
