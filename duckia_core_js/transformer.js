@@ -168,8 +168,9 @@ class DuckiaTransformer {
     try {
       ({ value, grads } = tf.variableGrads(() => tf.tidy(() => {
         const logits = this.forward(x);
-        const labels = tf.oneHot(y, vocabSize);
-        return tf.mean(tf.losses.softmaxCrossEntropy(labels, logits));
+        const labels = tf.reshape(tf.oneHot(y, vocabSize), [-1, vocabSize]);
+        const flatLogits = tf.reshape(logits, [-1, vocabSize]);
+        return tf.mean(tf.losses.softmaxCrossEntropy(labels, flatLogits));
       }), this.variables));
       const loss = value.dataSync()[0];
       optimizer.applyGradients(grads);
