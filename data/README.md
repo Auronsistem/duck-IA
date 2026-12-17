@@ -21,10 +21,10 @@ node duckia_core_js/prepare-corpus.js --sources data/archivo1.txt data/archivo2.
 ## Entrenar con el corpus preparado
 
 ```bash
-node duckia_core_js/train.js --data data/prepared_corpus.txt
+node duckia_core_js/train-transformer.js --data data/prepared_corpus.txt --steps 1000 --sequence-length 32 --d-model 32 --heads 4 --layers 1
 ```
 
-El entrenamiento guarda el checkpoint y el tokenizador en `duckia_core_js/`.
+El entrenamiento guarda un checkpoint JSON y el tokenizador en las rutas configuradas con `--out` y `--tokenizer-out`. Evalúa después con `node duckia_core_js/evaluate-transformer.js` usando un conjunto reservado.
 
 ## Criterios de calidad
 
@@ -34,4 +34,4 @@ El entrenamiento guarda el checkpoint y el tokenizador en `duckia_core_js/`.
 - Revisa exactitud, actualidad, sesgos y duplicados antes de entrenar.
 - La eliminación de duplicados y la pérdida de validación no garantizan que el modelo aprenda hechos correctos.
 
-El modelo actual predice caracteres a partir de un corpus pequeño. Este conjunto de datos sirve para experimentación y aprendizaje, no para afirmar que DUCK-IA ya sea un modelo conversacional avanzado.
+El Transformer actual es pequeño y se entrena con un corpus limitado. Sirve para validar la arquitectura y el flujo de entrenamiento; todavía no es un modelo conversacional avanzado y no se conecta al chat público.
