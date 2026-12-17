@@ -59,7 +59,7 @@ jobs:
       - name: Save trained model artifact
         uses: actions/upload-artifact@v4
         with:
-          name: duckia-neural-model
+          name: duckia-js-models
           path: |
             /tmp/duckia-checkpoint.json
             /tmp/duckia-tokenizer.json
