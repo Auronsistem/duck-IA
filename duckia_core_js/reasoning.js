@@ -4,9 +4,9 @@
 // Reglas explícitas y generadores deterministas: no se presenta como un LLM.
 function normalize(value) {
   return String(value || '').normalize('NFD')
-    .replace(/[\\u0300-\\u036f]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
-    .replace(/\\s+/g, ' ')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
@@ -18,7 +18,7 @@ function escapeHtml(value) {
 
 function extractWebsiteTopic(input) {
   const original = String(input || '').trim();
-  const match = original.match(/\\b(?:para|de|sobre)\\s+(.+)$/i);
+  const match = original.match(/\b(?:para|de|sobre)\s+(.+)$/i);
   if (!match) return '';
   return match[1].replace(/[.!?]+$/g, '').trim().slice(0, 90);
 }
@@ -61,8 +61,8 @@ function buildWebsite(topic) {
 
 function respondToReasoning(input) {
   const normalized = normalize(input);
-  if (!/\\b(?:crea|crear|haz|hacer|construye|construir|diseña|disena)\\b/.test(normalized) ||
-      !/\\b(?:sitio web|pagina web|pagina|web)\\b/.test(normalized)) return null;
+  if (!/\b(?:crea|crear|haz|hacer|construye|construir|diseña|disena)\b/.test(normalized) ||
+      !/\b(?:sitio web|pagina web|pagina|web)\b/.test(normalized)) return null;
 
   const topic = extractWebsiteTopic(input);
   if (!topic) {
@@ -74,7 +74,7 @@ function respondToReasoning(input) {
   }
 
   return {
-    answer: 'Preparé una plantilla inicial para **' + topic.replace(/[<>]/g, '') + '**. Copia este código en un archivo llamado `index.html` y ábrelo en tu navegador. Puedes cambiar los textos, colores y datos de contacto.\\n\\n```html\\n' + buildWebsite(topic) + '\\n```',
+    answer: 'Preparé una plantilla inicial para **' + topic.replace(/[<>]/g, '') + '**. Copia este código en un archivo llamado `index.html` y ábrelo en tu navegador. Puedes cambiar los textos, colores y datos de contacto.\n\n```html\n' + buildWebsite(topic) + '\n```',
     engine: 'DUCK-IA Reasoning Core v1 — generador de plantillas',
     source: 'reasoning-website-generated',
     found: true
