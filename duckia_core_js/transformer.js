@@ -158,19 +158,31 @@ class DuckiaTransformer {
   }
 
   async trainStep(inputIds, targetIds, optimizer) {
-    if (!Array.isArray(inputIds) || !Array.isArray(targetIds) ||
-        inputIds.length !== targetIds.length || inputIds.length < 1 ||
-        inputIds.length > this.config.sequenceLength) {
-      throw new Error('El lote de entrenamiento no tiene dimensiones válidas.');
+    return this.trainBatch([inputIds], [targetIds], optimizer);
+  }
+
+  async trainBatch(inputBatch, targetBatch, optimizer) {
+    if (!Array.isArray(inputBatch) || !Array.isArray(targetBatch) ||
+        inputBatch.length < 1 || inputBatch.length > 64 ||
+        inputBatch.length !== targetBatch.length) {
+      throw new Error('El lote debe contener entre 1 y 64 secuencias de entrada y objetivo.');
+    }
+    const sequenceLength = inputBatch[0]?.length;
+    if (!Number.isInteger(sequenceLength) || sequenceLength < 1 ||
+        sequenceLength > this.config.sequenceLength ||
+        inputBatch.some(row => !Array.isArray(row) || row.length !== sequenceLength) ||
+        targetBatch.some(row => !Array.isArray(row) || row.length !== sequenceLength)) {
+      throw new Error('Las secuencias del lote deben tener la misma longitud y respetar el contexto máximo.');
     }
     const vocabSize = this.config.vocabSize;
-    const invalid = [...inputIds, ...targetIds].some(
+    const invalid = [...inputBatch.flat(), ...targetBatch.flat()].some(
       id => !Number.isInteger(id) || id < 0 || id >= vocabSize
     );
     if (invalid) throw new Error('El lote contiene tokens fuera del vocabulario.');
 
-    const x = tf.tensor2d([inputIds], [1, inputIds.length], 'int32');
-    const y = tf.tensor2d([targetIds], [1, targetIds.length], 'int32');
+    const batchSize = inputBatch.length;
+    const x = tf.tensor2d(inputBatch, [batchSize, sequenceLength], 'int32');
+    const y = tf.tensor2d(targetBatch, [batchSize, sequenceLength], 'int32');
     let value, grads;
     try {
       ({ value, grads } = tf.variableGrads(() => tf.tidy(() => {
