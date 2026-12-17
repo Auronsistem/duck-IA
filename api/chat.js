@@ -6,6 +6,7 @@ const { contextualizeQuestion } = require('../duckia_core_js/context');
 const { respondToIntent } = require('../duckia_core_js/dialogue');
 const { respondToReasoning } = require('../duckia_core_js/reasoning');
 const { searchWikipedia, searchOpenAlex } = require('../duckia_core_js/wikipedia');
+const { createSpellChecker } = require('../duckia_core_js/spellcheck');
 
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 6000;
@@ -62,6 +63,27 @@ const KNOWLEDGE_CACHE_MS = 60 * 1000;
 let knowledgeBase;
 let knowledgeBaseLoadedAt = 0;
 let knowledgeBasePromise = null;
+
+const spellSource = [
+  'data/corpus.txt',
+  'data/knowledge_extra.txt',
+  'data/vocabulary_technical_es.txt',
+  'data/dialogue_training_es.txt'
+].map(file => {
+  try { return fs.readFileSync(path.join(__dirname, '..', file), 'utf8'); }
+  catch { return ''; }
+}).join('\n');
+const spellChecker = createSpellChecker(spellSource);
+
+function applyCorrectionNotice(payload, corrections) {
+  if (!corrections?.length || typeof payload?.answer !== 'string') return payload;
+  const note = corrections.map(item => '«' + item.from + '» como «' + item.to + '»').join(', ');
+  return {
+    ...payload,
+    answer: 'Interpreté ' + note + ' por el contexto.\n\n' + payload.answer,
+    corrections
+  };
+}
 
 async function getKnowledgeBase() {
   if (knowledgeBase && Date.now() - knowledgeBaseLoadedAt < KNOWLEDGE_CACHE_MS) return knowledgeBase;
@@ -246,39 +268,48 @@ module.exports = async function handler(req, res) {
     return json(res, 400, { error: 'El último mensaje debe ser del usuario.' });
   }
 
+  const lastMessage = messages[messages.length - 1];
+  const hasAttachments = lastMessage.content.includes('\n\n[CONTEXTO DE ARCHIVOS ADJUNTOS]\n');
+  const spelling = hasAttachments
+    ? { text: lastMessage.content, corrections: [] }
+    : spellChecker.correct(lastMessage.content);
+  const workingMessages = messages.slice();
+  workingMessages[workingMessages.length - 1] = { ...lastMessage, content: spelling.text };
+  const question = spelling.text;
+
   // Prioridad 1: resolver matemáticas antes de cualquier respuesta conversacional.
   // Así una intención de diálogo nunca puede interceptar una operación válida.
-  const arithmeticResult = evaluateArithmeticQuestion(messages[messages.length - 1].content);
+  const arithmeticResult = evaluateArithmeticQuestion(question);
   if (arithmeticResult !== null) {
-    return json(res, 200, {
+    return json(res, 200, applyCorrectionNotice({
       answer: 'El resultado es **' + String(arithmeticResult) + '**.',
       engine: 'DUCK-IA Math — calculadora segura',
       source: 'arithmetic',
       found: true,
       contextUsed: false
-    });
+    }, spelling.corrections));
   }
 
-  const reasoningAnswer = respondToReasoning(messages[messages.length - 1].content);
-  if (reasoningAnswer) return json(res, 200, reasoningAnswer);
+  const reasoningAnswer = respondToReasoning(question);
+  if (reasoningAnswer) return json(res, 200, applyCorrectionNotice(reasoningAnswer, spelling.corrections));
 
-  const dialogueAnswer = respondToIntent(messages[messages.length - 1].content, messages.slice(0, -1));
-  if (dialogueAnswer) return json(res, 200, { ...dialogueAnswer, engine: 'DUCK-IA Dialogue Core v2', contextUsed: false });
+  const dialogueAnswer = respondToIntent(question, messages.slice(0, -1));
+  if (dialogueAnswer) return json(res, 200, applyCorrectionNotice({ ...dialogueAnswer, engine: 'DUCK-IA Dialogue Core v2', contextUsed: false }, spelling.corrections));
 
-  const attachmentAnswer = answerFromAttachments(messages[messages.length - 1].content);
+  const attachmentAnswer = answerFromAttachments(lastMessage.content);
   if (attachmentAnswer) return json(res, 200, attachmentAnswer);
-  const resolved = contextualizeQuestion(messages);
+  const resolved = contextualizeQuestion(workingMessages);
   const question = resolved.question;
   try {
     const local = (await getKnowledgeBase()).answer(question);
     if (local.found) {
-      return json(res, 200, {
+      return json(res, 200, applyCorrectionNotice({
         answer: local.answer,
         engine: 'DUCK-IA Contextual Knowledge v3',
         source: local.source,
         found: true,
         contextUsed: resolved.contextUsed
-      });
+      }, spelling.corrections));
     }
 
 
@@ -295,7 +326,7 @@ module.exports = async function handler(req, res) {
           const answer = 'Encontré una publicación en el catálogo académico OpenAlex:\n\n' +
             academic.title + '\n\n' + details + '\n\nFuente: OpenAlex\n' + academic.url +
             '\n\nEste registro ayuda a localizar investigación; revisa el artículo original y su metodología antes de sacar conclusiones.';
-          return json(res, 200, {
+          return json(res, 200, applyCorrectionNotice({
             answer,
             engine: 'DUCK-IA Contextual Knowledge v4 + búsqueda académica',
             source: 'openalex',
@@ -304,7 +335,7 @@ module.exports = async function handler(req, res) {
             sourceYear: academic.year,
             found: true,
             contextUsed: resolved.contextUsed
-          });
+          }, spelling.corrections));
         }
       } catch (error) {
         console.warn('DUCK-IA: búsqueda académica no disponible:', error.message);
@@ -320,7 +351,7 @@ module.exports = async function handler(req, res) {
             '\n\nFuente: ' + encyclopedia.source + ' — ' + encyclopedia.title +
             '\n' + encyclopedia.url +
             '\n\nEs una fuente colaborativa; para decisiones importantes conviene contrastar la información.';
-          return json(res, 200, {
+          return json(res, 200, applyCorrectionNotice({
             answer,
             engine: 'DUCK-IA Contextual Knowledge v3 + búsqueda enciclopédica',
             source: 'wikipedia-es',
@@ -328,7 +359,7 @@ module.exports = async function handler(req, res) {
             sourceTitle: encyclopedia.title,
             found: true,
             contextUsed: resolved.contextUsed
-          });
+          }, spelling.corrections));
         }
       } catch (error) {
         console.warn('DUCK-IA: búsqueda enciclopédica no disponible:', error.message);
