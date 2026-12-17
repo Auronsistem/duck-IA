@@ -107,9 +107,15 @@ async function getKnowledgeBase() {
 function evaluateArithmeticQuestion(input) {
   let expression = normalizeSearchText(input)
     .replace(/[¿?=]/g, ' ')
-    .replace(/\b(cuanto es|cuanto da|cuanto seria|calcula|calcular|resuelve|resultado de|operacion de)\b/g, ' ')
-    .replace(/\s+/g, '');
-  if (!expression || expression.length > 80 || !/^[0-9+\-*/().,]+$/.test(expression)) return null;
+    .replace(/\\b(cuanto es|cuanto da|cuanto seria|calcula|calcular|resuelve|resultado de|operacion de)\\b/g, ' ')
+    // Acepta símbolos y expresiones habituales de multiplicación/división.
+    .replace(/[×✕]/g, '*')
+    .replace(/[÷]/g, '/')
+    .replace(/\\bpor\\b/g, '*')
+    .replace(/\\bentre\\b/g, '/')
+    .replace(/(\\d)\\s*x\\s*(\\d)/g, '$1*$2')
+    .replace(/\\s+/g, '');
+  if (!expression || expression.length > 80 || !/^[0-9+*/().,-]+$/.test(expression)) return null;
   expression = expression.replace(/,/g, '.');
   let index = 0;
   function parseExpression() {
