@@ -69,8 +69,10 @@ async function getKnowledgeBase() {
   knowledgeBasePromise = (async () => {
     const corpusPath = path.join(__dirname, '..', 'data', 'corpus.txt');
     const extraPath = path.join(__dirname, '..', 'data', 'knowledge_extra.txt');
+    const lexiconPath = path.join(__dirname, '..', 'data', 'vocabulary_technical_es.txt');
     const corpus = fs.readFileSync(corpusPath, 'utf8');
     const extra = fs.existsSync(extraPath) ? fs.readFileSync(extraPath, 'utf8') : '';
+    const lexicon = fs.existsSync(lexiconPath) ? fs.readFileSync(lexiconPath, 'utf8') : '';
     let approvedText = '';
     if (process.env.DUCKIA_DISABLE_REMOTE_KNOWLEDGE !== '1') {
       try {
@@ -93,7 +95,7 @@ async function getKnowledgeBase() {
         console.warn('DUCK-IA: biblioteca aprobada no disponible; se usará el corpus local:', error.message);
       }
     }
-    knowledgeBase = createKnowledgeBase(corpus + '\n\n' + extra + '\n\n' + approvedText);
+    knowledgeBase = createKnowledgeBase(corpus + '\n\n' + extra + '\n\n' + lexicon + '\n\n' + approvedText);
     knowledgeBaseLoadedAt = Date.now();
     return knowledgeBase;
   })();
