@@ -113,7 +113,7 @@ function evaluateArithmeticQuestion(input) {
     .replace(/[÷]/g, '/')
     .replace(/\\bpor\\b/g, '*')
     .replace(/\\bentre\\b/g, '/')
-    .replace(/(\\d)\\s*x\\s*(?=\\d)/g, '$1*$2')
+    .replace(/(\\d)\\s*x\\s*(\\d)/g, '$1*$2')
     .replace(/\\s+/g, '');
   if (!expression || expression.length > 80 || !/^[0-9+\\-*/().,]+$/.test(expression)) return null;
   expression = expression.replace(/,/g, '.');
