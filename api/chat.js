@@ -115,7 +115,7 @@ function evaluateArithmeticQuestion(input) {
     .replace(/\\bentre\\b/g, '/')
     .replace(/(\\d)\\s*x\\s*(\\d)/g, '$1*$2')
     .replace(/\\s+/g, '');
-  if (!expression || expression.length > 80 || !/^[0-9+\\-*/().,]+$/.test(expression)) return null;
+  if (!expression || expression.length > 80 || !/^[0-9+*/().,-]+$/.test(expression)) return null;
   expression = expression.replace(/,/g, '.');
   let index = 0;
   function parseExpression() {
