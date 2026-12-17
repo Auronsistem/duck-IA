@@ -32,6 +32,38 @@
       "license": "Contenido original del proyecto",
       "sourceUrl": "",
       "approved": true
+    },
+    {
+      "file": "data/knowledge_language_es.txt",
+      "title": "Lenguaje, lingüística y comunicación en español",
+      "author": "Equipo Duck-IA (contenido original)",
+      "license": "Contenido original del proyecto; redactado para Duck-IA",
+      "sourceUrl": "",
+      "approved": true
+    },
+    {
+      "file": "data/knowledge_software_es.txt",
+      "title": "Informática, programación y sistemas",
+      "author": "Equipo Duck-IA (contenido original)",
+      "license": "Contenido original del proyecto; redactado para Duck-IA",
+      "sourceUrl": "",
+      "approved": true
+    },
+    {
+      "file": "data/knowledge_math_es.txt",
+      "title": "Matemáticas, lógica y estadística",
+      "author": "Equipo Duck-IA (contenido original)",
+      "license": "Contenido original del proyecto; redactado para Duck-IA",
+      "sourceUrl": "",
+      "approved": true
+    },
+    {
+      "file": "data/knowledge_society_es.txt",
+      "title": "Historia, geografía, economía y sociedad",
+      "author": "Equipo Duck-IA (contenido original)",
+      "license": "Contenido original del proyecto; redactado para Duck-IA",
+      "sourceUrl": "",
+      "approved": true
     }
   ]
 }
