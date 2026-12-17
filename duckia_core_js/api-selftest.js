@@ -92,6 +92,17 @@ async function main() {
   assert.match(good.body.answer, /numerador|denominador/i);
   assert.equal(good.body.contextUsed, false);
 
+  const correctedTechnicalTerm = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '¿Qué es un compulador?' }] }
+  }, correctedTechnicalTerm);
+  assert.equal(correctedTechnicalTerm.statusCode, 200);
+  assert.equal(correctedTechnicalTerm.body.found, true);
+  assert.equal(correctedTechnicalTerm.body.corrections[0].from, 'compulador');
+  assert.equal(correctedTechnicalTerm.body.corrections[0].to, 'compilador');
+  assert.match(correctedTechnicalTerm.body.answer, /Interpreté/);
+
   const technicalTerm = mockResponse();
   await handler({
     method: 'POST',
