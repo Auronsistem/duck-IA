@@ -67,6 +67,10 @@ let knowledgeBasePromise = null;
 const spellSource = [
   'data/corpus.txt',
   'data/knowledge_extra.txt',
+  'data/knowledge_language_es.txt',
+  'data/knowledge_software_es.txt',
+  'data/knowledge_math_es.txt',
+  'data/knowledge_society_es.txt',
   'data/vocabulary_technical_es.txt',
   'data/dialogue_training_es.txt'
 ].map(file => {
@@ -91,9 +95,19 @@ async function getKnowledgeBase() {
   knowledgeBasePromise = (async () => {
     const corpusPath = path.join(__dirname, '..', 'data', 'corpus.txt');
     const extraPath = path.join(__dirname, '..', 'data', 'knowledge_extra.txt');
+    const knowledgeFiles = [
+      'knowledge_language_es.txt',
+      'knowledge_software_es.txt',
+      'knowledge_math_es.txt',
+      'knowledge_society_es.txt'
+    ];
     const lexiconPath = path.join(__dirname, '..', 'data', 'vocabulary_technical_es.txt');
     const corpus = fs.readFileSync(corpusPath, 'utf8');
     const extra = fs.existsSync(extraPath) ? fs.readFileSync(extraPath, 'utf8') : '';
+    const expanded = knowledgeFiles.map(file => {
+      const fullPath = path.join(__dirname, '..', 'data', file);
+      return fs.existsSync(fullPath) ? fs.readFileSync(fullPath, 'utf8') : '';
+    }).join('\\n\\n');
     const lexicon = fs.existsSync(lexiconPath) ? fs.readFileSync(lexiconPath, 'utf8') : '';
     let approvedText = '';
     if (process.env.DUCKIA_DISABLE_REMOTE_KNOWLEDGE !== '1') {
