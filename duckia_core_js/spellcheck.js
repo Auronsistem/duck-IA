@@ -20,10 +20,10 @@ const COMMON_CORRECTIONS = new Map([
   ['ke', 'que'],
   ['kiero', 'quiero'],
   ['porq', 'porque'],
-  ['tecnolgia', 'tecnologia'],
-  ['matematca', 'matematica'],
+  ['tecnolgia', 'tecnología'],
+  ['matematca', 'matemática'],
   ['conocimineto', 'conocimiento'],
-  ['comunicacionn', 'comunicacion']
+  ['comunicacionn', 'comunicación']
 ]);
 
 function normalizeWord(value) {
