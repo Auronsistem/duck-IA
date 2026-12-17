@@ -54,7 +54,10 @@ class DuckiaTransformer {
   }
 
   dense(input, weight, bias) {
-    return tf.add(tf.matMul(input, weight), bias);
+    const shape = input.shape;
+    const flattened = tf.reshape(input, [-1, shape[shape.length - 1]]);
+    const projected = tf.add(tf.matMul(flattened, weight), bias);
+    return tf.reshape(projected, [...shape.slice(0, -1), bias.shape[0]]);
   }
 
   createBlock() {
@@ -191,10 +194,12 @@ class DuckiaTransformer {
     const ids = inputIds.slice(-this.config.sequenceLength);
     const tensor = tf.tensor2d([ids], [1, ids.length], 'int32');
     try {
-      const logits = this.forward(tensor);
-      const last = tf.slice(logits, [0, ids.length - 1, 0], [1, 1, this.config.vocabSize]);
-      const probabilities = tf.softmax(tf.squeeze(last, [0, 1]));
-      return Array.from(probabilities.dataSync());
+      return tf.tidy(() => {
+        const logits = this.forward(tensor);
+        const last = tf.slice(logits, [0, ids.length - 1, 0], [1, 1, this.config.vocabSize]);
+        const probabilities = tf.softmax(tf.squeeze(last, [0, 1]));
+        return Array.from(probabilities.dataSync());
+      });
     } finally {
       tensor.dispose();
     }
