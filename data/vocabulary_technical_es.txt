@@ -1,0 +1,142 @@
+VOCABULARIO TÉCNICO EN ESPAÑOL — DUCK-IA
+Material educativo original. Las definiciones son introductorias y deben ampliarse con fuentes especializadas cuando se requiera precisión profesional.
+
+CIENCIA Y FÍSICA
+Entropía: magnitud que, en termodinámica, describe la dispersión de la energía y el número de configuraciones microscópicas compatibles con un estado. En teoría de la información también mide incertidumbre de una distribución.
+Entalpía: función termodinámica que combina la energía interna de un sistema con el producto de su presión y volumen. Se usa para estudiar el calor intercambiado en procesos a presión constante.
+Isótopo: variante de un elemento químico cuyos átomos tienen igual número de protones y diferente número de neutrones. Algunos isótopos son estables y otros radiactivos.
+Isómero: compuesto que comparte fórmula molecular con otro, pero presenta una estructura o disposición espacial distinta. Los isómeros pueden tener propiedades diferentes.
+Catalizador: sustancia que modifica la velocidad de una reacción química al ofrecer una ruta de reacción alternativa y que se regenera al final del proceso.
+Estequiometría: estudio de las relaciones cuantitativas entre reactivos y productos en una reacción química, basado en la conservación de la materia.
+Electronegatividad: tendencia de un átomo enlazado a atraer hacia sí los electrones compartidos. Influye en la polaridad de los enlaces químicos.
+Polaridad molecular: distribución desigual de carga eléctrica en una molécula. Depende de la polaridad de sus enlaces y de su geometría.
+Cuanto: unidad discreta mínima de una magnitud física en un modelo cuántico determinado. El término aparece en expresiones como cuanto de energía.
+Superposición cuántica: principio según el cual un sistema cuántico puede describirse mediante una combinación lineal de estados posibles hasta que una medición establece un resultado.
+Entrelazamiento cuántico: correlación entre sistemas cuánticos que no puede explicarse mediante una descripción clásica separada de cada sistema.
+Decoherencia: proceso por el que las interacciones con el entorno hacen que se pierdan las interferencias observables entre componentes de una superposición cuántica.
+Relatividad: conjunto de teorías físicas que describen cómo se relacionan espacio, tiempo, movimiento y gravedad. La relatividad especial y la general tienen ámbitos distintos.
+Tensor: objeto matemático que generaliza escalares, vectores y matrices, y cuyas componentes siguen reglas de transformación definidas.
+Vector: elemento matemático que posee componentes y puede representar magnitud y dirección. En álgebra lineal se define como un elemento de un espacio vectorial.
+Escalar: cantidad representada por un solo valor numérico, sin dirección asociada, dentro de un sistema de unidades.
+Aceleración: variación de la velocidad respecto del tiempo. Puede cambiar la rapidez, la dirección del movimiento o ambas.
+Momento angular: magnitud física asociada a la rotación, relacionada con la posición, el momento lineal y el producto vectorial entre ambos.
+Resonancia: respuesta de gran amplitud de un sistema cuando una excitación externa se aproxima a una de sus frecuencias naturales.
+Difracción: desviación y expansión de una onda al atravesar una abertura o bordear un obstáculo, especialmente notable cuando sus dimensiones son comparables con la longitud de onda.
+Interferencia: combinación de ondas que puede producir refuerzo o cancelación parcial según sus fases y amplitudes.
+Espectro electromagnético: conjunto de todas las frecuencias o longitudes de onda de la radiación electromagnética, desde ondas de radio hasta rayos gamma.
+Fotón: cuanto de radiación electromagnética. Transporta energía y momento, y no tiene masa en reposo.
+Semiconductor: material cuya conductividad eléctrica puede controlarse mediante temperatura, luz, campos eléctricos o dopaje.
+Superconductividad: fenómeno en el que ciertos materiales presentan resistencia eléctrica nula y otras propiedades cuánticas bajo condiciones específicas.
+Viscosidad: medida de la resistencia interna de un fluido a deformarse o fluir. Depende de la temperatura y de la composición.
+Capilaridad: fenómeno por el que un líquido asciende o desciende en espacios estrechos debido a la tensión superficial y a las interacciones con las paredes.
+
+BIOLOGÍA Y MEDICINA GENERAL
+Homeostasis: capacidad de un organismo o sistema biológico para mantener condiciones internas relativamente estables mediante mecanismos de regulación.
+Metabolismo: conjunto de reacciones químicas celulares que transforman materia y energía. Incluye procesos de síntesis y degradación.
+Catabolismo: parte del metabolismo que descompone moléculas y suele liberar energía aprovechable por la célula.
+Anabolismo: parte del metabolismo que construye moléculas complejas a partir de componentes más simples y requiere energía.
+Enzima: biomolécula, normalmente una proteína, que acelera una reacción química al reducir su energía de activación sin consumirse en el proceso.
+Genoma: conjunto completo del material genético de un organismo o de una célula, incluyendo genes y regiones no codificantes.
+Epigenética: estudio de cambios heredables o persistentes en la actividad de los genes que no implican cambiar la secuencia del ADN.
+Mutación: cambio en la secuencia del material genético. Sus efectos dependen del lugar, el tipo de cambio y el contexto biológico.
+Alelo: una de las versiones alternativas que puede presentar un gen en una posición determinada del genoma.
+Fenotipo: conjunto de características observables de un organismo, resultado de la interacción entre su genotipo y el ambiente.
+Genotipo: composición genética de un organismo o conjunto de variantes genéticas que posee.
+Homeotermia: capacidad de mantener la temperatura corporal dentro de un intervalo relativamente estable, aunque cambie la temperatura ambiental.
+Osmosis: movimiento neto de agua a través de una membrana semipermeable debido a diferencias en el potencial químico del agua.
+Difusión: movimiento neto de partículas desde regiones de mayor concentración hacia regiones de menor concentración, debido al movimiento térmico.
+Biodiversidad: variedad de vida en distintos niveles, incluidos genes, especies y ecosistemas.
+Simbiosis: asociación estrecha y duradera entre organismos de especies distintas. Sus efectos pueden ser beneficiosos, perjudiciales o neutros según la relación.
+Mutualismo: interacción ecológica en la que ambas especies participantes obtienen un beneficio.
+Parasitismo: relación biológica en la que un organismo obtiene recursos de otro y causa un efecto perjudicial al hospedador.
+Selección natural: proceso evolutivo por el que variantes heredables que favorecen la reproducción tienden a aumentar su frecuencia en una población.
+Deriva genética: cambio aleatorio en la frecuencia de variantes genéticas de una población, especialmente importante en poblaciones pequeñas.
+Especiación: proceso evolutivo por el que una población origina linajes que llegan a constituir especies diferentes.
+Microbioma: conjunto de microorganismos que habitan un ambiente determinado y sus interacciones con ese entorno.
+Antígeno: sustancia o estructura que puede ser reconocida por componentes del sistema inmunitario y desencadenar una respuesta específica.
+Anticuerpo: proteína producida por células del sistema inmunitario que reconoce un antígeno concreto y participa en la defensa del organismo.
+Neurotransmisor: mensajero químico liberado por neuronas que transmite señales a otras células a través de una sinapsis.
+Plasticidad neuronal: capacidad del sistema nervioso para modificar la fuerza o la organización de sus conexiones en respuesta a experiencia, aprendizaje o lesión.
+Sinapsis: zona funcional de comunicación entre una neurona y otra célula, mediante señales químicas o eléctricas.
+Anatomía: disciplina que estudia la estructura y organización de los seres vivos y las relaciones entre sus partes.
+Fisiología: disciplina que estudia cómo funcionan los órganos, tejidos, células y sistemas de los seres vivos.
+
+MATEMÁTICAS Y ESTADÍSTICA
+Derivada: medida de la tasa instantánea de cambio de una función respecto de una variable. Geométricamente corresponde a la pendiente de la recta tangente.
+Integral: operación matemática que acumula cantidades y puede representar áreas, volúmenes o magnitudes totales a partir de tasas de cambio.
+Límite: valor al que se aproxima una función o sucesión cuando su variable se acerca a un punto o crece sin límite.
+Convergencia: propiedad por la que una sucesión o proceso se aproxima a un valor determinado o a un comportamiento estable.
+Divergencia: comportamiento en el que una sucesión, serie o campo no converge según el sentido matemático considerado.
+Matriz: arreglo rectangular de números o elementos que representa transformaciones lineales, sistemas de ecuaciones y otras estructuras.
+Determinante: número asociado a una matriz cuadrada que aporta información sobre invertibilidad, escala de área o volumen y orientación.
+Autovalor: escalar que indica cuánto se estira o comprime un vector propio cuando una transformación lineal actúa sobre él.
+Autovector: vector no nulo cuya dirección permanece igual bajo una transformación lineal, aunque su magnitud cambie por un factor llamado autovalor.
+Topología: rama de las matemáticas que estudia propiedades de espacios que permanecen bajo deformaciones continuas, como continuidad y conectividad.
+Probabilidad condicional: probabilidad de que ocurra un evento dado que otro evento ya ocurrió. Se define mediante una razón cuando la condición tiene probabilidad positiva.
+Inferencia estadística: conjunto de métodos que permiten obtener conclusiones sobre una población usando datos de una muestra y cuantificando la incertidumbre.
+Correlación: medida de asociación estadística entre variables. Por sí sola no demuestra que una variable cause cambios en otra.
+Regresión: método estadístico para modelar la relación entre una variable de respuesta y una o más variables explicativas.
+Sesgo estadístico: desviación sistemática de una estimación, medición o procedimiento respecto del valor que se intenta representar.
+Varianza: medida de dispersión que calcula el promedio de los cuadrados de las diferencias respecto de la media.
+Desviación estándar: raíz cuadrada de la varianza; expresa la dispersión de los datos en las mismas unidades de la variable.
+Distribución normal: distribución continua, simétrica y con forma de campana, definida por su media y su desviación estándar.
+Teorema: proposición matemática cuya validez se establece mediante una demostración lógica a partir de axiomas y resultados previos.
+Algoritmo: conjunto finito y ordenado de instrucciones que resuelve un problema o realiza una tarea mediante pasos definidos.
+Heurística: estrategia práctica que ayuda a encontrar soluciones o aproximaciones, aunque no garantiza siempre el resultado óptimo.
+Complejidad computacional: estudio de los recursos, como tiempo y memoria, que necesita un algoritmo en función del tamaño de su entrada.
+
+INFORMÁTICA Y PROGRAMACIÓN
+Compilador: programa que traduce código fuente de un lenguaje a otro, como código máquina o una representación intermedia, y puede detectar errores durante el proceso.
+Intérprete: programa que ejecuta instrucciones de un lenguaje directamente o mediante una representación intermedia, sin producir necesariamente un ejecutable independiente.
+Tokenización: proceso de dividir un texto o secuencia en unidades llamadas tokens, como palabras, subpalabras, caracteres o símbolos.
+Embeddings: representaciones numéricas densas que sitúan elementos como palabras o documentos en un espacio vectorial donde ciertas relaciones semánticas pueden reflejarse en distancias.
+Latencia: tiempo que transcurre entre una solicitud y la respuesta de un sistema. No es lo mismo que rendimiento total o capacidad de procesamiento.
+Throughput: cantidad de operaciones, solicitudes o datos que un sistema procesa por unidad de tiempo.
+Caché: almacenamiento temporal de datos calculados o consultados previamente para acelerar accesos posteriores.
+Hash: resumen de longitud fija calculado a partir de datos mediante una función determinista. Un hash criptográfico está diseñado para dificultar la búsqueda de colisiones y la recuperación del original.
+Cifrado: transformación de información mediante un algoritmo y una clave para que solo quienes tengan la clave adecuada puedan recuperar el contenido.
+Autenticación: proceso que comprueba la identidad de una persona, dispositivo o servicio.
+Autorización: proceso que determina qué acciones o recursos puede utilizar una identidad ya autenticada.
+API: interfaz definida que permite que programas distintos intercambien solicitudes y respuestas de manera estructurada.
+Base de datos relacional: sistema que organiza información en tablas relacionadas y permite consultarla mediante operaciones y lenguajes como SQL.
+Transacción: conjunto de operaciones de base de datos tratado como una unidad lógica, con propiedades de atomicidad, consistencia, aislamiento y durabilidad en sistemas ACID.
+Normalización de datos: proceso de organizar tablas y dependencias para reducir redundancia y evitar anomalías de actualización.
+Índice de base de datos: estructura auxiliar que permite localizar registros con mayor rapidez, a cambio de espacio y coste de mantenimiento.
+Concurrencia: capacidad de un sistema para gestionar varias tareas en periodos solapados, coordinando el acceso a recursos compartidos.
+Paralelismo: ejecución simultánea de varias operaciones en diferentes unidades de procesamiento.
+Recursión: técnica en la que una función o procedimiento se define mediante llamadas a sí mismo, con casos base que detienen la repetición.
+Pila: estructura de datos que sigue el principio último en entrar, primero en salir.
+Cola: estructura de datos que normalmente sigue el principio primero en entrar, primero en salir.
+Árbol binario: estructura jerárquica en la que cada nodo tiene como máximo dos hijos.
+Grafo: estructura formada por vértices y aristas que representa relaciones o conexiones entre elementos.
+Puntero: valor que identifica una ubicación de memoria u objeto, usado para referenciar datos en determinados lenguajes.
+Recolección de basura: mecanismo automático que identifica memoria que ya no puede utilizarse y la libera.
+Inyección SQL: vulnerabilidad que aparece cuando datos no confiables se incorporan de forma insegura a una consulta SQL. Se mitiga usando consultas parametrizadas.
+XSS: vulnerabilidad web en la que contenido no confiable se interpreta como código ejecutable en el navegador de otra persona.
+CSRF: ataque que intenta inducir al navegador de una persona autenticada a enviar una solicitud no deseada a un sitio donde mantiene una sesión.
+CORS: mecanismo del navegador que regula qué orígenes pueden leer respuestas de recursos de otro origen.
+DNS: sistema distribuido que traduce nombres de dominio a información como direcciones IP y otros registros.
+Protocolo: conjunto de reglas que define cómo intercambian datos dos o más sistemas.
+Cifrado de extremo a extremo: modelo en el que el contenido se cifra en el dispositivo emisor y solo se descifra en los dispositivos destinatarios previstos.
+
+LINGÜÍSTICA, FILOSOFÍA Y SOCIEDAD
+Semántica: rama de la lingüística que estudia el significado de palabras, expresiones y enunciados.
+Pragmática: estudio de cómo el contexto, la intención y la situación influyen en la interpretación del lenguaje.
+Morfología: rama de la lingüística que estudia la estructura interna de las palabras y sus componentes.
+Sintaxis: conjunto de principios que describen cómo se combinan palabras y grupos de palabras para formar oraciones.
+Ambigüedad: propiedad de una expresión que admite más de una interpretación. El contexto puede ayudar a seleccionar la lectura adecuada.
+Polisemia: fenómeno por el que una misma palabra posee varios significados relacionados.
+Homónimo: palabra que coincide en forma o pronunciación con otra, pero tiene un significado diferente.
+Etimología: estudio del origen y la evolución histórica de las palabras.
+Inferencia: proceso de obtener una conclusión a partir de premisas, observaciones o evidencias.
+Falacia: razonamiento que parece convincente, pero contiene un error lógico o usa de manera engañosa la evidencia.
+Epistemología: rama de la filosofía que estudia el conocimiento, sus límites, fuentes y justificación.
+Ontología: rama de la filosofía que investiga qué existe y cómo se clasifican las entidades y sus relaciones.
+Paradigma: marco de conceptos, métodos y supuestos que orienta la investigación o la interpretación en un campo.
+Sesgo cognitivo: patrón sistemático de pensamiento que puede influir en la percepción, memoria o toma de decisiones.
+Causalidad: relación en la que un cambio en un factor contribuye a producir un cambio en otro, bajo condiciones determinadas.
+Correlación no implica causalidad: una asociación estadística entre variables no basta para demostrar que una variable produce la otra.
+Sostenibilidad: capacidad de mantener sistemas y actividades a largo plazo sin agotar los recursos ni deteriorar las condiciones que los hacen posibles.
+Externalidad: efecto de una actividad económica sobre terceros que no queda completamente reflejado en el precio de mercado.
+Incentivo: estímulo o condición que modifica la motivación de una persona u organización para actuar de cierta manera.
+Institución: conjunto relativamente estable de reglas, normas y organizaciones que estructura la vida social.
