@@ -3,6 +3,16 @@
 // Corrección contextual conservadora para español.
 // Solo corrige cuando existe una coincidencia clara en el vocabulario local.
 const WORD_RE = /[\p{L}\p{M}]+/gu;
+const SAFE_WORDS = new Set([
+  'quiero','quieres','quiere','quieren','queremos','puede','pueden','podemos',
+  'hacer','hago','hace','hacen','tengo','tiene','tienen','estoy','estas','esta',
+  'estan','somos','son','soy','fue','era','ser','tener','saber','bien','mal',
+  'ahora','aqui','aquí','cuando','cuándo','como','cómo','donde','dónde','por',
+  'para','con','sin','que','qué','cual','cuál','quien','quién','no','si','sí',
+  'ya','muy','mas','más','menos','todo','todos','todas','otro','otra','este',
+  'esta','esto','esa','ese','eso','un','una','unos','unas','el','la','los',
+  'las','y','o','pero','mi','tu','su','me','te','se','nos','lo','le','les'
+]);
 const COMMON_CORRECTIONS = new Map([
   ['velta', 'vuelta'],
   ['compulador', 'compilador'],
@@ -66,7 +76,7 @@ function createSpellChecker(source) {
   }
 
   function chooseCandidate(word, previous, next) {
-    if (word.length < 4 || frequencies.has(word)) return null;
+    if (word.length < 4 || frequencies.has(word) || SAFE_WORDS.has(word)) return null;
     const maximum = word.length >= 9 ? 2 : 1;
     const candidates = [];
     for (let length = Math.max(3, word.length - maximum); length <= word.length + maximum; length++) {
