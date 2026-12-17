@@ -10,7 +10,7 @@ Desde la raíz del repositorio ejecuta:
 node duckia_core_js/prepare-corpus.js
 ```
 
-El programa lee `sources.json`, exige que cada archivo esté aprobado y tenga título, autoría y licencia, normaliza espacios y elimina párrafos exactamente repetidos. El manifiesto registra el corpus educativo, el material complementario y un vocabulario técnico en español con definiciones introductorias. Genera `prepared_corpus.txt` y `prepared_corpus.txt.manifest.json`, con hashes SHA-256 y estadísticas por fuente.
+El programa lee `sources.json`, exige que cada archivo esté aprobado y tenga título, autoría y licencia, normaliza espacios y elimina párrafos exactamente repetidos. El manifiesto registra el corpus educativo, el material complementario, el vocabulario técnico en español y ejemplos originales de conversación e instrucciones. Genera `prepared_corpus.txt` y `prepared_corpus.txt.manifest.json`, con hashes SHA-256 y estadísticas por fuente.
 
 Para preparar otros archivos de texto:
 
