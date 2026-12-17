@@ -24,6 +24,14 @@
       "license": "Contenido original del proyecto",
       "sourceUrl": "",
       "approved": true
+    },
+    {
+      "file": "data/dialogue_training_es.txt",
+      "title": "Ejemplos originales de conversación e instrucciones en español",
+      "author": "Banano Studio",
+      "license": "Contenido original del proyecto",
+      "sourceUrl": "",
+      "approved": true
     }
   ]
 }
