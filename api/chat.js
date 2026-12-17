@@ -131,7 +131,7 @@ async function getKnowledgeBase() {
         console.warn('DUCK-IA: biblioteca aprobada no disponible; se usará el corpus local:', error.message);
       }
     }
-    knowledgeBase = createKnowledgeBase(corpus + '\n\n' + extra + '\n\n' + lexicon + '\n\n' + approvedText);
+    knowledgeBase = createKnowledgeBase(corpus + '\n\n' + extra + '\n\n' + expanded + '\n\n' + lexicon + '\n\n' + approvedText);
     knowledgeBaseLoadedAt = Date.now();
     return knowledgeBase;
   })();
