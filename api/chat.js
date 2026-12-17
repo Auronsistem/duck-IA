@@ -107,14 +107,13 @@ async function getKnowledgeBase() {
 function evaluateArithmeticQuestion(input) {
   let expression = normalizeSearchText(input)
     .replace(/[¿?=]/g, ' ')
-    .replace(/\\b(cuanto es|cuanto da|cuanto seria|calcula|calcular|resuelve|resultado de|operacion de)\\b/g, ' ')
-    // Acepta símbolos y expresiones habituales de multiplicación/división.
+    .replace(/\b(cuanto es|cuanto da|cuanto seria|calcula|calcular|resuelve|resultado de|operacion de)\b/g, ' ')
     .replace(/[×✕]/g, '*')
     .replace(/[÷]/g, '/')
-    .replace(/\\bpor\\b/g, '*')
-    .replace(/\\bentre\\b/g, '/')
-    .replace(/(\\d)\\s*x\\s*(\\d)/g, '$1*$2')
-    .replace(/\\s+/g, '');
+    .replace(/\bpor\b/g, '*')
+    .replace(/\bentre\b/g, '/')
+    .replace(/(\d)\s*x\s*(\d)/g, '$1*$2')
+    .replace(/\s+/g, '');
   if (!expression || expression.length > 80 || !/^[0-9+*/().,-]+$/.test(expression)) return null;
   expression = expression.replace(/,/g, '.');
   let index = 0;
@@ -148,7 +147,7 @@ function evaluateArithmeticQuestion(input) {
       return value;
     }
     const start = index;
-    while (/[0-9.]/.test(expression[index] || '') && index < expression.length) index++;
+    while (index < expression.length && /[0-9.]/.test(expression[index])) index++;
     if (start === index) throw new Error('expected-number');
     const token = expression.slice(start, index);
     if (!/^(?:\d+\.?\d*|\.\d+)$/.test(token)) throw new Error('invalid-number');
@@ -163,7 +162,6 @@ function evaluateArithmeticQuestion(input) {
     return null;
   }
 }
-
 function normalizeSearchText(value) {
   return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
