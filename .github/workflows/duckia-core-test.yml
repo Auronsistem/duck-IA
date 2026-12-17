@@ -40,6 +40,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Test the JavaScript Transformer
         run: node duckia_core_js/transformer-selftest.js
+      - name: Test isolated Transformer runtime and context memory
+        run: node duckia_core_js/transformer-runtime-selftest.js
       - name: Check DUCK-IA page JavaScript syntax
         run: node duckia_core_js/check-inline-syntax.js
       - name: Run DUCKIA core self-tests
