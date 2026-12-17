@@ -3,6 +3,7 @@
 // Evalúa pérdida de siguiente token en un conjunto reservado; no equivale a evaluación humana.
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const tf = require('@tensorflow/tfjs');
 const { DuckiaTransformer } = require('./transformer');
 const { tokenizerFromJSON } = require('./tokenizer');
@@ -33,9 +34,15 @@ async function main() {
     ? paragraphs.slice(Math.max(1, Math.floor(paragraphs.length * 0.9))).join('\n\n')
     : corpus.slice(Math.floor(corpus.length * 0.9));
   const ids = tokenizer.encode(validationText);
+  const unknownTokens = ids.filter(id => id === 1).length;
+  const corpusManifestPath = dataPath + '.manifest.json';
+  const corpusManifest = fs.existsSync(corpusManifestPath) ? fs.readFileSync(corpusManifestPath, 'utf8') : '';
+  const corpusManifestSha256 = corpusManifest ? crypto.createHash('sha256').update(corpusManifest, 'utf8').digest('hex') : null;
   const seq = model.config.sequenceLength;
   const windows = Math.min(100, Math.max(1, Math.floor((ids.length - 1) / seq)));
   const losses = [];
+  let correctTokens = 0;
+  let evaluatedTokens = 0;
 
   try {
     for (let index = 0; index < windows; index++) {
@@ -46,14 +53,21 @@ async function main() {
       const x = tf.tensor2d([inputIds], [1, seq], 'int32');
       const y = tf.tensor2d([targetIds], [1, seq], 'int32');
       try {
-        const loss = tf.tidy(() => {
+        const metrics = tf.tidy(() => {
           const logits = model.forward(x);
           const labels = tf.reshape(tf.oneHot(y, model.config.vocabSize), [-1, model.config.vocabSize]);
           const flatLogits = tf.reshape(logits, [-1, model.config.vocabSize]);
-          return tf.mean(tf.losses.softmaxCrossEntropy(labels, flatLogits));
+          const targets = tf.reshape(y, [-1]);
+          const predictions = tf.argMax(flatLogits, 1);
+          const correct = tf.sum(tf.cast(tf.equal(predictions, targets), 'float32'));
+          const loss = tf.mean(tf.losses.softmaxCrossEntropy(labels, flatLogits));
+          return { loss, correct };
         });
-        losses.push(loss.dataSync()[0]);
-        loss.dispose();
+        losses.push(metrics.loss.dataSync()[0]);
+        correctTokens += metrics.correct.dataSync()[0];
+        evaluatedTokens += inputIds.length;
+        metrics.loss.dispose();
+        metrics.correct.dispose();
       } finally {
         x.dispose();
         y.dispose();
@@ -64,7 +78,11 @@ async function main() {
     const report = {
       format: 'duckia-transformer-evaluation-v1',
       architecture: model.config,
+      corpusManifestSha256,
       windows: losses.length,
+      evaluatedTokens,
+      unknownTokenRate: Number((unknownTokens / Math.max(1, ids.length)).toFixed(6)),
+      nextTokenAccuracy: Number((correctTokens / Math.max(1, evaluatedTokens)).toFixed(6)),
       meanCrossEntropy: Number(meanLoss.toFixed(6)),
       perplexity: Number(Math.exp(Math.min(50, meanLoss)).toFixed(4)),
       note: 'La pérdida y la perplejidad miden predicción de tokens; no garantizan veracidad, comprensión ni utilidad conversacional.'
