@@ -26,6 +26,8 @@ assert.equal(common.text, 'que quiero aprender tecnologia.');
 
 const technical = checker.correct('TensorFlow y API permiten crear software.');
 assert.equal(technical.text, 'TensorFlow y API permiten crear software.');
+const properName = checker.correct('Auron desarrolla Duck-IA.');
+assert.equal(properName.text, 'Auron desarrolla Duck-IA.');
 const accent = checker.correct('¿Qué significa tokenización?');
 assert.equal(accent.changed, false);
 const uncertain = checker.correct('zxqvplm');
