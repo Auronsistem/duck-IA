@@ -35,6 +35,12 @@ async function main() {
   const loss = await model.trainStep([1, 2, 3, 4], [2, 3, 4, 5], optimizer);
   assert.ok(Number.isFinite(loss));
   assert.ok(loss > 0);
+  const batchLoss = await model.trainBatch(
+    [[1, 2, 3, 4], [2, 3, 4, 5]],
+    [[2, 3, 4, 5], [3, 4, 5, 6]],
+    optimizer
+  );
+  assert.ok(Number.isFinite(batchLoss) && batchLoss > 0);
 
   const checkpoint = model.toJSON();
   const restored = new DuckiaTransformer(checkpoint.config);
