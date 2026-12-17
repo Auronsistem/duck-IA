@@ -26,7 +26,7 @@ assert.equal(report.sources.length, sources.length);
 assert.ok(report.sources.every(source => /^[a-f0-9]{64}$/.test(source.sha256)));
 assert.ok(report.uniqueParagraphs > 0);
 assert.ok(report.preparedCharacters > 90000);
-for (const term of ['fonología','JavaScript','teorema de Pitágoras','geografía peruana','coste de oportunidad']) {
+for (const term of ['fonología','JavaScript','teorema de Pitágoras','El Perú se ubica','coste de oportunidad']) {
   assert.ok(prepared.toLocaleLowerCase('es').includes(term.toLocaleLowerCase('es')), 'Falta contenido de: ' + term);
 }
 const dialogue = fs.readFileSync(path.resolve('data/dialogue_training_es.txt'), 'utf8');
