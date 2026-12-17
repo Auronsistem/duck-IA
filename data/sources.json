@@ -16,6 +16,14 @@
       "license": "Contenido original del proyecto",
       "sourceUrl": "",
       "approved": true
+    },
+    {
+      "file": "data/vocabulary_technical_es.txt",
+      "title": "Vocabulario técnico y científico original en español",
+      "author": "Banano Studio",
+      "license": "Contenido original del proyecto",
+      "sourceUrl": "",
+      "approved": true
     }
   ]
 }
