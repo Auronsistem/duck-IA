@@ -204,6 +204,39 @@ function answerFromAttachments(content) {
   };
 }
 
+
+async function askPythonBrain(req, messages) {
+  if (process.env.DUCKIA_PYTHON_BRAIN_ENABLED !== '1') return null;
+  const secret = process.env.DUCKIA_INTERNAL_SECRET;
+  const host = String(req.headers?.host || req.headers?.['x-forwarded-host'] || '').split(',')[0].trim();
+  if (!secret || !host) return null;
+  const protocol = String(req.headers?.['x-forwarded-proto'] || (host.startsWith('localhost') ? 'http' : 'https')).split(',')[0].trim();
+  try {
+    const endpoint = new URL('/api/brain', protocol + '://' + host);
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-duckia-internal-secret': secret },
+      body: JSON.stringify({ messages }),
+      signal: AbortSignal.timeout(8500)
+    });
+    if (!response.ok) throw new Error('Python brain HTTP ' + response.status);
+    const result = await response.json();
+    if (!result || typeof result.answer !== 'string' || !result.answer.trim()) {
+      throw new Error('Python brain returned an invalid answer');
+    }
+    return {
+      answer: result.answer,
+      engine: result.engine || 'DUCK-IA Python Brain',
+      source: 'python-llm',
+      found: true,
+      contextUsed: false
+    };
+  } catch (error) {
+    console.warn('DUCK-IA: motor Python no disponible; se usará el motor de respaldo:', error.message);
+    return null;
+  }
+}
+
 module.exports = async function handler(req, res) {
   setSecurityHeaders(res);
   if (!sameOriginRequest(req)) return json(res, 403, { error: 'Origen de solicitud no permitido.' });
@@ -250,6 +283,9 @@ module.exports = async function handler(req, res) {
       contextUsed: false
     });
   }
+
+  const pythonAnswer = await askPythonBrain(req, messages);
+  if (pythonAnswer) return json(res, 200, pythonAnswer);
 
   const reasoningAnswer = respondToReasoning(messages[messages.length - 1].content);
   if (reasoningAnswer) return json(res, 200, reasoningAnswer);
