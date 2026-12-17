@@ -25,11 +25,13 @@ async function main() {
   const layers = Number(arg('--layers', '1'));
   const ffDim = Number(arg('--ff-dim', '64'));
   const learningRate = Number(arg('--learning-rate', '0.001'));
+  const seed = Number(arg('--seed', '2026'));
 
   if (!fs.existsSync(dataPath)) throw new Error('No se encuentra el corpus: ' + dataPath);
   if (!Number.isInteger(steps) || steps < 1 || steps > 1000000) throw new Error('--steps debe estar entre 1 y 1000000.');
   if (!Number.isInteger(sequenceLength) || sequenceLength < 4 || sequenceLength > 512) throw new Error('--sequence-length debe estar entre 4 y 512.');
   if (!Number.isFinite(learningRate) || learningRate <= 0 || learningRate > 0.1) throw new Error('--learning-rate no es válida.');
+  if (!Number.isInteger(seed) || seed < 0 || seed > 2147483647) throw new Error('--seed debe ser un entero entre 0 y 2147483647.');
 
   const corpus = fs.readFileSync(dataPath, 'utf8').trim();
   if (corpus.length < 1000) throw new Error('El corpus necesita al menos 1000 caracteres.');
@@ -48,10 +50,16 @@ async function main() {
     dModel,
     numHeads: heads,
     ffDim,
-    numLayers: layers
+    numLayers: layers,
+    seed
   });
   const optimizer = tf.train.adam(learningRate);
   const losses = [];
+  let randomState = seed >>> 0;
+  const random = () => {
+    randomState = (Math.imul(randomState, 1664525) + 1013904223) >>> 0;
+    return randomState / 4294967296;
+  };
   const started = Date.now();
 
   console.log('DUCK-IA Transformer JS v0.1');
@@ -61,7 +69,7 @@ async function main() {
 
   try {
     for (let step = 1; step <= steps; step++) {
-      const start = Math.floor(Math.random() * (trainIds.length - sequenceLength - 1));
+      const start = Math.floor(random() * (trainIds.length - sequenceLength - 1));
       const input = trainIds.slice(start, start + sequenceLength);
       const target = trainIds.slice(start + 1, start + sequenceLength + 1);
       const loss = await model.trainStep(input, target, optimizer);
@@ -83,6 +91,7 @@ async function main() {
       trainTokens: trainIds.length,
       validationTokens: validationIds.length,
       steps,
+      seed,
       learningRate,
       losses,
       elapsedSeconds: Number(((Date.now() - started) / 1000).toFixed(2)),
