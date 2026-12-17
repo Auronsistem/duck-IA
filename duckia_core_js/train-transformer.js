@@ -3,6 +3,7 @@
 // Entrenamiento del Transformer causal de DUCK-IA, íntegramente en JavaScript.
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const tf = require('@tensorflow/tfjs');
 const { DuckiaTransformer } = require('./transformer');
 const { buildTokenizer } = require('./tokenizer');
@@ -34,6 +35,10 @@ async function main() {
   if (!Number.isInteger(seed) || seed < 0 || seed > 2147483647) throw new Error('--seed debe ser un entero entre 0 y 2147483647.');
 
   const corpus = fs.readFileSync(dataPath, 'utf8').trim();
+  const provenancePath = dataPath + '.manifest.json';
+  const provenance = fs.existsSync(provenancePath) ? fs.readFileSync(provenancePath, 'utf8') : '';
+  const provenanceHash = provenance ? crypto.createHash('sha256').update(provenance, 'utf8').digest('hex') : null;
+  const provenanceData = provenance ? JSON.parse(provenance) : null;
   if (corpus.length < 1000) throw new Error('El corpus necesita al menos 1000 caracteres.');
   const paragraphs = corpus.split(/\n\s*\n+/).filter(Boolean);
   const splitAt = Math.max(1, Math.min(paragraphs.length - 1, Math.floor(paragraphs.length * 0.9)));
@@ -93,6 +98,9 @@ async function main() {
       steps,
       seed,
       learningRate,
+      corpusManifestSha256: provenanceHash,
+      corpusSourceCount: provenanceData?.sourceCount ?? null,
+      corpusSources: provenanceData?.sources?.map(source => ({ file: source.file, license: source.license, sha256: source.sha256 })) ?? [],
       losses,
       elapsedSeconds: Number(((Date.now() - started) / 1000).toFixed(2)),
       note: 'Entrenamiento experimental sobre un corpus pequeño; la pérdida no demuestra comprensión ni calidad conversacional.'
