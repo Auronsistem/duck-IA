@@ -10,6 +10,7 @@ on:
       - 'index.html'
       - 'data/corpus.txt'
       - 'data/knowledge_extra.txt'
+      - 'data/sources.json'
       - 'api/chat.js'
       - 'package.json'
       - '.github/workflows/duckia-core-test.yml'
@@ -48,6 +49,8 @@ jobs:
         run: node duckia_core_js/api-selftest.js
       - name: Prepare the training corpus
         run: node duckia_core_js/prepare-corpus.js
+      - name: Test corpus source approvals and provenance
+        run: node duckia_core_js/corpus-selftest.js
       - name: Train the starter model
         run: node duckia_core_js/train.js --data data/prepared_corpus.txt --steps 1200 --out /tmp/duckia-checkpoint.json --tokenizer-out /tmp/duckia-tokenizer.json
       - name: Train the JavaScript Transformer smoke model
