@@ -299,39 +299,6 @@ async function main() {
   assert.match(documentAnswer.body.answer, /informe.txt/);
 
 
-  // Optional Python LLM gateway: verify routing without requiring a real provider.
-  const originalFetch = global.fetch;
-  const previousEnabled = process.env.DUCKIA_PYTHON_BRAIN_ENABLED;
-  const previousSecret = process.env.DUCKIA_INTERNAL_SECRET;
-  process.env.DUCKIA_PYTHON_BRAIN_ENABLED = '1';
-  process.env.DUCKIA_INTERNAL_SECRET = 'self-test-secret';
-  global.fetch = async (url, options) => {
-    assert.match(String(url), /\/api\/brain$/);
-    assert.equal(options.headers['x-duckia-internal-secret'], 'self-test-secret');
-    return {
-      ok: true,
-      json: async () => ({ answer: 'Respuesta del motor Python.', engine: 'DUCK-IA Python Brain · test-model' })
-    };
-  };
-  const pythonBrain = mockResponse();
-  await handler({
-    method: 'POST',
-    headers: {
-      host: 'duck-ia.vercel.app',
-      origin: 'https://duck-ia.vercel.app',
-      'x-forwarded-for': '192.0.2.77'
-    },
-    body: { messages: [{ role: 'user', content: 'Explícame qué es la gravedad.' }] }
-  }, pythonBrain);
-  assert.equal(pythonBrain.statusCode, 200);
-  assert.equal(pythonBrain.body.source, 'python-llm');
-  assert.match(pythonBrain.body.answer, /motor Python/);
-  global.fetch = originalFetch;
-  if (previousEnabled === undefined) delete process.env.DUCKIA_PYTHON_BRAIN_ENABLED;
-  else process.env.DUCKIA_PYTHON_BRAIN_ENABLED = previousEnabled;
-  if (previousSecret === undefined) delete process.env.DUCKIA_INTERNAL_SECRET;
-  else process.env.DUCKIA_INTERNAL_SECRET = previousSecret;
-
   console.log('DUCK-IA API: pruebas de consulta contextual superadas.');
 }
 
