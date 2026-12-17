@@ -140,6 +140,13 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Se añadieron pruebas para preguntas sobre entropía y compiladores, además de conservar la prueba que evita responder con fragmentos irrelevantes.
 - Las definiciones son introductorias; el sistema no debe presentarlas como sustituto de documentación técnica o fuentes profesionales.
 
+## Etapa 27 — entrenamiento reproducible y trazable
+
+- El Transformer acepta una semilla fija para inicializar pesos y seleccionar ventanas de entrenamiento de forma reproducible.
+- El informe de entrenamiento registra la huella SHA-256 del manifiesto del corpus y la procedencia de las fuentes utilizadas.
+- CI ejecuta un entrenamiento de humo con semilla fija y conserva el checkpoint y los informes como artefactos de validación.
+- La reproducibilidad facilita comparar experimentos; no significa que un modelo pequeño tenga calidad conversacional.
+
 ## Siguientes etapas técnicas
 
 1. Ampliar el corpus español con material propio o licencias que permitan entrenamiento; registrar fuente y procedencia.
