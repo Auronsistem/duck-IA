@@ -45,6 +45,10 @@ function respondToIntent(input, history = []) {
     return { answer: '¡Hasta luego! Aquí estaré cuando necesites continuar con una consulta.', source: 'dialogue-goodbye', found: true };
   }
 
+  if (/^(que hago aqui|que se hace aqui|para que sirve esto|que puedo hacer aqui|que hago en esta pagina|que hago en esta aplicacion)$/.test(q)) {
+    return { answer: 'Estás en DUCK-IA, un asistente virtual. Puedes escribirme preguntas, pedir explicaciones, resolver operaciones matemáticas, aprender sobre distintos temas o solicitar ayuda para crear textos y sitios web. Solo escribe lo que necesitas y te responderé.', source: 'dialogue-here', found: true };
+  }
+
   if (/^(como estas|que tal estas)$/.test(q)) {
     return { answer: '¡Gracias por preguntar! Estoy funcionando y listo para ayudarte. ¿Qué hacemos?', source: 'dialogue-smalltalk', found: true };
   }
