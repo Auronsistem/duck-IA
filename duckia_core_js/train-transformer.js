@@ -105,6 +105,7 @@ async function main() {
       seed,
       batchSize,
       learningRate,
+      corpusCharacters: provenanceData?.preparedCharacters ?? corpus.length,
       corpusManifestSha256: provenanceHash,
       corpusSourceCount: provenanceData?.sourceCount ?? null,
       corpusSources: provenanceData?.sources?.map(source => ({ file: source.file, license: source.license, sha256: source.sha256 })) ?? [],
