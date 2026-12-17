@@ -1,0 +1,104 @@
+'use strict';
+
+// Entrenamiento del Transformer causal de DUCK-IA, íntegramente en JavaScript.
+const fs = require('node:fs');
+const path = require('node:path');
+const tf = require('@tensorflow/tfjs');
+const { DuckiaTransformer } = require('./transformer');
+const { buildTokenizer } = require('./tokenizer');
+
+function arg(name, fallback) {
+  const index = process.argv.indexOf(name);
+  return index >= 0 && process.argv[index + 1] ? process.argv[index + 1] : fallback;
+}
+
+async function main() {
+  await tf.setBackend('cpu');
+  await tf.ready();
+  const dataPath = path.resolve(arg('--data', 'data/prepared_corpus.txt'));
+  const checkpointPath = path.resolve(arg('--out', '/tmp/duckia-transformer.json'));
+  const tokenizerPath = path.resolve(arg('--tokenizer-out', '/tmp/duckia-transformer-tokenizer.json'));
+  const steps = Number(arg('--steps', '1000'));
+  const sequenceLength = Number(arg('--sequence-length', '32'));
+  const dModel = Number(arg('--d-model', '32'));
+  const heads = Number(arg('--heads', '4'));
+  const layers = Number(arg('--layers', '1'));
+  const ffDim = Number(arg('--ff-dim', '64'));
+  const learningRate = Number(arg('--learning-rate', '0.001'));
+
+  if (!fs.existsSync(dataPath)) throw new Error('No se encuentra el corpus: ' + dataPath);
+  if (!Number.isInteger(steps) || steps < 1 || steps > 1000000) throw new Error('--steps debe estar entre 1 y 1000000.');
+  if (!Number.isInteger(sequenceLength) || sequenceLength < 4 || sequenceLength > 512) throw new Error('--sequence-length debe estar entre 4 y 512.');
+  if (!Number.isFinite(learningRate) || learningRate <= 0 || learningRate > 0.1) throw new Error('--learning-rate no es válida.');
+
+  const corpus = fs.readFileSync(dataPath, 'utf8').trim();
+  if (corpus.length < 1000) throw new Error('El corpus necesita al menos 1000 caracteres.');
+  const paragraphs = corpus.split(/\n\s*\n+/).filter(Boolean);
+  const splitAt = Math.max(1, Math.min(paragraphs.length - 1, Math.floor(paragraphs.length * 0.9)));
+  const trainText = paragraphs.length > 1 ? paragraphs.slice(0, splitAt).join('\n\n') : corpus.slice(0, Math.floor(corpus.length * 0.9));
+  const validationText = paragraphs.length > 1 ? paragraphs.slice(splitAt).join('\n\n') : corpus.slice(Math.floor(corpus.length * 0.9));
+  const tokenizer = buildTokenizer(trainText, { maxVocab: 2000, minFrequency: 1 });
+  const trainIds = tokenizer.encode(trainText);
+  const validationIds = tokenizer.encode(validationText);
+  if (trainIds.length < sequenceLength + 2) throw new Error('El corpus no tiene suficientes tokens para entrenar.');
+
+  const model = new DuckiaTransformer({
+    vocabSize: tokenizer.tokens.length,
+    sequenceLength,
+    dModel,
+    numHeads: heads,
+    ffDim,
+    numLayers: layers
+  });
+  const optimizer = tf.train.adam(learningRate);
+  const losses = [];
+  const started = Date.now();
+
+  console.log('DUCK-IA Transformer JS v0.1');
+  console.log('Tokens:', trainIds.length, '| Vocabulario:', tokenizer.tokens.length);
+  console.log('Arquitectura:', JSON.stringify(model.config));
+  console.log('Entrenamiento:', steps, 'pasos en CPU');
+
+  try {
+    for (let step = 1; step <= steps; step++) {
+      const start = Math.floor(Math.random() * (trainIds.length - sequenceLength - 1));
+      const input = trainIds.slice(start, start + sequenceLength);
+      const target = trainIds.slice(start + 1, start + sequenceLength + 1);
+      const loss = await model.trainStep(input, target, optimizer);
+      if (!Number.isFinite(loss)) throw new Error('La pérdida dejó de ser finita en el paso ' + step);
+      if (step === 1 || step % Math.max(1, Math.floor(steps / 10)) === 0 || step === steps) {
+        losses.push({ step, loss: Number(loss.toFixed(4)) });
+        console.log('Paso ' + step + '/' + steps + ' · pérdida ' + loss.toFixed(4));
+      }
+    }
+
+    const outputDir = path.dirname(checkpointPath);
+    fs.mkdirSync(outputDir, { recursive: true });
+    fs.mkdirSync(path.dirname(tokenizerPath), { recursive: true });
+    fs.writeFileSync(checkpointPath, JSON.stringify(model.toJSON()));
+    fs.writeFileSync(tokenizerPath, JSON.stringify(tokenizer.toJSON(), null, 2));
+    const report = {
+      format: 'duckia-transformer-training-v1',
+      architecture: model.config,
+      trainTokens: trainIds.length,
+      validationTokens: validationIds.length,
+      steps,
+      learningRate,
+      losses,
+      elapsedSeconds: Number(((Date.now() - started) / 1000).toFixed(2)),
+      note: 'Entrenamiento experimental sobre un corpus pequeño; la pérdida no demuestra comprensión ni calidad conversacional.'
+    };
+    fs.writeFileSync(checkpointPath + '.report.json', JSON.stringify(report, null, 2));
+    console.log('Checkpoint:', checkpointPath);
+    console.log('Tokenizador:', tokenizerPath);
+    console.log('Informe:', checkpointPath + '.report.json');
+  } finally {
+    optimizer.dispose();
+    model.dispose();
+  }
+}
+
+main().catch(error => {
+  console.error('Error de entrenamiento:', error.message);
+  process.exitCode = 1;
+});
