@@ -4,6 +4,7 @@ const path = require('node:path');
 const { createKnowledgeBase } = require('../duckia_core_js/knowledge');
 const { contextualizeQuestion } = require('../duckia_core_js/context');
 const { respondToIntent } = require('../duckia_core_js/dialogue');
+const { respondToReasoning } = require('../duckia_core_js/reasoning');
 const { searchWikipedia, searchOpenAlex } = require('../duckia_core_js/wikipedia');
 
 const MAX_MESSAGES = 20;
@@ -249,6 +250,9 @@ module.exports = async function handler(req, res) {
       contextUsed: false
     });
   }
+
+  const reasoningAnswer = respondToReasoning(messages[messages.length - 1].content);
+  if (reasoningAnswer) return json(res, 200, reasoningAnswer);
 
   const dialogueAnswer = respondToIntent(messages[messages.length - 1].content, messages.slice(0, -1));
   if (dialogueAnswer) return json(res, 200, { ...dialogueAnswer, engine: 'DUCK-IA Dialogue Core v2', contextUsed: false });
