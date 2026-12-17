@@ -275,11 +275,11 @@ module.exports = async function handler(req, res) {
     : spellChecker.correct(lastMessage.content);
   const workingMessages = messages.slice();
   workingMessages[workingMessages.length - 1] = { ...lastMessage, content: spelling.text };
-  const question = spelling.text;
+  const correctedQuestion = spelling.text;
 
   // Prioridad 1: resolver matemáticas antes de cualquier respuesta conversacional.
   // Así una intención de diálogo nunca puede interceptar una operación válida.
-  const arithmeticResult = evaluateArithmeticQuestion(question);
+  const arithmeticResult = evaluateArithmeticQuestion(correctedQuestion);
   if (arithmeticResult !== null) {
     return json(res, 200, applyCorrectionNotice({
       answer: 'El resultado es **' + String(arithmeticResult) + '**.',
@@ -290,10 +290,10 @@ module.exports = async function handler(req, res) {
     }, spelling.corrections));
   }
 
-  const reasoningAnswer = respondToReasoning(question);
+  const reasoningAnswer = respondToReasoning(correctedQuestion);
   if (reasoningAnswer) return json(res, 200, applyCorrectionNotice(reasoningAnswer, spelling.corrections));
 
-  const dialogueAnswer = respondToIntent(question, messages.slice(0, -1));
+  const dialogueAnswer = respondToIntent(correctedQuestion, messages.slice(0, -1));
   if (dialogueAnswer) return json(res, 200, applyCorrectionNotice({ ...dialogueAnswer, engine: 'DUCK-IA Dialogue Core v2', contextUsed: false }, spelling.corrections));
 
   const attachmentAnswer = answerFromAttachments(lastMessage.content);
