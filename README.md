@@ -133,6 +133,13 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Los archivos añadidos mediante `--sources` quedan marcados como no verificados y generan una advertencia para revisar permisos y privacidad.
 - La limpieza y la procedencia no prueban que el contenido sea verdadero. La revisión de calidad sigue siendo necesaria.
 
+## Etapa 26 — vocabulario técnico en español
+
+- Se añadió un glosario original de términos científicos, matemáticos, informáticos, biológicos, lingüísticos y sociales.
+- El glosario se registra como fuente aprobada y se incorpora tanto a la preparación del corpus como a la recuperación local del chat.
+- Se añadieron pruebas para preguntas sobre entropía y compiladores, además de conservar la prueba que evita responder con fragmentos irrelevantes.
+- Las definiciones son introductorias; el sistema no debe presentarlas como sustituto de documentación técnica o fuentes profesionales.
+
 ## Siguientes etapas técnicas
 
 1. Ampliar el corpus español con material propio o licencias que permitan entrenamiento; registrar fuente y procedencia.
