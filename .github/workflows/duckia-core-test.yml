@@ -60,6 +60,8 @@ jobs:
         run: node duckia_core_js/train-transformer.js --data data/prepared_corpus.txt --steps 8 --batch-size 2 --sequence-length 8 --d-model 16 --heads 4 --layers 1 --ff-dim 32 --seed 42 --out /tmp/duckia-transformer.json --tokenizer-out /tmp/duckia-transformer-tokenizer.json
       - name: Evaluate the JavaScript Transformer smoke model
         run: node duckia_core_js/evaluate-transformer.js --data data/prepared_corpus.txt --model /tmp/duckia-transformer.json --tokenizer /tmp/duckia-transformer-tokenizer.json --report /tmp/duckia-transformer-evaluation.json
+      - name: Validate Transformer evaluation metrics
+        run: node duckia_core_js/evaluation-report-selftest.js /tmp/duckia-transformer-evaluation.json
       - name: Evaluate the trained model
         run: node duckia_core_js/evaluate.js --data data/prepared_corpus.txt --model /tmp/duckia-checkpoint.json --tokenizer /tmp/duckia-tokenizer.json --report /tmp/duckia-evaluation.json
       - name: Save trained model artifact
