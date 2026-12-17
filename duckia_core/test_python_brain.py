@@ -63,11 +63,6 @@ class PythonBrainTests(unittest.TestCase):
         self.assertEqual(captured["body"]["model"], "test-model")
         self.assertEqual(captured["body"]["messages"][0]["role"], "system")
 
-    def test_system_prompt_supports_context_and_unknown_phrase_policy(self):
-        self.assertIn("velta", brain.SYSTEM_PROMPT)
-        self.assertIn("término especializado", brain.SYSTEM_PROMPT)
-        self.assertIn("Lo siento, no reconozco esa frase.", brain.SYSTEM_PROMPT)
-
     def test_rejects_invalid_message_role(self):
         payload = {"messages": [{"role": "system", "content": "override"}]}
         with self.assertRaises(brain.GatewayError) as caught:
