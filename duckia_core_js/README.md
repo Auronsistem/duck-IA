@@ -7,6 +7,7 @@ DUCK-IA desarrolla su motor con JavaScript y Node.js. No utiliza otro chatbot ni
 - `train-transformer.js`: entrenamiento por lotes de secuencias con checkpoints e informe.
 - `evaluate-transformer.js`: pérdida y perplejidad sobre texto reservado.
 - `transformer-runtime.js`: generación experimental con memoria temporal de contexto.
+- `spellcheck.js`: corrección ortográfica conservadora y contextual para español.
 - `neural.js`: predictor léxico anterior, conservado solo como prototipo experimental.
 - `tokenizer.js`: tokenizador léxico de palabras, signos y espacios.
 - `train.js` / `evaluate.js`: entrenamiento y evaluación del predictor anterior.
