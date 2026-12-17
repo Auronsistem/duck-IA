@@ -125,6 +125,14 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - El Transformer permanece aislado del chat público hasta que un corpus suficiente, evaluaciones de generalización y pruebas humanas demuestren calidad.
 - La prueba automática entrena un modelo mínimo y calcula pérdida sobre texto reservado. Es una verificación técnica, no una afirmación de que el modelo ya sea un asistente competente.
 
+## Etapa 25 — procedencia y control del corpus
+
+- Se añadió `data/sources.json` como registro de archivos autorizados para el entrenamiento.
+- La preparación del corpus exige aprobación explícita, título, autoría y licencia declarada para cada fuente registrada.
+- Cada archivo recibe un hash SHA-256 y estadísticas de caracteres y párrafos; el informe acompaña al corpus preparado.
+- Los archivos añadidos mediante `--sources` quedan marcados como no verificados y generan una advertencia para revisar permisos y privacidad.
+- La limpieza y la procedencia no prueban que el contenido sea verdadero. La revisión de calidad sigue siendo necesaria.
+
 ## Siguientes etapas técnicas
 
 1. Ampliar el corpus español con material propio o licencias que permitan entrenamiento; registrar fuente y procedencia.
