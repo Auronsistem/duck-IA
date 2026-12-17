@@ -15,6 +15,8 @@ const source = files.map(file => fs.readFileSync(path.resolve(file), 'utf8')).jo
 const checker = createSpellChecker(source);
 
 const typo = checker.correct('Voy a dar una velta por el parque.');
+const compilerTypo = checker.correct('¿Qué es un compulador?');
+assert.equal(compilerTypo.text, '¿Qué es un compilador?');
 assert.equal(typo.text, 'Voy a dar una vuelta por el parque.');
 assert.equal(typo.corrections[0].from, 'velta');
 assert.equal(typo.corrections[0].to, 'vuelta');
