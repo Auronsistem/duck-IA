@@ -103,7 +103,9 @@ function createSpellChecker(source) {
       const word = match[0];
       if (/[A-ZÁÉÍÓÚÜÑ]/.test(word.slice(1)) || word === word.toLocaleUpperCase('es')) continue;
       const normalizedWord = normalizeWord(word);
+      const titleCase = word[0] === word[0].toLocaleUpperCase('es');
       let replacement = COMMON_CORRECTIONS.get(normalizedWord);
+      if (!replacement && titleCase) continue;
       if (!replacement) {
         const previous = index > 0 ? normalizeWord(matches[index - 1][0]) : '';
         const next = index + 1 < matches.length ? normalizeWord(matches[index + 1][0]) : '';
