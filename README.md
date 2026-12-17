@@ -154,6 +154,13 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Las pruebas verifican generación, memoria y reinicio de sesión.
 - Sigue aislado: el chat público no utiliza el runtime hasta que el modelo supere pruebas de calidad y generalización.
 
+## Etapa 30 — evaluación cuantitativa del Transformer
+
+- La evaluación registra pérdida cruzada, perplejidad, precisión top-1 del siguiente token y proporción de tokens desconocidos.
+- El informe incluye la huella del manifiesto del corpus para relacionar resultados con los datos usados.
+- CI valida que las métricas sean finitas y estén dentro de sus rangos matemáticos.
+- Estas métricas miden predicción de tokens; no reemplazan pruebas de comprensión, factualidad, seguridad ni revisión humana.
+
 ## Siguientes etapas técnicas
 
 1. Ampliar el corpus español con material propio o licencias que permitan entrenamiento; registrar fuente y procedencia.
