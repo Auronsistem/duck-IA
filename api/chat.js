@@ -272,7 +272,7 @@ module.exports = async function handler(req, res) {
   const hasAttachments = lastMessage.content.includes('\n\n[CONTEXTO DE ARCHIVOS ADJUNTOS]\n');
   const spelling = hasAttachments
     ? { text: lastMessage.content, corrections: [] }
-    : spellChecker.correct(lastMessage.content);
+    : spellChecker.correct(lastMessage.content, messages.slice(0, -1).map(item => item.content).join(' '));
   const workingMessages = messages.slice();
   workingMessages[workingMessages.length - 1] = { ...lastMessage, content: spelling.text };
   const correctedQuestion = spelling.text;
