@@ -99,7 +99,7 @@ function createKnowledgeBase(source) {
     const minCoverage = originalQuery.length <= 2 ? 0.99
       : originalQuery.length <= 4 ? 0.66 : 0.5;
     return ranked
-      .filter(item => item.matched > 0 && item.coverage >= minCoverage && item.score >= 0.45)
+      .filter(item => item.matched > 0 && item.coverage >= minCoverage && item.score >= 0.18)
       .sort((a, b) => b.score - a.score)
       .slice(0, Math.max(1, Math.min(5, limit)));
   }
@@ -113,7 +113,7 @@ function createKnowledgeBase(source) {
       return { answer: 'Soy DUCK-IA, un proyecto de Banano Studio. Estoy en desarrollo y, por ahora, consulto una base de conocimiento propia y limitada. No tengo todavía razonamiento general.', source: 'identidad', found: true };
     }
     const results = search(question, 2);
-    if (!results.length || results[0].score < 0.35) {
+    if (!results.length || results[0].score < 0.18) {
       return {
         answer: 'Todavía no encuentro información suficiente sobre eso en mi base de conocimiento. Mi contenido actual incluye aprendizaje, matemáticas, ciencia, tecnología, escritura, medio ambiente, proyectos y pensamiento crítico.',
         source: 'sin-coincidencia', found: false

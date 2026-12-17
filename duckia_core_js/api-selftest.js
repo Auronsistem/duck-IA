@@ -43,6 +43,15 @@ async function main() {
 
   // Regression checks for the public-facing deterministic dialogue routes.
   const { respondToIntent } = require('./dialogue');
+  const { respondToReasoning, buildWebsite } = require('./reasoning');
+  const websiteClarification = respondToReasoning('crea un sitio web');
+  assert.equal(websiteClarification.source, 'reasoning-website-clarify');
+  const websiteGenerated = respondToReasoning('crea un sitio web para una cafetería');
+  assert.equal(websiteGenerated.source, 'reasoning-website-generated');
+  assert.match(websiteGenerated.answer, /<!doctype html>/i);
+  assert.match(websiteGenerated.answer, /cafetería/i);
+  assert.match(buildWebsite('<script>alert(1)</script>'), /&lt;script&gt;/i);
+
   assert.match(respondToIntent('hola').answer, /¡Hola!/);
   assert.match(respondToIntent('ok?').answer, /De acuerdo/);
   assert.match(respondToIntent('crea un sitio web').answer, /¿De qué será la página/);
@@ -120,6 +129,33 @@ async function main() {
   assert.equal(addition.statusCode, 200);
   assert.equal(addition.body.source, 'arithmetic');
   assert.match(addition.body.answer, /8/);
+
+  const plainAddition = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: '4+4' }] }
+  }, plainAddition);
+  assert.equal(plainAddition.statusCode, 200);
+  assert.equal(plainAddition.body.source, 'arithmetic');
+  assert.match(plainAddition.body.answer, /8/);
+
+  const websiteRequestWithTopic = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: 'crea un sitio web para una cafetería' }] }
+  }, websiteRequestWithTopic);
+  assert.equal(websiteRequestWithTopic.statusCode, 200);
+  assert.equal(websiteRequestWithTopic.body.source, 'reasoning-website-generated');
+  assert.match(websiteRequestWithTopic.body.answer, /<!doctype html>/i);
+
+  const websiteRequest = mockResponse();
+  await handler({
+    method: 'POST',
+    body: { messages: [{ role: 'user', content: 'crea un sitio web' }] }
+  }, websiteRequest);
+  assert.equal(websiteRequest.statusCode, 200);
+  assert.equal(websiteRequest.body.source, 'reasoning-website-clarify');
+  assert.match(websiteRequest.body.answer, /¿De qué será la página/);
 
   const parentheses = mockResponse();
   await handler({
