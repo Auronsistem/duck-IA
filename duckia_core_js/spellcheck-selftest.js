@@ -22,7 +22,7 @@ assert.equal(typo.corrections[0].from, 'velta');
 assert.equal(typo.corrections[0].to, 'vuelta');
 
 const common = checker.correct('qeu quiero aprender tecnolgia.');
-assert.equal(common.text, 'que quiero aprender tecnologia.');
+assert.equal(common.text, 'que quiero aprender tecnología.');
 
 const technical = checker.correct('TensorFlow y API permiten crear software.');
 assert.equal(technical.text, 'TensorFlow y API permiten crear software.');
