@@ -176,6 +176,13 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Si hay varias correcciones posibles, no modifica la palabra. Los términos con tilde y sin tilde se comparan sin alterar innecesariamente el texto original.
 - La corrección se ejecuta antes de matemáticas, diálogo y recuperación de conocimiento; los archivos adjuntos se mantienen intactos.
 
+## Etapa 33 — entrenamiento experimental ampliado
+
+- CI realiza ahora un entrenamiento reproducible de 100 pasos con mini-lotes, contexto de 16 tokens y arquitectura pequeña.
+- El pipeline conserva checkpoint, tokenizador, informe de entrenamiento y evaluación de validación como artefactos temporales.
+- Este entrenamiento sirve para medir estabilidad y observar la evolución de la pérdida; sigue siendo demasiado pequeño para afirmar que el modelo ya entiende conversaciones generales.
+- El modelo continúa fuera del chat público hasta que supere un conjunto de pruebas de calidad y revisión humana.
+
 ## Siguientes etapas técnicas
 
 1. Ampliar el corpus español con material propio o licencias que permitan entrenamiento; registrar fuente y procedencia.
