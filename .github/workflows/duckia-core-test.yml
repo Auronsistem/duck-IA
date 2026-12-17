@@ -65,6 +65,10 @@ jobs:
         run: node duckia_core_js/evaluate-transformer.js --data data/prepared_corpus.txt --model /tmp/duckia-transformer.json --tokenizer /tmp/duckia-transformer-tokenizer.json --report /tmp/duckia-transformer-evaluation.json
       - name: Validate Transformer evaluation metrics
         run: node duckia_core_js/evaluation-report-selftest.js /tmp/duckia-transformer-evaluation.json
+      - name: Generate production readiness gate
+        run: node duckia_core_js/readiness-gate.js --training /tmp/duckia-transformer.json.report.json --evaluation /tmp/duckia-transformer-evaluation.json --out /tmp/duckia-readiness.json
+      - name: Ensure experimental model is not production-ready
+        run: node duckia_core_js/readiness-gate-selftest.js /tmp/duckia-readiness.json
       - name: Evaluate the trained model
         run: node duckia_core_js/evaluate.js --data data/prepared_corpus.txt --model /tmp/duckia-checkpoint.json --tokenizer /tmp/duckia-tokenizer.json --report /tmp/duckia-evaluation.json
       - name: Save trained model artifact
@@ -79,5 +83,6 @@ jobs:
             /tmp/duckia-transformer-tokenizer.json
             /tmp/duckia-transformer-evaluation.json
             /tmp/duckia-transformer.json.report.json
+            /tmp/duckia-readiness.json
           if-no-files-found: error
           retention-days: 14
