@@ -10,6 +10,7 @@ on:
       - 'index.html'
       - 'data/corpus.txt'
       - 'data/knowledge_extra.txt'
+      - 'data/vocabulary_technical_es.txt'
       - 'data/sources.json'
       - 'api/chat.js'
       - 'package.json'
