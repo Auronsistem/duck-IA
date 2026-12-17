@@ -12,13 +12,13 @@ on:
       - 'data/knowledge_extra.txt'
       - 'api/chat.js'
       - 'package.json'
-      - 'package.json'
       - '.github/workflows/duckia-core-test.yml'
   pull_request:
     paths:
       - 'duckia_core_js/**'
       - 'api/chat.js'
       - 'data/corpus.txt'
+      - 'package.json'
       - '.github/workflows/duckia-core-test.yml'
 
 permissions:
@@ -50,6 +50,10 @@ jobs:
         run: node duckia_core_js/prepare-corpus.js
       - name: Train the starter model
         run: node duckia_core_js/train.js --data data/prepared_corpus.txt --steps 1200 --out /tmp/duckia-checkpoint.json --tokenizer-out /tmp/duckia-tokenizer.json
+      - name: Train the JavaScript Transformer smoke model
+        run: node duckia_core_js/train-transformer.js --data data/prepared_corpus.txt --steps 8 --sequence-length 8 --d-model 16 --heads 4 --layers 1 --ff-dim 32 --out /tmp/duckia-transformer.json --tokenizer-out /tmp/duckia-transformer-tokenizer.json
+      - name: Evaluate the JavaScript Transformer smoke model
+        run: node duckia_core_js/evaluate-transformer.js --data data/prepared_corpus.txt --model /tmp/duckia-transformer.json --tokenizer /tmp/duckia-transformer-tokenizer.json --report /tmp/duckia-transformer-evaluation.json
       - name: Evaluate the trained model
         run: node duckia_core_js/evaluate.js --data data/prepared_corpus.txt --model /tmp/duckia-checkpoint.json --tokenizer /tmp/duckia-tokenizer.json --report /tmp/duckia-evaluation.json
       - name: Save trained model artifact
@@ -60,5 +64,8 @@ jobs:
             /tmp/duckia-checkpoint.json
             /tmp/duckia-tokenizer.json
             /tmp/duckia-evaluation.json
+            /tmp/duckia-transformer.json
+            /tmp/duckia-transformer-tokenizer.json
+            /tmp/duckia-transformer-evaluation.json
           if-no-files-found: error
           retention-days: 14
