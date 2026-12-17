@@ -183,6 +183,13 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - Este entrenamiento sirve para medir estabilidad y observar la evolución de la pérdida; sigue siendo demasiado pequeño para afirmar que el modelo ya entiende conversaciones generales.
 - El modelo continúa fuera del chat público hasta que supere un conjunto de pruebas de calidad y revisión humana.
 
+## Etapa 34 — puerta de calidad antes de producción
+
+- Se añadió una puerta automática que exige corpus amplio y aprobado, más pasos de entrenamiento, una arquitectura mayor, métricas de validación y revisión humana.
+- La puerta registra cada criterio y las razones por las que el modelo no está listo.
+- CI verifica expresamente que el Transformer experimental actual siga bloqueado y no se use en el chat público.
+- La precisión de siguiente token no equivale a comprensión ni factualidad; la revisión humana y las pruebas de seguridad son obligatorias.
+
 ## Siguientes etapas técnicas
 
 1. Ampliar el corpus español con material propio o licencias que permitan entrenamiento; registrar fuente y procedencia.
