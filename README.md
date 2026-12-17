@@ -168,6 +168,14 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - CI comprueba que el conjunto contenga suficientes turnos de usuario y de DUCK-IA.
 - Los ejemplos sintéticos ayudan a enseñar el formato de conversación; no sustituyen un conjunto grande y diverso de instrucciones revisadas.
 
+## Etapa 32 — corrección ortográfica contextual en JavaScript
+
+- Se añadió un corrector conservador que usa vocabulario local, frecuencia y contexto de palabras cercanas.
+- Corrige errores claros como «velta» → «vuelta» y «compulador» → «compilador», y muestra qué interpretación aplicó.
+- Protege siglas, nombres técnicos con mayúsculas internas y nombres propios en mayúscula inicial cuando no hay una corrección explícita.
+- Si hay varias correcciones posibles, no modifica la palabra. Los términos con tilde y sin tilde se comparan sin alterar innecesariamente el texto original.
+- La corrección se ejecuta antes de matemáticas, diálogo y recuperación de conocimiento; los archivos adjuntos se mantienen intactos.
+
 ## Siguientes etapas técnicas
 
 1. Ampliar el corpus español con material propio o licencias que permitan entrenamiento; registrar fuente y procedencia.
