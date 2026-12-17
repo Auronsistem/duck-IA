@@ -190,6 +190,15 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - CI verifica expresamente que el Transformer experimental actual siga bloqueado y no se use en el chat público.
 - La precisión de siguiente token no equivale a comprensión ni factualidad; la revisión humana y las pruebas de seguridad son obligatorias.
 
+## Etapa 35 — ampliación del conocimiento original en español
+
+- Se incorporaron cuatro corpus originales: lingüística y comunicación; informática y sistemas; matemáticas y estadística; historia, geografía, economía y sociedad.
+- Cada corpus está registrado en `data/sources.json` con autoría del proyecto, licencia de contenido original y aprobación explícita.
+- El preparador elimina párrafos duplicados, genera hashes SHA-256 y registra la procedencia de cada fuente.
+- Las pruebas comprueban que los ocho corpus estén aprobados y que el material nuevo aparezca en el corpus preparado.
+- El corpus ampliado se usa en el entrenamiento experimental de CI. El Transformer sigue bloqueado para producción hasta superar evaluaciones mucho mayores y revisión humana.
+- El material es educativo e introductorio; no sustituye fuentes especializadas ni se presenta como cobertura exhaustiva.
+
 ## Siguientes etapas técnicas
 
 1. Ampliar el corpus español con material propio o licencias que permitan entrenamiento; registrar fuente y procedencia.
