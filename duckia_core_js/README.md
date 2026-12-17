@@ -31,7 +31,7 @@ Requisitos: Node.js 18 o superior y una computadora con CPU.
 Desde la raíz del repositorio:
 
 ```cmd
-node duckia_core_js/prepare-corpus.js\nnode duckia_core_js/train-transformer.js --data data/prepared_corpus.txt --steps 1000 --sequence-length 32 --d-model 32 --heads 4 --layers 1
+node duckia_core_js/prepare-corpus.js\nnode duckia_core_js/train-transformer.js --data data/prepared_corpus.txt --steps 1000 --batch-size 4 --sequence-length 32 --d-model 32 --heads 4 --layers 1
 ```
 
 El entrenamiento crea un checkpoint JSON y su tokenizador en las rutas indicadas por `--out` y `--tokenizer-out`. El modelo se mantiene experimental y no se usa en el chat público. El corpus de entrenamiento debe ser texto propio o material cuyo uso esté autorizado. No añadas contraseñas, datos personales ni conversaciones privadas.
