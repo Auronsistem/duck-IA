@@ -1,0 +1,59 @@
+DUCK-IA — MATEMÁTICAS, LÓGICA Y ESTADÍSTICA
+Material educativo original redactado para el proyecto.
+
+ARITMÉTICA Y ÁLGEBRA
+Los números naturales se utilizan para contar y ordenar. Los enteros incluyen números negativos, el cero y los positivos. Los racionales pueden expresarse como cociente de enteros con denominador distinto de cero.
+Un número irracional no puede expresarse como fracción exacta de dos enteros. Su representación decimal es infinita y no periódica. La raíz cuadrada de dos es un ejemplo clásico.
+El valor absoluto de un número representa su distancia al cero en la recta numérica. Por eso nunca es negativo.
+Las propiedades conmutativa y asociativa permiten reorganizar sumas y productos. La propiedad distributiva relaciona multiplicación con suma y es fundamental para desarrollar expresiones algebraicas.
+Una potencia representa una multiplicación repetida cuando el exponente es entero positivo. Las reglas de exponentes permiten simplificar productos y cocientes con la misma base bajo las condiciones correspondientes.
+Una raíz es una operación inversa de una potencia en un dominio determinado. En los números reales, la raíz cuadrada principal de un número no negativo es no negativa.
+Una razón compara dos cantidades mediante una división. Una proporción expresa la igualdad entre dos razones y permite resolver problemas de escala y semejanza.
+El porcentaje es una razón cuyo denominador es cien. Para encontrar el diez por ciento de una cantidad se multiplica esa cantidad por 0,10.
+Una ecuación lineal de una incógnita puede escribirse como ax + b = c. Si a no es cero, se despeja x mediante operaciones equivalentes en ambos lados.
+Un sistema de ecuaciones contiene varias ecuaciones que comparten incógnitas. Puede resolverse por sustitución, eliminación o métodos matriciales, dependiendo del tamaño y la estructura.
+Una desigualdad compara expresiones mediante símbolos como menor que o mayor que. Al multiplicar o dividir ambos lados por un número negativo, el sentido de la desigualdad se invierte.
+Una función asigna a cada elemento de su dominio exactamente un elemento del codominio. El dominio contiene entradas permitidas y la imagen contiene resultados que realmente se obtienen.
+La pendiente de una recta mide el cambio vertical respecto al cambio horizontal. Una pendiente positiva indica crecimiento de la variable dependiente cuando aumenta la independiente.
+Una función cuadrática tiene una expresión polinómica de grado dos. Su gráfica es una parábola y sus raíces representan los puntos donde la función vale cero.
+Un polinomio es una suma finita de términos con coeficientes y potencias enteras no negativas de una variable. El grado es el mayor exponente con coeficiente no nulo.
+La factorización expresa una cantidad como producto de factores. Puede facilitar la simplificación, la resolución de ecuaciones y el estudio de raíces.
+
+GEOMETRÍA Y TRIGONOMETRÍA
+La geometría estudia propiedades y relaciones de figuras, distancias, ángulos y espacios. La geometría euclidiana describe el plano y el espacio ordinarios bajo sus postulados.
+Un triángulo tiene tres lados y la suma de sus ángulos interiores es 180 grados en geometría euclidiana plana. Puede clasificarse por lados o por ángulos.
+El teorema de Pitágoras establece que en un triángulo rectángulo el cuadrado de la hipotenusa es igual a la suma de los cuadrados de los catetos.
+El área mide una superficie y se expresa en unidades cuadradas. El perímetro mide la longitud del contorno y se expresa en unidades lineales.
+La circunferencia es el conjunto de puntos a una distancia fija de un centro. El círculo es la región plana limitada por esa circunferencia.
+El volumen mide el espacio ocupado por un cuerpo tridimensional. Sus unidades son cúbicas y dependen de la escala de longitud utilizada.
+La semejanza conserva los ángulos y las proporciones entre lados correspondientes. La congruencia conserva forma y tamaño.
+El seno, coseno y tangente relacionan ángulos y lados de un triángulo rectángulo. También se definen mediante la circunferencia unitaria.
+Los radianes miden ángulos mediante la relación entre longitud de arco y radio. Una vuelta completa equivale a 2π radianes o 360 grados.
+Un vector en el plano puede representarse por dos componentes. Su longitud se obtiene mediante el teorema de Pitágoras y su dirección depende de la relación entre componentes.
+
+CÁLCULO Y ÁLGEBRA LINEAL
+Un límite describe el valor al que se aproxima una función cuando la variable se acerca a un punto. El límite no siempre coincide con el valor de la función en ese punto.
+La continuidad en un punto requiere que la función esté definida allí, que exista el límite y que ambos valores coincidan.
+La derivada mide la tasa de cambio instantánea de una función respecto de su variable. Geométricamente representa la pendiente de la recta tangente cuando esta existe.
+La regla de la cadena permite derivar funciones compuestas. La regla del producto y la del cociente permiten derivar multiplicaciones y divisiones de funciones.
+Una integral definida acumula una cantidad a lo largo de un intervalo. En condiciones adecuadas, el teorema fundamental del cálculo relaciona integración y derivación.
+Una matriz es una disposición rectangular de elementos. Las matrices representan transformaciones lineales, sistemas de ecuaciones y datos estructurados.
+El determinante es un escalar asociado a una matriz cuadrada. Si el determinante es distinto de cero, la matriz es invertible.
+Un espacio vectorial es un conjunto cuyos elementos pueden sumarse y multiplicarse por escalares cumpliendo axiomas específicos. Los vectores no tienen que representar necesariamente flechas físicas.
+Los valores propios y vectores propios describen direcciones que una transformación lineal conserva, salvo por un factor de escala. Aparecen en sistemas dinámicos, análisis de datos y física.
+
+PROBABILIDAD Y ESTADÍSTICA
+La estadística descriptiva resume datos mediante tablas, gráficos y medidas. La estadística inferencial utiliza muestras para estimar características de una población y cuantificar incertidumbre.
+La media aritmética es la suma de los valores dividida entre el número de observaciones. Es sensible a valores extremos.
+La mediana es el valor central al ordenar los datos. Es menos sensible que la media a observaciones muy grandes o pequeñas.
+La moda es el valor o categoría que aparece con mayor frecuencia. Un conjunto puede tener una moda, varias o ninguna moda única.
+El rango es la diferencia entre el valor máximo y el mínimo. La varianza y la desviación estándar describen dispersión respecto a la media.
+Una población es el conjunto que se desea estudiar y una muestra es un subconjunto observado. El muestreo aleatorio puede ayudar a reducir ciertos sesgos de selección.
+La probabilidad de un evento se encuentra entre cero y uno. Cero representa imposibilidad dentro del modelo y uno representa certeza.
+La probabilidad condicional mide la probabilidad de un evento cuando se sabe que otro ha ocurrido. La independencia implica que conocer un evento no cambia la probabilidad del otro.
+Una distribución de probabilidad describe los valores posibles de una variable aleatoria y las probabilidades asociadas. Las distribuciones discretas y continuas se describen de formas distintas.
+La distribución normal es una distribución continua simétrica con forma de campana. Su media y desviación estándar determinan su posición y dispersión.
+Una correlación mide asociación entre variables. Su valor no basta para concluir que una variable causa cambios en otra.
+Un intervalo de confianza es un procedimiento que, bajo supuestos definidos, genera intervalos que cubren el parámetro verdadero con una frecuencia de largo plazo determinada. No significa que una probabilidad posterior simple se aplique automáticamente a un intervalo ya calculado.
+Un valor p mide cuán incompatibles serían los datos observados con una hipótesis nula bajo un modelo estadístico. No es la probabilidad de que la hipótesis nula sea verdadera.
+El sobreajuste ocurre cuando un modelo aprende particularidades del conjunto de entrenamiento que no se generalizan bien a datos nuevos. Separar datos de entrenamiento y validación ayuda a detectarlo.
