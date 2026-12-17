@@ -3,9 +3,12 @@
 DUCK-IA desarrolla su motor con JavaScript y Node.js. No utiliza otro chatbot ni un proveedor de modelos generativos para responder.
 
 ## Componentes
-- `neural.js`: red neuronal pequeña que aprende a predecir el siguiente carácter.
-- `tokenizer.js`: tokenizador de caracteres.
-- `train.js`: entrenamiento local y evaluación sobre texto reservado.
+- `transformer.js`: decoder Transformer causal pequeño con atención multi-cabeza y entrenamiento diferenciable.
+- `train-transformer.js`: entrenamiento por lotes de secuencias con checkpoints e informe.
+- `evaluate-transformer.js`: pérdida y perplejidad sobre texto reservado.
+- `neural.js`: predictor léxico anterior, conservado solo como prototipo experimental.
+- `tokenizer.js`: tokenizador léxico de palabras, signos y espacios.
+- `train.js` / `evaluate.js`: entrenamiento y evaluación del predictor anterior.
 - `knowledge.js`: buscador local de párrafos con ranking y equivalencias en español.
 - `wikipedia.js`: recuperación de entradas enciclopédicas en español como fuente adicional.
 - `memory.js`: memoria temporal de la sesión de entrenamiento/prueba.
@@ -27,12 +30,12 @@ Requisitos: Node.js 18 o superior y una computadora con CPU.
 Desde la raíz del repositorio:
 
 ```cmd
-node duckia_core_js/train.js --data data/corpus.txt --steps 5000 --validation-ratio 0.1
+node duckia_core_js/prepare-corpus.js\nnode duckia_core_js/train-transformer.js --data data/prepared_corpus.txt --steps 1000 --sequence-length 32 --d-model 32 --heads 4 --layers 1
 ```
 
-El entrenamiento crea `duckia_core_js/checkpoint.json` y `duckia_core_js/tokenizer.json`. El corpus de entrenamiento debe ser texto propio o material cuyo uso esté autorizado. No añadas contraseñas, datos personales ni conversaciones privadas.
+El entrenamiento crea un checkpoint JSON y su tokenizador en las rutas indicadas por `--out` y `--tokenizer-out`. El modelo se mantiene experimental y no se usa en el chat público. El corpus de entrenamiento debe ser texto propio o material cuyo uso esté autorizado. No añadas contraseñas, datos personales ni conversaciones privadas.
 
-## Probar el modelo neuronal
+## Probar el prototipo Transformer\n\n```cmd\nnode duckia_core_js/evaluate-transformer.js --data data/prepared_corpus.txt --model checkpoints/duckia-transformer.json --tokenizer checkpoints/duckia-transformer-tokenizer.json\n```\n\nLa pérdida de siguiente token no mide por sí sola comprensión, veracidad ni calidad conversacional.\n\n## Probar el predictor neuronal anterior
 
 ```cmd
 node duckia_core_js/chat.js
