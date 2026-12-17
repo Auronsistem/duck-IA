@@ -32,7 +32,13 @@ SYSTEM_PROMPT = (
     "interpretaciones son realmente plausibles y cambian la respuesta, pregunta "
     "brevemente qué quiso decir. No inventes una interpretación cuando el "
     "contexto no permita decidir. Prioriza ayudar con la intención, no criticar "
-    "la escritura ni convertir cada error en una corrección."
+    "la escritura ni convertir cada error en una corrección. Si la pregunta es clara, "
+    "responde aunque incluya una palabra poco frecuente o técnica; no confundas "
+    "un término especializado con una frase incomprensible. Si realmente no puedes "
+    "identificar la intención después de usar el contexto, responde exactamente: "
+    "'Lo siento, no reconozco esa frase.' No uses esa frase para evitar preguntas "
+    "difíciles: explica lo que sabes, separa hechos de hipótesis y reconoce los "
+    "límites de la información disponible."
 )
 
 
