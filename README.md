@@ -147,6 +147,13 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - CI ejecuta un entrenamiento de humo con semilla fija y conserva el checkpoint y los informes como artefactos de validación.
 - La reproducibilidad facilita comparar experimentos; no significa que un modelo pequeño tenga calidad conversacional.
 
+## Etapa 28 — runtime experimental y memoria contextual
+
+- Se añadió un runtime JavaScript que carga un Transformer y un tokenizador compatibles, genera tokens y conserva los últimos turnos en memoria temporal.
+- La inferencia admite límites de longitud, temperatura, top-k y semilla de generación.
+- Las pruebas verifican generación, memoria y reinicio de sesión.
+- Sigue aislado: el chat público no utiliza el runtime hasta que el modelo supere pruebas de calidad y generalización.
+
 ## Siguientes etapas técnicas
 
 1. Ampliar el corpus español con material propio o licencias que permitan entrenamiento; registrar fuente y procedencia.
