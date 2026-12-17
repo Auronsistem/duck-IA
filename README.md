@@ -161,6 +161,13 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 - CI valida que las métricas sean finitas y estén dentro de sus rangos matemáticos.
 - Estas métricas miden predicción de tokens; no reemplazan pruebas de comprensión, factualidad, seguridad ni revisión humana.
 
+## Etapa 31 — ejemplos de instrucciones y conversación
+
+- Se añadieron ejemplos originales de diálogo en español para saludos, preguntas, definiciones, ortografía contextual, aclaraciones, matemáticas, programación y reconocimiento de frases desconocidas.
+- Los ejemplos se registran como una fuente autorizada del corpus y se incorporan al entrenamiento, pero no se mezclan con la base de recuperación factual del chat.
+- CI comprueba que el conjunto contenga suficientes turnos de usuario y de DUCK-IA.
+- Los ejemplos sintéticos ayudan a enseñar el formato de conversación; no sustituyen un conjunto grande y diverso de instrucciones revisadas.
+
 ## Siguientes etapas técnicas
 
 1. Ampliar el corpus español con material propio o licencias que permitan entrenamiento; registrar fuente y procedencia.
