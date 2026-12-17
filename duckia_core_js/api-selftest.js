@@ -122,6 +122,7 @@ async function main() {
   }, unknown);
   assert.equal(unknown.statusCode, 200);
   assert.equal(unknown.body.found, false);
+  assert.equal(unknown.body.answer, 'Lo siento, no reconozco esa frase.');
 
   const addition = mockResponse();
   await handler({
