@@ -208,9 +208,10 @@ function answerFromAttachments(content) {
 async function askPythonBrain(req, messages) {
   if (process.env.DUCKIA_PYTHON_BRAIN_ENABLED !== '1') return null;
   const secret = process.env.DUCKIA_INTERNAL_SECRET;
-  const host = String(req.headers?.host || req.headers?.['x-forwarded-host'] || '').split(',')[0].trim();
-  if (!secret || !host) return null;
-  const protocol = String(req.headers?.['x-forwarded-proto'] || (host.startsWith('localhost') ? 'http' : 'https')).split(',')[0].trim();
+  const requestHost = String(req.headers?.host || '').split(',')[0].trim();
+  const host = String(process.env.VERCEL_URL || requestHost).trim();
+  if (!secret || !host || /[\\s/@]/.test(host)) return null;
+  const protocol = host.startsWith('localhost') ? 'http' : 'https';
   try {
     const endpoint = new URL('/api/brain', protocol + '://' + host);
     const response = await fetch(endpoint, {
