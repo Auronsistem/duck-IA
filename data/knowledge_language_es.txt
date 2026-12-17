@@ -1,0 +1,45 @@
+DUCK-IA — LENGUAJE, LINGÜÍSTICA Y COMUNICACIÓN
+Material educativo original redactado para el proyecto.
+
+FONÉTICA, FONOLOGÍA Y MORFOLOGÍA
+La lingüística estudia científicamente el lenguaje humano. Sus ramas analizan los sonidos, la estructura de las palabras, la formación de oraciones, el significado y el uso del lenguaje en situaciones sociales.
+La fonética estudia las propiedades físicas de los sonidos del habla: cómo se producen, cómo se transmiten y cómo se perciben. La fonología estudia cómo una lengua organiza esos sonidos y qué diferencias permiten distinguir palabras.
+Un fonema es una unidad sonora abstracta capaz de distinguir significados en una lengua. Los sonidos concretos que pronunciamos pueden variar según la región, la persona y el contexto sin que necesariamente cambie el fonema.
+La morfología analiza la estructura interna de las palabras. Un morfema es una unidad mínima con significado o función gramatical. En «niñas», por ejemplo, se pueden distinguir una base léxica y marcas gramaticales de género y número.
+La derivación forma palabras nuevas mediante prefijos o sufijos. La composición combina elementos léxicos, como ocurre en «paraguas». La flexión modifica una palabra para expresar rasgos gramaticales como número, persona, tiempo o modo.
+La sintaxis estudia cómo se combinan las palabras para formar grupos y oraciones. El orden de los elementos, la concordancia y las relaciones gramaticales contribuyen a interpretar una frase.
+La concordancia es la correspondencia gramatical entre elementos relacionados. En español, un sustantivo y sus determinantes y adjetivos suelen concordar en género y número: «las casas blancas».
+La semántica estudia el significado lingüístico. La pragmática estudia cómo se interpreta un enunciado en una situación concreta, teniendo en cuenta intención, contexto, conocimientos compartidos y relaciones entre hablantes.
+La polisemia ocurre cuando una palabra tiene varios sentidos relacionados. La homonimia se da cuando formas iguales tienen significados distintos que no necesariamente comparten origen. El contexto ayuda a elegir la interpretación adecuada.
+La sinonimia es una relación de semejanza de significado, pero los sinónimos rara vez son intercambiables en todos los contextos. «Empezar» y «comenzar» son cercanos, aunque las preferencias pueden variar según el registro.
+La antonimia relaciona expresiones con significados opuestos en una dimensión. Algunos pares son graduales, como «frío» y «caliente»; otros expresan relaciones complementarias, como «encendido» y «apagado».
+Un campo semántico agrupa palabras relacionadas por un área de significado. «Roble», «pino» y «cedro» pertenecen al campo de los árboles. Las relaciones semánticas ayudan a organizar vocabulario.
+La deixis utiliza expresiones cuyo referente depende de la situación comunicativa. «Yo», «aquí» y «mañana» requieren conocer quién habla, dónde y cuándo para identificar su referencia.
+La anáfora retoma una expresión mencionada antes. En «Lucía encontró un libro y lo leyó», el pronombre «lo» se refiere al libro. Resolver estas referencias ayuda a comprender textos extensos.
+La cohesión conecta las partes de un texto mediante pronombres, conectores, repeticiones controladas y relaciones léxicas. La coherencia se refiere a que las ideas formen un conjunto comprensible y pertinente.
+Los conectores expresan relaciones entre ideas. «Sin embargo» introduce contraste; «por tanto» presenta una consecuencia; «además» añade información; «por ejemplo» introduce una ilustración.
+El registro lingüístico adapta la comunicación al propósito, la audiencia y la situación. Una conversación informal, un informe técnico y una solicitud administrativa pueden tratar el mismo tema con vocabulario y estructura diferentes.
+
+ORTOGRAFÍA Y CORRECCIÓN
+La tilde diacrítica distingue algunas palabras que se escriben igual, como «tú» pronombre y «tu» posesivo, o «él» pronombre y «el» artículo. La tilde también sigue reglas generales de acentuación.
+Las palabras agudas llevan la sílaba tónica en la última sílaba y se acentúan gráficamente cuando terminan en vocal, n o s. Las llanas llevan la fuerza en la penúltima sílaba y se tildan cuando no terminan en vocal, n o s. Las esdrújulas llevan siempre tilde.
+Los signos de interrogación y exclamación en español se escriben al inicio y al final del enunciado. La puntuación organiza el texto y permite reconocer preguntas, exclamaciones, incisos y límites entre oraciones.
+La coma puede separar elementos de una enumeración, marcar ciertos incisos y señalar algunos conectores. No debe colocarse automáticamente entre sujeto y verbo cuando forman una unidad sintáctica.
+El punto y coma puede separar elementos complejos de una enumeración o relacionar oraciones cercanas. El punto cierra una oración o un texto, mientras que los dos puntos introducen explicaciones, enumeraciones o citas.
+Una corrección ortográfica debe considerar el contexto. Una palabra poco frecuente no es necesariamente un error: puede ser un tecnicismo, un nombre propio, una variedad regional o una forma válida.
+La corrección automática debe distinguir errores claros de ambigüedades. Si dos palabras posibles encajan en la oración, es preferible preguntar o conservar la forma original antes que cambiar el sentido.
+Una revisión útil comprueba ortografía, gramática, puntuación, claridad y adecuación al público. No debe sustituir automáticamente la voz ni la intención de quien escribe.
+La traducción busca transmitir el sentido y la función del texto de origen. Una traducción palabra por palabra puede fallar cuando hay expresiones idiomáticas, diferencias culturales o estructuras gramaticales distintas.
+Una expresión idiomática tiene un significado convencional que no siempre se obtiene sumando los significados literales de sus palabras. Por eso se interpreta dentro de su contexto cultural y lingüístico.
+
+ARGUMENTACIÓN Y COMPRENSIÓN LECTORA
+Una tesis es la idea principal que un texto argumentativo intenta defender. Las razones explican por qué se sostiene esa tesis y las evidencias aportan datos, ejemplos o fuentes que permiten evaluarla.
+Un argumento válido conserva la relación lógica entre premisas y conclusión. La validez formal no garantiza que las premisas sean verdaderas; también se debe evaluar la calidad de la información inicial.
+Una generalización apresurada extrae una conclusión amplia a partir de pocos casos. Para evitarla, se debe examinar el tamaño y la representatividad de la muestra.
+Un falso dilema presenta dos opciones como si fueran las únicas posibles cuando existen alternativas adicionales. Identificar opciones omitidas ayuda a razonar con mayor precisión.
+Confundir correlación con causalidad es un error frecuente. Que dos fenómenos aparezcan juntos no demuestra que uno cause el otro; puede existir una tercera variable o una coincidencia.
+Una fuente debe evaluarse por su autoría, evidencia, método, fecha, propósito y posibles conflictos de interés. Una página bien diseñada no es necesariamente fiable.
+La lectura crítica distingue la afirmación principal, las pruebas ofrecidas, los supuestos implícitos y las conclusiones. También considera qué información falta para evaluar la afirmación.
+Un resumen conserva las ideas esenciales de un texto y elimina detalles secundarios sin alterar el sentido. Debe evitar añadir opiniones o datos que no aparecen en el original.
+Una paráfrasis expresa una idea con palabras propias y mantiene su significado. Cuando la idea procede de otra obra, cambiar las palabras no elimina la necesidad de reconocer la fuente.
+Una cita reproduce de manera identificable palabras de otra persona y debe respetar las reglas de atribución aplicables. La extensión y el uso permitido dependen de la legislación y la licencia correspondiente.
