@@ -75,7 +75,7 @@ function createSpellChecker(source) {
     byLength.get(key).push({ word, frequency });
   }
 
-  function chooseCandidate(word, previous, next) {
+  function chooseCandidate(word, previous, next, contextWords) {
     if (word.length < 4 || frequencies.has(word) || SAFE_WORDS.has(word)) return null;
     const maximum = word.length >= 9 ? 2 : 1;
     const candidates = [];
@@ -85,7 +85,8 @@ function createSpellChecker(source) {
         if (distance > 0 && distance <= maximum) {
           const leftContext = previous ? bigrams.get(previous + ' ' + candidate.word) || 0 : 0;
           const rightContext = next ? bigrams.get(candidate.word + ' ' + next) || 0 : 0;
-          const contextScore = Math.log1p(leftContext) + Math.log1p(rightContext);
+          const repeatedContext = contextWords.reduce((count, token) => count + (token === candidate.word ? 1 : 0), 0);
+          const contextScore = Math.log1p(leftContext) + Math.log1p(rightContext) + 2.5 * Math.log1p(repeatedContext);
           candidates.push({
             ...candidate,
             distance,
@@ -104,9 +105,10 @@ function createSpellChecker(source) {
     return best.word;
   }
 
-  function correct(text) {
+  function correct(text, contextText = '') {
     const original = String(text || '');
     const matches = [...original.matchAll(WORD_RE)];
+    const contextWords = (String(contextText || '').match(WORD_RE) || []).map(normalizeWord);
     const replacements = [];
     for (let index = 0; index < matches.length; index++) {
       const match = matches[index];
@@ -117,9 +119,9 @@ function createSpellChecker(source) {
       let replacement = COMMON_CORRECTIONS.get(normalizedWord);
       if (!replacement && titleCase) continue;
       if (!replacement) {
-        const previous = index > 0 ? normalizeWord(matches[index - 1][0]) : '';
+        const previous = index > 0 ? normalizeWord(matches[index - 1][0]) : (contextWords[contextWords.length - 1] || '');
         const next = index + 1 < matches.length ? normalizeWord(matches[index + 1][0]) : '';
-        replacement = chooseCandidate(normalizedWord, previous, next);
+        replacement = chooseCandidate(normalizedWord, previous, next, contextWords);
       }
       if (replacement && replacement !== normalizedWord) {
         const value = preserveCase(word, replacement);
