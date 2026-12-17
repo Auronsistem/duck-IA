@@ -1,0 +1,21 @@
+{
+  "format": "duckia-source-manifest-v1",
+  "sources": [
+    {
+      "file": "data/corpus.txt",
+      "title": "Corpus educativo original de Duck-IA",
+      "author": "Banano Studio",
+      "license": "Contenido original del proyecto",
+      "sourceUrl": "",
+      "approved": true
+    },
+    {
+      "file": "data/knowledge_extra.txt",
+      "title": "Conocimiento educativo complementario de Duck-IA",
+      "author": "Banano Studio",
+      "license": "Contenido original del proyecto",
+      "sourceUrl": "",
+      "approved": true
+    }
+  ]
+}
