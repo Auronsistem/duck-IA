@@ -1,0 +1,68 @@
+DUCK-IA — INFORMÁTICA, PROGRAMACIÓN Y SISTEMAS
+Material educativo original redactado para el proyecto.
+
+FUNDAMENTOS DE PROGRAMACIÓN
+Un programa es un conjunto de instrucciones que una computadora ejecuta para realizar una tarea. Un lenguaje de programación proporciona reglas para expresar esas instrucciones de manera estructurada.
+Una variable asocia un nombre con un valor. Una constante representa un valor que el programa no debe reasignar durante el ámbito en el que se define. Los tipos de datos describen qué clase de valores se manipulan.
+Los tipos primitivos habituales incluyen números, cadenas de texto y valores booleanos. Las estructuras compuestas permiten organizar colecciones y objetos con varias propiedades.
+Una función encapsula una tarea y puede recibir parámetros y devolver un resultado. Separar un programa en funciones facilita probar, reutilizar y mantener el código.
+El ámbito de una variable determina desde qué partes del programa puede consultarse. Las variables locales limitan el alcance de un dato y reducen dependencias accidentales.
+Una condición ejecuta una rama u otra según el resultado de una expresión lógica. Un bucle repite instrucciones mientras se cumpla una condición o mientras queden elementos por procesar.
+Un algoritmo debe tener entradas definidas, pasos finitos y un resultado esperado. Antes de implementarlo conviene probarlo con ejemplos pequeños y casos límite.
+Una estructura de datos organiza información para permitir operaciones concretas. Las listas conservan secuencias, las pilas siguen el principio de último en entrar primero en salir y las colas suelen seguir el principio de primero en entrar primero en salir.
+Un árbol representa relaciones jerárquicas entre nodos. Un grafo representa entidades y conexiones; puede ser dirigido o no dirigido, ponderado o no ponderado.
+Una tabla hash asocia claves con valores mediante una función hash. Las colisiones ocurren cuando varias claves producen una misma posición y deben resolverse mediante una estrategia apropiada.
+La recursión ocurre cuando una función se llama a sí misma para resolver subproblemas. Debe existir un caso base que detenga las llamadas y evite una recursión infinita.
+La complejidad temporal describe cómo crece el trabajo de un algoritmo con el tamaño de entrada. La notación O grande expresa una cota asintótica y ayuda a comparar el crecimiento, no el tiempo exacto en una computadora concreta.
+La complejidad espacial describe cómo crece la memoria adicional utilizada por un algoritmo. Optimizar tiempo y memoria puede implicar compromisos diferentes.
+Las pruebas unitarias verifican unidades pequeñas de código. Las pruebas de integración comprueban la interacción entre componentes. Las pruebas de extremo a extremo examinan flujos completos desde la perspectiva de uso.
+Una prueba debe comprobar resultados esperados y también casos límite, entradas inválidas y errores previsibles. Una prueba que solo repite la implementación puede no detectar defectos de diseño.
+La depuración consiste en localizar y corregir defectos. Un proceso ordenado reproduce el error, reduce el caso, observa el estado, formula una hipótesis, aplica un cambio pequeño y vuelve a probar.
+
+JAVASCRIPT Y APLICACIONES WEB
+JavaScript es un lenguaje que se ejecuta en navegadores y también en entornos de servidor. Permite responder a eventos, transformar datos, actualizar interfaces y construir servicios.
+ECMAScript define el estándar del lenguaje JavaScript. Los navegadores y los entornos de ejecución implementan versiones del estándar con diferencias de compatibilidad que conviene comprobar.
+Una promesa representa el resultado futuro de una operación asíncrona. Puede resolverse o rechazarse. async y await permiten escribir flujos asíncronos con una sintaxis más legible.
+Una excepción representa una condición de error que interrumpe el flujo normal. try y catch permiten manejar errores esperados, registrar contexto útil y responder de manera controlada.
+JSON es un formato textual para representar datos estructurados. Admite objetos, arreglos, cadenas, números, booleanos y valores nulos, pero no funciones ni referencias circulares.
+HTTP es un protocolo de comunicación entre clientes y servidores. Los métodos describen la intención de una solicitud y los códigos de estado comunican el resultado general.
+Una API define una interfaz para que sistemas de software intercambien datos o soliciten operaciones. Una buena API documenta entradas, salidas, errores, autenticación y límites de uso.
+REST es un estilo arquitectónico que organiza interacciones alrededor de recursos y utiliza convenciones de HTTP. No toda API HTTP es necesariamente REST.
+El navegador aplica una política de mismo origen que limita cómo un documento puede interactuar con recursos de otro origen. CORS permite que un servidor indique qué orígenes pueden acceder a determinadas respuestas.
+El DOM representa la estructura de un documento web como un árbol de nodos. JavaScript puede consultar y modificar ese árbol para actualizar la página.
+CSS controla la presentación de documentos web. El modelo de caja, flexbox y grid ayudan a organizar tamaños, espacios y distribución adaptable.
+El diseño adaptable permite que una interfaz funcione en pantallas de diferentes tamaños. Se logra mediante diseños flexibles, consultas de medios y contenido que prioriza la legibilidad.
+Una aplicación web progresiva puede ofrecer capacidades como instalación, caché y experiencia similar a una aplicación, según las funciones compatibles con el navegador y el sistema operativo.
+Un service worker puede interceptar solicitudes y gestionar caché para permitir experiencias más rápidas o ciertas funciones sin conexión. Debe actualizarse y manejar los recursos cuidadosamente para evitar contenido obsoleto.
+La accesibilidad web busca que personas con distintas capacidades puedan utilizar una página. El HTML semántico, el teclado, el contraste suficiente y las etiquetas claras son fundamentos importantes.
+El rendimiento web depende de carga de recursos, ejecución de JavaScript, renderizado, red y almacenamiento. Medir antes de optimizar ayuda a encontrar el verdadero cuello de botella.
+
+BASES DE DATOS Y ARQUITECTURA
+Una base de datos almacena información de forma organizada para consultarla y modificarla. Un sistema gestor administra permisos, concurrencia, integridad, copias de seguridad y recuperación.
+Una base de datos relacional organiza registros en tablas con columnas y filas. Las claves primarias identifican filas y las claves foráneas relacionan registros de tablas diferentes.
+La normalización organiza los datos para reducir duplicación y anomalías de actualización. El diseño debe equilibrar integridad, facilidad de consulta y necesidades reales del sistema.
+SQL es un lenguaje para definir, consultar y modificar datos en sistemas relacionales. SELECT consulta, INSERT agrega, UPDATE modifica y DELETE elimina registros.
+Una transacción agrupa operaciones que deben conservar propiedades de atomicidad, consistencia, aislamiento y durabilidad, conocidas como ACID.
+Un índice acelera determinadas consultas a cambio de espacio y coste adicional al modificar datos. Los índices deben elegirse a partir de consultas reales y planes de ejecución.
+Una migración de base de datos describe un cambio controlado de esquema o datos. Las migraciones deben ser revisables, ordenadas y probadas antes de aplicarse a producción.
+La caché guarda temporalmente resultados para reducir trabajo repetido. Una caché requiere una estrategia de expiración e invalidación para evitar devolver información antigua.
+Una arquitectura cliente-servidor separa la interfaz que solicita operaciones del sistema que procesa solicitudes y administra recursos. El servidor debe validar los datos aunque el cliente ya los haya comprobado.
+Un sistema distribuido utiliza varios procesos o máquinas que coordinan trabajo mediante una red. La latencia, los fallos parciales y la consistencia hacen que estos sistemas sean más complejos que un programa local.
+Un registro de eventos o log ayuda a diagnosticar un sistema. Los logs deben evitar secretos, contraseñas, tokens y datos personales que no sean necesarios.
+La observabilidad combina registros, métricas y trazas para comprender el comportamiento de un servicio. Una alerta útil señala una condición accionable y no solo un volumen alto de mensajes.
+La escalabilidad vertical aumenta recursos de una máquina. La escalabilidad horizontal distribuye trabajo entre varias instancias. Cada enfoque tiene límites y costes distintos.
+La disponibilidad describe la capacidad de un servicio para responder cuando se necesita. La redundancia y la recuperación reducen interrupciones, pero no eliminan todos los fallos.
+
+SEGURIDAD INFORMÁTICA Y PRIVACIDAD
+La autenticación verifica la identidad de una persona o servicio. La autorización determina qué acciones puede realizar esa identidad sobre un recurso.
+El principio de mínimo privilegio concede solo los permisos necesarios para una tarea. Reduce el impacto potencial de errores y accesos indebidos.
+Una contraseña debe ser larga y única para cada servicio. Los gestores de contraseñas ayudan a crear y guardar credenciales diferentes. La autenticación multifactor añade una comprobación adicional.
+Una clave API es una credencial para identificar o autorizar solicitudes. Debe guardarse en un servidor o almacén de secretos y nunca incrustarse en código público del navegador.
+El cifrado transforma datos para que solo quien posee la clave adecuada pueda recuperar su contenido. El cifrado en tránsito protege comunicaciones y el cifrado en reposo protege datos almacenados.
+Una función hash criptográfica produce un resumen de longitud fija. Las contraseñas no deben guardarse como texto plano ni con un hash rápido sin protección; deben utilizar algoritmos especializados de derivación de contraseñas con sal.
+La inyección SQL ocurre cuando datos no confiables se interpretan como parte de una consulta. Las consultas parametrizadas separan instrucciones y valores y son una defensa fundamental.
+La validación de entrada comprueba que los datos cumplan reglas esperadas. La codificación de salida ayuda a impedir que contenido controlado por usuarios se interprete como código ejecutable.
+Una vulnerabilidad es una debilidad que puede afectar la confidencialidad, integridad o disponibilidad. La gestión responsable incluye actualizar, limitar permisos, revisar dependencias y comunicar fallos de manera coordinada.
+Una copia de seguridad debe probarse mediante restauraciones periódicas. Tener un archivo de respaldo que nunca se ha verificado no garantiza que pueda recuperarse el servicio.
+La privacidad por diseño incorpora protección de datos desde la planificación. Se debe recopilar solo lo necesario, limitar el acceso y definir periodos de conservación.
+El phishing es un intento de engañar a una persona para que revele información o realice una acción. Revisar el dominio, desconfiar de urgencias inesperadas y verificar por otro canal ayuda a reconocerlo.
