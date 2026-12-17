@@ -52,6 +52,8 @@ async function main() {
   assert.match(websiteGenerated.answer, /cafetería/i);
   assert.match(buildWebsite('<script>alert(1)</script>'), /&lt;script&gt;/i);
 
+  assert.match(respondToIntent('¿Qué hago aquí?').answer, /Estás en DUCK-IA/);
+  assert.match(respondToIntent('¿Para qué sirve esto?').answer, /asistente virtual/);
   assert.match(respondToIntent('hola').answer, /¡Hola!/);
   assert.match(respondToIntent('ok?').answer, /De acuerdo/);
   assert.match(respondToIntent('crea un sitio web').answer, /¿De qué será la página/);
@@ -129,6 +131,10 @@ async function main() {
   assert.equal(addition.statusCode, 200);
   assert.equal(addition.body.source, 'arithmetic');
   assert.match(addition.body.answer, /8/);
+  const naturalMultiplication = mockResponse();
+  await handler({ method: 'POST', body: { messages: [{ role: 'user', content: '¿Cuánto es 125 × 48?' }] } }, naturalMultiplication);
+  assert.equal(naturalMultiplication.body.source, 'arithmetic');
+  assert.match(naturalMultiplication.body.answer, /6000/);
 
   const multiplicationSymbol = mockResponse();
   await handler({
