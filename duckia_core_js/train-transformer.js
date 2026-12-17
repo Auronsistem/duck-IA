@@ -27,12 +27,14 @@ async function main() {
   const ffDim = Number(arg('--ff-dim', '64'));
   const learningRate = Number(arg('--learning-rate', '0.001'));
   const seed = Number(arg('--seed', '2026'));
+  const batchSize = Number(arg('--batch-size', '4'));
 
   if (!fs.existsSync(dataPath)) throw new Error('No se encuentra el corpus: ' + dataPath);
   if (!Number.isInteger(steps) || steps < 1 || steps > 1000000) throw new Error('--steps debe estar entre 1 y 1000000.');
   if (!Number.isInteger(sequenceLength) || sequenceLength < 4 || sequenceLength > 512) throw new Error('--sequence-length debe estar entre 4 y 512.');
   if (!Number.isFinite(learningRate) || learningRate <= 0 || learningRate > 0.1) throw new Error('--learning-rate no es válida.');
   if (!Number.isInteger(seed) || seed < 0 || seed > 2147483647) throw new Error('--seed debe ser un entero entre 0 y 2147483647.');
+  if (!Number.isInteger(batchSize) || batchSize < 1 || batchSize > 64) throw new Error('--batch-size debe estar entre 1 y 64.');
 
   const corpus = fs.readFileSync(dataPath, 'utf8').trim();
   const provenancePath = dataPath + '.manifest.json';
@@ -70,14 +72,18 @@ async function main() {
   console.log('DUCK-IA Transformer JS v0.1');
   console.log('Tokens:', trainIds.length, '| Vocabulario:', tokenizer.tokens.length);
   console.log('Arquitectura:', JSON.stringify(model.config));
-  console.log('Entrenamiento:', steps, 'pasos en CPU');
+  console.log('Entrenamiento:', steps, 'pasos · lote:', batchSize, 'secuencias · CPU');
 
   try {
     for (let step = 1; step <= steps; step++) {
-      const start = Math.floor(random() * (trainIds.length - sequenceLength - 1));
-      const input = trainIds.slice(start, start + sequenceLength);
-      const target = trainIds.slice(start + 1, start + sequenceLength + 1);
-      const loss = await model.trainStep(input, target, optimizer);
+      const inputBatch = [];
+      const targetBatch = [];
+      for (let sample = 0; sample < batchSize; sample++) {
+        const start = Math.floor(random() * (trainIds.length - sequenceLength - 1));
+        inputBatch.push(trainIds.slice(start, start + sequenceLength));
+        targetBatch.push(trainIds.slice(start + 1, start + sequenceLength + 1));
+      }
+      const loss = await model.trainBatch(inputBatch, targetBatch, optimizer);
       if (!Number.isFinite(loss)) throw new Error('La pérdida dejó de ser finita en el paso ' + step);
       if (step === 1 || step % Math.max(1, Math.floor(steps / 10)) === 0 || step === steps) {
         losses.push({ step, loss: Number(loss.toFixed(4)) });
@@ -97,6 +103,7 @@ async function main() {
       validationTokens: validationIds.length,
       steps,
       seed,
+      batchSize,
       learningRate,
       corpusManifestSha256: provenanceHash,
       corpusSourceCount: provenanceData?.sourceCount ?? null,
