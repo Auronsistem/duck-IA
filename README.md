@@ -208,3 +208,19 @@ La interfaz actual es una vista previa funcional. Todavía no está conectada a 
 5. Integrar el modelo en una ruta experimental separada y hacer pruebas A/B sin afectar el chat estable.
 6. Activar el modelo propio solo cuando supere umbrales de calidad; mantener recuperación aprobada, memoria contextual y controles de seguridad.
 7. Publicar y verificar el despliegue final en Vercel.
+
+
+## Etapa 36 — cerebro generativo alojado con Hugging Face
+
+- Se añadió `duckia_core_js/brain.js`, un adaptador de servidor para Hugging Face Inference Providers mediante la API compatible con chat completions.
+- La API pública de chat intenta primero la aritmética determinista y después el modelo generativo. Si el proveedor no está configurado o falla, conserva las capas locales existentes como alternativa.
+- El modelo recibe el historial reciente, instrucciones de Duck-IA, el idioma del último mensaje y, cuando existe una coincidencia, contexto de la biblioteca local.
+- El idioma de respuesta se indica explícitamente al modelo. Las respuestas nativas del proveedor no pasan por el traductor heredado.
+- La credencial se lee exclusivamente en el servidor mediante `HF_TOKEN`; nunca debe incluirse en el navegador, en el repositorio ni en mensajes del chat.
+- Variables de Vercel:
+  - `HF_TOKEN`: token de Hugging Face con permiso de inferencia.
+  - `DUCKIA_HF_MODEL`: opcional; por defecto `deepseek-ai/DeepSeek-V4.1-Flash`.
+  - `DUCKIA_HF_ENDPOINT`: opcional; por defecto `https://router.huggingface.co/v1/chat/completions`.
+- Se añadieron pruebas automatizadas para autenticación, historial, selección de modelo, respuesta y errores HTTP.
+- Esta integración usa un modelo abierto alojado por proveedores de inferencia; no significa que los pesos de un modelo propio de Duck-IA ya estén entrenados. El Transformer de JavaScript sigue en evaluación separada.
+- El uso y los límites dependen del plan, créditos, proveedor y modelo disponibles en Hugging Face. No se garantiza disponibilidad gratuita ni ilimitada.
