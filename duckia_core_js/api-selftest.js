@@ -28,6 +28,14 @@ async function main() {
   assert.equal(detectLanguage('¿Qué puedes hacer por mí?'), 'es');
   assert.equal(detectLanguage('Please explain photosynthesis'), 'en');
   assert.equal(detectLanguage('Hola, explain qué es this'), 'es');
+  assert.equal(detectLanguage('Good morning!'), 'en');
+  assert.equal(detectLanguage('How are you?'), 'en');
+  assert.equal(detectLanguage('I need help, please.'), 'en');
+  assert.equal(detectLanguage('Thank you for your help'), 'en');
+  assert.equal(detectLanguage('Buenos días'), 'es');
+  assert.equal(detectLanguage('¿Cómo estás?'), 'es');
+  assert.equal(detectLanguage('Muchas gracias, por favor'), 'es');
+  assert.equal(detectLanguage(''), 'es');
 
   const neuralRuntime = require('./neural-runtime');
   assert.equal(neuralRuntime.loadRuntime(), null, 'El modelo neuronal debe permanecer apagado por defecto.');
