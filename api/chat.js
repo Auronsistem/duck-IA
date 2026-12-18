@@ -8,6 +8,7 @@ const { respondToReasoning } = require('../duckia_core_js/reasoning');
 const { searchWikipedia, searchOpenAlex } = require('../duckia_core_js/wikipedia');
 const { createSpellChecker } = require('../duckia_core_js/spellcheck');
 const { detectLanguage } = require('../duckia_core_js/language');
+const { generateWithHuggingFace } = require('../duckia_core_js/brain');
 
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 6000;
@@ -349,6 +350,30 @@ module.exports = async function handler(req, res) {
       found: true,
       contextUsed: false
     }, spelling.corrections));
+  }
+
+  // Generative model: runs on the server through Hugging Face. Deterministic
+  // math remains first; local modules remain available as a fallback.
+  try {
+    let brainKnowledge = '';
+    try {
+      const candidate = (await getKnowledgeBase()).answer(correctedQuestion);
+      if (candidate?.found) brainKnowledge = candidate.answer;
+    } catch (knowledgeError) {
+      console.warn('DUCK-IA: local context unavailable for generative brain:', knowledgeError.message);
+    }
+    const generated = await generateWithHuggingFace(workingMessages, {
+      language: res.duckiaLanguage,
+      knowledgeContext: brainKnowledge
+    });
+    if (generated) {
+      return json(res, 200, applyCorrectionNotice({
+        ...generated,
+        contextUsed: Boolean(brainKnowledge)
+      }, spelling.corrections));
+    }
+  } catch (brainError) {
+    console.warn('DUCK-IA: Hugging Face brain unavailable; using local fallback:', brainError.message);
   }
 
   const reasoningAnswer = respondToReasoning(correctedQuestion);
