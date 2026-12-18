@@ -71,7 +71,7 @@ async function localizeAnswer(payload) {
 
   const apiKey = process.env.DUCKIA_LLM_API_KEY;
   if (!apiKey) return { ...payload, language: 'es', languageFallback: true };
-  const baseUrl = String(process.env.DUCKIA_LLM_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\\/$/, '');
+  const baseUrl = String(process.env.DUCKIA_LLM_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/$/, '');
   const model = process.env.DUCKIA_LLM_MODEL || 'openrouter/free';
   try {
     const response = await fetch(baseUrl + '/chat/completions', {
