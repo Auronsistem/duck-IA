@@ -47,6 +47,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Test the JavaScript Transformer
         run: node duckia_core_js/transformer-selftest.js
+      - name: Test Hugging Face generative brain
+        run: node duckia_core_js/brain-selftest.js
       - name: Test contextual Spanish spelling correction
         run: node duckia_core_js/spellcheck-selftest.js
       - name: Test isolated Transformer runtime and context memory
