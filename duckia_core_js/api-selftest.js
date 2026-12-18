@@ -23,6 +23,12 @@ async function main() {
   assert.equal(approvedAnswer.found, true, 'El motor debe recuperar contenido añadido a su biblioteca.');
   assert.match(approvedAnswer.answer, /fotosintesis/i);
 
+  const { detectLanguage } = require('./language');
+  assert.equal(detectLanguage('What can you do for me?'), 'en');
+  assert.equal(detectLanguage('¿Qué puedes hacer por mí?'), 'es');
+  assert.equal(detectLanguage('Please explain photosynthesis'), 'en');
+  assert.equal(detectLanguage('Hola, explain qué es this'), 'es');
+
   const neuralRuntime = require('./neural-runtime');
   assert.equal(neuralRuntime.loadRuntime(), null, 'El modelo neuronal debe permanecer apagado por defecto.');
   // Stage 20: los seguimientos encadenados conservan el tema principal.
