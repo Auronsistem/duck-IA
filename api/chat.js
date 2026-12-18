@@ -7,6 +7,7 @@ const { respondToIntent } = require('../duckia_core_js/dialogue');
 const { respondToReasoning } = require('../duckia_core_js/reasoning');
 const { searchWikipedia, searchOpenAlex } = require('../duckia_core_js/wikipedia');
 const { createSpellChecker } = require('../duckia_core_js/spellcheck');
+const { detectLanguage } = require('../duckia_core_js/language');
 
 const MAX_MESSAGES = 20;
 const MAX_MESSAGE_CHARS = 6000;
@@ -51,10 +52,55 @@ function allowRequest(req, now = Date.now()) {
   return false;
 }
 
-function json(res, status, body) {
+async function json(res, status, body) {
+  if (status === 200 && body && typeof body.answer === 'string' && res.duckiaLanguage === 'en') {
+    body = await localizeAnswer(body);
+  }
   res.status(status).setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   return res.send(JSON.stringify(body));
+}
+
+
+async function localizeAnswer(payload) {
+  const answer = payload.answer;
+  const direct = new Map([
+    ['Lo siento, no reconozco esa frase.', "Sorry, I don't recognize that phrase."]
+  ]);
+  if (direct.has(answer)) return { ...payload, answer: direct.get(answer), language: 'en' };
+
+  const apiKey = process.env.DUCKIA_LLM_API_KEY;
+  if (!apiKey) return { ...payload, language: 'es', languageFallback: true };
+  const baseUrl = String(process.env.DUCKIA_LLM_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\\/$/, '');
+  const model = process.env.DUCKIA_LLM_MODEL || 'openrouter/free';
+  try {
+    const response = await fetch(baseUrl + '/chat/completions', {
+      method: 'POST',
+      headers: {
+        Authorization: 'Bearer ' + apiKey,
+        'Content-Type': 'application/json',
+        'HTTP-Referer': 'https://duck-ia.vercel.app',
+        'X-Title': 'Duck-IA'
+      },
+      body: JSON.stringify({
+        model,
+        temperature: 0.1,
+        messages: [
+          { role: 'system', content: 'Translate the assistant answer into natural, clear English. Preserve meaning, facts, markdown, code, URLs, numbers, and formatting. Do not add explanations or answer the original question; translate only.' },
+          { role: 'user', content: answer }
+        ]
+      }),
+      signal: AbortSignal.timeout(7000)
+    });
+    if (!response.ok) throw new Error('Translation provider HTTP ' + response.status);
+    const data = await response.json();
+    const translated = data?.choices?.[0]?.message?.content;
+    if (typeof translated !== 'string' || !translated.trim()) throw new Error('Empty translation');
+    return { ...payload, answer: translated.trim(), language: 'en' };
+  } catch (error) {
+    console.warn('DUCK-IA: English localization unavailable:', error.message);
+    return { ...payload, language: 'es', languageFallback: true };
+  }
 }
 
 const SUPABASE_URL = 'https://xqsgfegbomgddmrrhisj.supabase.co';
@@ -283,6 +329,7 @@ module.exports = async function handler(req, res) {
   }
 
   const lastMessage = messages[messages.length - 1];
+  res.duckiaLanguage = detectLanguage(lastMessage.content);
   const hasAttachments = lastMessage.content.includes('\n\n[CONTEXTO DE ARCHIVOS ADJUNTOS]\n');
   const spelling = hasAttachments
     ? { text: lastMessage.content, corrections: [] }
