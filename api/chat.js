@@ -54,7 +54,7 @@ function allowRequest(req, now = Date.now()) {
 }
 
 async function json(res, status, body) {
-  if (status === 200 && body && typeof body.answer === 'string' && res.duckiaLanguage === 'en') {
+  if (status === 200 && body && typeof body.answer === 'string' && res.duckiaLanguage === 'en' && body.provider !== 'huggingface-inference-providers') {
     body = await localizeAnswer(body);
   }
   res.status(status).setHeader('Content-Type', 'application/json; charset=utf-8');
