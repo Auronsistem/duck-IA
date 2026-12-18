@@ -16,7 +16,7 @@ const SPANISH_MARKERS = new Set([
 
 function detectLanguage(value) {
   const words = String(value || '').toLowerCase().normalize('NFD')
-    .replace(/[\\u0300-\\u036f]/g, '').match(/[a-z]+/g) || [];
+    .replace(/[\u0300-\u036f]/g, '').match(/[a-z]+/g) || [];
   let english = 0;
   let spanish = 0;
   for (const word of words) {
