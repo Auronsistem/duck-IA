@@ -91,4 +91,63 @@ async function generateWithHuggingFace(messages, options = {}) {
   };
 }
 
-module.exports = { generateWithHuggingFace, buildSystemPrompt, normalizeHistory, DEFAULT_ENDPOINT, DEFAULT_MODEL };
+
+async function generateWithTryFlama(messages, options = {}) {
+  const env = options.env || process.env;
+  const token = String(env.TRYFLAMA_API_KEY || '').trim();
+  if (!token) return null;
+
+  const fetchImpl = options.fetchImpl || fetch;
+  const endpoint = String(env.TRYFLAMA_ENDPOINT || 'https://ai.tryflama.com/v1/chat/completions').trim();
+  const model = String(env.TRYFLAMA_MODEL || 'deepseek-v4.1-flash-1017').trim();
+  const language = options.language === 'en' ? 'en' : 'es';
+  const conversation = normalizeHistory(messages);
+  if (!conversation.length) return null;
+
+  const payload = {
+    model,
+    messages: [
+      { role: 'system', content: buildSystemPrompt(language, options.knowledgeContext) },
+      ...conversation
+    ],
+    temperature: 0.55,
+    top_p: 0.9,
+    max_tokens: 1400,
+    stream: false
+  };
+
+  const response = await fetchImpl(endpoint, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + token,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(22000)
+  });
+
+  if (!response.ok) {
+    const detail = await response.text().catch(() => '');
+    const error = new Error('AI By TryFlama HTTP ' + response.status);
+    error.status = response.status;
+    error.detail = detail.slice(0, 500);
+    throw error;
+  }
+
+  const data = await response.json();
+  const answer = data?.choices?.[0]?.message?.content;
+  if (typeof answer !== 'string' || !answer.trim()) {
+    throw new Error('AI By TryFlama returned an empty assistant response.');
+  }
+
+  return {
+    answer: answer.trim(),
+    engine: 'Duck-IA Generative Brain · AI By TryFlama',
+    provider: 'tryflama',
+    model,
+    source: 'tryflama',
+    found: true
+  };
+}
+
+module.exports = { generateWithTryFlama, generateWithHuggingFace, buildSystemPrompt, normalizeHistory, DEFAULT_ENDPOINT, DEFAULT_MODEL };
