@@ -2,6 +2,7 @@
 
 // DUCK-IA Generative Brain — Hugging Face Inference Providers.
 // The token is read only on the server. Never expose it to browser code.
+// CI coverage lives in brain-selftest.js.
 
 const DEFAULT_ENDPOINT = 'https://router.huggingface.co/v1/chat/completions';
 const DEFAULT_MODEL = 'deepseek-ai/DeepSeek-V4.1-Flash';
