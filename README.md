@@ -1,4 +1,4 @@
-# DUCKIA by Banano Studio
+# DUCKIA by NEXOTHIC
 
 Primera versión de la interfaz de DUCKIA, una experiencia de chat adaptable a escritorio y móvil.
 

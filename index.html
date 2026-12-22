@@ -2,11 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0e12"><meta name="description" content="DUCK-IA by Banano Studio">
+<meta name="theme-color" content="#0b0e12"><meta name="description" content="DUCK-IA by NEXOTHIC">
 <meta name="application-name" content="DUCK-IA"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icons/duckia-mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/duckia-mark.svg">
-<title>DUCK-IA — Banano Studio</title>
+<title>DUCK-IA — NEXOTHIC</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0e12;--panel:#111820;--panel2:#18212b;--line:#28333e;--text:#f4f7f8;--muted:#91a0ad;--lime:#c6f36a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100dvh}button,textarea{font:inherit}button{cursor:pointer;color:inherit}.hidden{display:none!important}
@@ -187,14 +187,14 @@ body.theme-dark .rename-cancel { background:#30383d; color:#f4f6f2; }
 </head>
 <body>
 <section class="auth-screen" id="authScreen">
- <div class="auth-card"><div class="duck"><img src="/icons/duckia-mark.svg?v=3" alt="Símbolo de DUCK-IA"></div><h1>DUCK-IA</h1><p>Tu espacio para pensar, crear y descubrir.<br><b>by Banano Studio</b></p>
+ <div class="auth-card"><div class="duck"><img src="/icons/duckia-mark.svg?v=3" alt="Símbolo de DUCK-IA"></div><h1>DUCK-IA</h1><p>Tu espacio para pensar, crear y descubrir.<br><b>by NEXOTHIC</b></p>
  <button class="btn primary" id="googleBtn">Continuar con Google</button>
  <button class="btn" id="guestBtn">Continuar como invitado</button>
  <p class="fine">Al continuar, aceptas usar DUCK-IA de forma responsable.<br>El modo invitado no guarda tus conversaciones.</p>
  <p id="authError" role="status" style="color:#ff9b9b;font-size:12px"></p></div>
 </section>
 <div class="app hidden" id="app">
- <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark"><img src="/icons/duckia-mark.svg?v=3" alt="Logo DUCK-IA"></div><div><div class="brand-name">DUCK-IA</div><div class="brand-sub">by Banano Studio</div></div></div>
+ <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-mark"><img src="/icons/duckia-mark.svg?v=3" alt="Logo DUCK-IA"></div><div><div class="brand-name">DUCK-IA</div><div class="brand-sub">by NEXOTHIC</div></div></div>
  <nav class="side-nav" aria-label="Navegación principal">
  <button class="side-action new-chat" id="newChat"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Chat nuevo</span></button>
  <button class="side-action" id="imagesNav"><span class="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span>Imágenes</span></button>
@@ -206,7 +206,7 @@ body.theme-dark .rename-cancel { background:#30383d; color:#f4f6f2; }
  <div class="side-label">Recientes</div><div class="history" id="history"></div>
  <div class="profile"><div class="avatar" id="avatar">I</div><div><div class="profile-name" id="profileName">Invitado</div><div class="profile-sub" id="profileSub">Solo esta sesión</div></div></div></aside>
  <div class="mobile-shade" id="shade"></div><main class="main">
- <header class="topbar"><div class="top-left"><button class="icon-btn" id="menuBtn" aria-label="Menú">☰</button><div class="model"><span class="status"></span>DUCK-IA</div></div><div class="top-right"><button class="plugins-btn" id="pluginsBtn"><span class="toolbar-symbol plugin-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-6 6v4m-3-4h6"/></svg></span> Complementos</button><div class="byline">Una creación de <b>Banano Studio</b></div><button class="icon-btn" id="signOutBtn" title="Salir">↪</button></div></header>
+ <header class="topbar"><div class="top-left"><button class="icon-btn" id="menuBtn" aria-label="Menú">☰</button><div class="model"><span class="status"></span>DUCK-IA</div></div><div class="top-right"><button class="plugins-btn" id="pluginsBtn"><span class="toolbar-symbol plugin-nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3v5m8-5v5M6 8h12v3a6 6 0 0 1-6 6v4m-3-4h6"/></svg></span> Complementos</button><div class="byline">Una creación de <b>NEXOTHIC</b></div><button class="icon-btn" id="signOutBtn" title="Salir">↪</button></div></header>
  <section class="conversation" id="conversation"><div class="welcome" id="welcome"><div class="welcome-mark"><img src="/icons/duckia-mark.svg?v=3" alt="Logo DUCK-IA"></div><h2>Hola, soy <span>DUCK-IA.</span></h2><p>Tu espacio para pensar, aprender, crear y resolver ideas. ¿Qué te gustaría hacer hoy?</p><div class="suggestions">
  <button class="suggestion" data-prompt="Ayúdame a aprender algo nuevo"><strong>Aprender algo nuevo</strong><span>Explica cualquier tema paso a paso.</span></button>
  <button class="suggestion" data-prompt="Ayúdame a desarrollar una idea"><strong>Desarrollar una idea</strong><span>Convierte una idea en un plan.</span></button>
